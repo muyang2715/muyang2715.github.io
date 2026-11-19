@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许穆杨 | Muyang Xu</title>
+  <meta name="description" content="许穆杨（Muyang Xu）的个人学术主页：计算机科学与技术专业本科生，研究兴趣包括智能故障诊断、生物医学数据分析、脑机接口与嵌入式系统。" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --global-bg-color: #ffffff;
+      --global-text-color: #454545;
+      --global-text-color-light: #8f8f8f;
+      --global-theme-color: #1565c0;
+      --global-theme-color-light: rgba(21, 101, 192, .12);
+      --global-hover-color: #0d47a1;
+      --global-divider-color: rgba(0,0,0,.125);
+      --global-card-bg-color: #f9f9f9;
+      --global-badge-bg: #495057;
+      --global-code-bg: #f5f5f5;
+    }
+    html.dark {
+      --global-bg-color: #242424;
+      --global-text-color: #e2e2e2;
+      --global-text-color-light: #a0a0a0;
+      --global-theme-color: #7ab8f5;
+      --global-theme-color-light: rgba(122, 184, 245, .14);
+      --global-hover-color: #9ac8f8;
+      --global-divider-color: rgba(255,255,255,.14);
+      --global-card-bg-color: #2c2c2c;
+      --global-badge-bg: #ced4da;
+      --global-code-bg: #1e1e1e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans', 'Noto Serif SC', -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--global-text-color);
+      background-color: var(--global-bg-color);
+    }
+
+    a { color: var(--global-theme-color); text-decoration: none; }
+    a:hover { color: var(--global-hover-color); text-decoration: underline; }
+    strong { color: var(--global-text-color); }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Navbar ---------- */
+    .navbar { border-bottom: 1px solid var(--global-divider-color); background: var(--global-bg-color); position: sticky; top: 0; z-index: 10; }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .navbar a.site-title { font-size: 1.05rem; font-weight: 600; color: var(--global-text-color); }
+    .navbar nav { display: flex; gap: 22px; align-items: center; }
+    .navbar nav a { font-size: .85rem; color: var(--global-text-color); }
+    .navbar nav a:hover { color: var(--global-theme-color); text-decoration: none; }
+    .lang-switch { font-size: .78rem; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 3px 13px; }
+    .lang-switch:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); text-decoration: none; }
+    .theme-toggle { background: none; border: 1px solid var(--global-divider-color); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; font-size: .9rem; line-height: 1; color: var(--global-text-color); }
+
+    /* ---------- Layout rows ---------- */
+    section { padding-top: 44px; }
+    h2.section-title { font-size: 1.5rem; font-weight: 600; color: var(--global-text-color); margin-bottom: 20px; }
+    h3.pub-title { font-size: 1.02rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
+
+    .about-row { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+    .profile { text-align: center; }
+    .profile img { width: 68%; max-width: 220px; border-radius: 50%; border: 1px solid var(--global-divider-color); }
+    .profile .name { font-size: 1.6rem; font-weight: 700; color: var(--global-text-color); margin-top: 16px; }
+    .profile .role { font-size: .95rem; color: var(--global-text-color-light); margin-top: 4px; }
+    .profile .affiliations { font-size: .85rem; color: var(--global-text-color-light); margin-top: 14px; text-align: left; padding-left: 18%; }
+    .profile .affiliations p { margin-bottom: 6px; }
+    .profile .network { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .profile .network span { font-size: .72rem; font-family: 'JetBrains Mono', monospace; color: var(--global-text-color-light); border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 3px 12px; }
+
+    .news-list { list-style: none; }
+    .news-list li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: baseline; margin-bottom: 10px; font-size: .93rem; }
+    .news-list .n-date { font-weight: 700; color: var(--global-text-color); white-space: nowrap; }
+
+    /* ---------- Publication cards ---------- */
+    .year-heading { font-size: 1.15rem; font-weight: 700; color: var(--global-text-color); margin: 30px 0 14px; }
+    .paper-card { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--global-divider-color); }
+    .paper-card img { width: 170px; height: 108px; object-fit: cover; border-radius: 4px; border: 1px solid var(--global-divider-color); display: block; }
+    .paper-meta p { font-size: .88rem; margin-bottom: 4px; }
+    .paper-meta .authors { color: var(--global-text-color-light); }
+    .paper-meta .authors .self { font-weight: 600; color: var(--global-text-color); }
+    .paper-meta .venue { font-style: italic; color: var(--global-text-color-light); }
+    .badge-row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-block; font-size: .72rem; font-weight: 600; background: var(--global-badge-bg); color: var(--global-bg-color); border-radius: 999px; padding: 3px 14px; }
+    .badge.outline { background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); }
+    .badge:hover { background: var(--global-theme-color); color: #fff; text-decoration: none; }
+    details.bibtex { margin-top: 8px; font-size: .8rem; }
+    details.bibtex summary { cursor: pointer; color: var(--global-theme-color); font-family: 'JetBrains Mono', monospace; user-select: none; }
+    details.bibtex pre { margin-top: 8px; padding: 12px; background: var(--global-code-bg); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: .72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+
+    /* ---------- Project repo cards ---------- */
+    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .repo-card { border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 18px 20px; }
+    .repo-card h3 { font-size: .98rem; font-weight: 600; margin-bottom: 4px; }
+    .repo-card .repo-type { font-size: .72rem; font-family: 'JetBrains Mono', monospace; color: var(--global-text-color-light); letter-spacing: .02em; }
+    .repo-card p { font-size: .86rem; color: var(--global-text-color-light); margin-top: 8px; }
+    .repo-card .tech { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .repo-card .tech span { font-size: .7rem; background: var(--global-theme-color-light); color: var(--global-theme-color); border-radius: 999px; padding: 2px 10px; }
+
+    footer { margin-top: 60px; padding: 26px 0 34px; border-top: 1px solid var(--global-divider-color); font-size: .8rem; color: var(--global-text-color-light); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 760px) {
+      .about-row { grid-template-columns: 1fr; }
+      .profile { justify-self: center; }
+      .profile .affiliations { padding-left: 0; text-align: center; }
+      .paper-card { grid-template-columns: 1fr; }
+      .paper-card img { width: 100%; height: auto; }
+      .repo-grid { grid-template-columns: 1fr; }
+      .navbar nav { gap: 12px; }
+      .navbar nav a:nth-child(n+5) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="site-title" href="#about">许穆杨</a>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#news">动态</a>
+      <a href="#publications">论文</a>
+      <a href="#projects">项目</a>
+      <a class="lang-switch" href="alfolio.html">EN</a>
+      <button class="theme-toggle" id="theme-btn" aria-label="切换主题" onclick="toggleTheme()">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============ 关于 ============ -->
+  <section id="about">
+    <div class="about-row">
+      <div class="profile">
+        <img src="assets/rong/avatar.png" alt="许穆杨" />
+        <div class="name">许穆杨 <span style="font-weight:400;">Muyang Xu</span></div>
+        <div class="role">计算机科学与技术专业本科生</div>
+        <div class="affiliations">
+          <p>安徽建筑大学</p>
+          <p>与南京信息工程大学联合培养本科生项目</p>
+        </div>
+        <div class="network">
+          <span>合肥 · 中国</span>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom:16px;">
+          你好！我是<strong>许穆杨</strong>（Muyang Xu），安徽建筑大学与南京信息工程大学联合培养的计算机科学与技术专业在读本科生。
+        </p>
+        <p style="margin-bottom:16px;">
+          我的研究方向为<strong>智能故障诊断</strong>、<strong>生物医学数据分析</strong>与<strong>脑机接口</strong>。目前已发表 SCI 论文 2 篇（第三、第四作者，均已见刊），作为第五发明人获授权发明专利 1 项；主持国家级大学生创新创业训练计划项目 1 项，以第一负责人身份获国家级一等奖 3 项、国家级二等奖 1 项，以及中国国际大学生创新大赛安徽赛区金奖、校长奖学金等荣誉。
+        </p>
+        <p style="margin-bottom:24px;">
+          在科研与工程项目之外，我正在系统学习操作系统、算法与数据结构、计算机体系结构、计算机网络等计算机科学核心课程。
+        </p>
+
+        <h2 class="section-title" style="font-size:1.25rem;">动态</h2>
+        <ul class="news-list">
+          <li><span class="n-date">2026</span><span>第四作者论文发表于 <em>International Journal of Molecular Sciences</em>（SCI 收录）</span></li>
+          <li><span class="n-date">2026</span><span>第三作者论文发表于 <em>Journal of Process Control</em>（SCI 收录）</span></li>
+          <li><span class="n-date">2026</span><span>中国机器人及人工智能大赛全国总决赛一等奖（第一负责人）</span></li>
+          <li><span class="n-date">2026</span><span>中国国际大学生创新大赛安徽赛区金奖（第一负责人）</span></li>
+          <li><span class="n-date">2025</span><span>中国机器人及人工智能大赛全国总决赛一等奖（第一负责人）</span></li>
+          <li><span class="n-date">2025</span><span>第二十届全国大学生智能汽车竞赛全国总决赛一等奖（第一负责人）</span></li>
+          <li><span class="n-date">2025</span><span>睿抗机器人开发者大赛全国总决赛二等奖（第一负责人）</span></li>
+          <li><span class="n-date">2025</span><span>获南京信息工程大学校长奖学金</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 论文 ============ -->
+  <section id="publications">
+    <h2 class="section-title">论文</h2>
+
+    <div class="year-heading">2026</div>
+
+    <div class="paper-card">
+      <img src="assets/rong/pub-ijms.png" alt="IJMS 论文插图" />
+      <div class="paper-meta">
+        <h3 class="pub-title">Transcriptomic Identification of Diagnostic Biomarkers for Alcohol-Associated Liver Cirrhosis: Integration of Population-Level Epidemiology with Multi-Cohort Transcriptomic Analysis</h3>
+        <p class="authors">Hao Wang, Wenzhang Ding, Linjie Zhang, <span class="self">Muyang Xu</span>, Jing Sui</p>
+        <p class="venue"><em>International Journal of Molecular Sciences</em>, vol. 27, no. 13, p. 5809, 2026 · 第四作者</p>
+        <div class="badge-row">
+          <a class="badge" href="https://doi.org/10.3390/ijms27135809" target="_blank" rel="noreferrer">DOI</a>
+        </div>
+        <details class="bibtex">
+          <summary>BibTeX</summary>
+<pre>@article{xu2026transcriptomic,
+  title   = {Transcriptomic Identification of Diagnostic Biomarkers for Alcohol-Associated Liver Cirrhosis: Integration of Population-Level Epidemiology with Multi-Cohort Transcriptomic Analysis},
+  author  = {Wang, Hao and Ding, Wenzhang and Zhang, Linjie and Xu, Muyang and Sui, Jing},
+  journal = {International Journal of Molecular Sciences},
+  volume  = {27},
+  number  = {13},
+  pages   = {5809},
+  year    = {2026},
+  doi     = {10.3390/ijms27135809}
+}</pre>
+        </details>
+      </div>
+    </div>
+
+    <div class="paper-card">
+      <img src="assets/rong/pub-jpc.png" alt="JPC 论文图形摘要" />
+      <div class="paper-meta">
+        <h3 class="pub-title">Supervised Boltzmann-machine-based Voting Method for AHU Sensor Fault Diagnosis</h3>
+        <p class="authors">Hao Wang†, Ying Yan†, <span class="self">Muyang Xu</span>, Shanjin Rong, Zhixuan Zhang, Jun Cai, Edmond-Qi Wu, Liangliang Sun <span style="font-size:.76rem;">（† 共同第一作者）</span></p>
+        <p class="venue"><em>Journal of Process Control</em>, vol. 165, 2026 · 第三作者</p>
+        <div class="badge-row">
+          <a class="badge" href="https://doi.org/10.1016/j.jprocont.2026.103809" target="_blank" rel="noreferrer">DOI</a>
+        </div>
+        <details class="bibtex">
+          <summary>BibTeX</summary>
+<pre>@article{wang2026supervised,
+  title   = {Supervised Boltzmann-machine-based Voting Method for AHU Sensor Fault Diagnosis},
+  author  = {Wang, Hao and Yan, Ying and Xu, Muyang and Rong, Shanjin and Zhang, Zhixuan and Cai, Jun and Wu, Edmond-Qi and Sun, Liangliang},
+  journal = {Journal of Process Control},
+  volume  = {165},
+  year    = {2026},
+  doi     = {10.1016/j.jprocont.2026.103809}
+}</pre>
+        </details>
+      </div>
+    </div>
+
+    <div class="year-heading" style="margin-top:14px;">发明专利</div>
+    <div class="paper-card">
+      <img src="assets/rong/pub-patent.png" alt="发明专利" />
+      <div class="paper-meta">
+        <h3 class="pub-title">基于多模态时序数据深度学习的轻度抑郁症动态预测系统</h3>
+        <p class="authors">发明专利 · 第五发明人</p>
+        <p class="venue"><em>已授权</em>（授权年份以证书为准）</p>
+        <div class="badge-row">
+          <span class="badge outline">已授权发明专利</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 项目 ============ -->
+  <section id="projects">
+    <h2 class="section-title">项目</h2>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <p class="repo-type">国家级大学生创新创业训练计划 · 第一负责人</p>
+        <h3>意驱新生——面向脑卒中软瘫期的多模态脑机接口手康复系统</h3>
+        <p>面向脑卒中软瘫期患者手功能康复需求，组织团队推进脑机接口康复系统的算法、硬件与训练方案研发；带队赴多家医疗机构调研，推动项目与合作单位签署合作协议。</p>
+        <div class="tech"><span>脑机接口</span><span>医疗 AI</span><span>康复机器人</span></div>
+      </div>
+      <div class="repo-card">
+        <p class="repo-type">国家级一等奖 ×2 · 第一负责人</p>
+        <h3>智能汽车与自主驾驶系统研发</h3>
+        <p>基于树莓派搭建嵌入式边缘计算平台，开发赛道循迹、斑马线、锥桶及车库识别模块，采用有限状态机与自适应 PD 控制；基于驾驶图像构建 CNN 行为克隆模型，结合 YOLOv5 识别交通标识。</p>
+        <div class="tech"><span>树莓派</span><span>OpenCV</span><span>YOLOv5</span><span>PyTorch</span></div>
+      </div>
+      <div class="repo-card">
+        <p class="repo-type">国家级一等奖 · 第一负责人</p>
+        <h3>智慧药房自主配送机器人系统</h3>
+        <p>基于 ROS 与 Cartographer 搭建建图导航系统，融合激光雷达、深度相机及里程计完成环境感知与定位；开发二维码识别、多目标配送路径规划、任务调度及语音播报逻辑。</p>
+        <div class="tech"><span>ROS</span><span>SLAM</span><span>Cartographer</span></div>
+      </div>
+      <div class="repo-card">
+        <p class="repo-type">嵌入式系统竞赛项目 · 第一负责人</p>
+        <h3>非侵入式脑电采集与六轴机械臂控制系统</h3>
+        <p>设计基于 STM32 与 ADS1299 的 8 通道干电极脑电采集方案，实现 500Hz 采样与 BP/ERD 特征提取；开发 Python/PyQt5 上位机监控界面，实现六轴机械臂 PWM 控制。</p>
+        <div class="tech"><span>STM32</span><span>ADS1299</span><span>PyQt5</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 许穆杨</span>
+    <span>最后更新 · 2026 年 11 月</span>
+  </footer>
+
+</main>
+
+<script>
+  // al-folio 式明暗切换（记忆到 localStorage）
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+    document.getElementById('theme-btn').textContent = '☀️';
+  }
+  function toggleTheme() {
+    const root = document.documentElement;
+    const dark = root.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    document.getElementById('theme-btn').textContent = dark ? '☀️' : '🌙';
+  }
+</script>
+</body>
+</html>

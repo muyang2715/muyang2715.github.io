@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muyang Xu / 许穆杨</title>
+  <meta name="keywords" content="Muyang Xu, 许穆杨, 计算机科学与技术, 安徽建筑大学, 南京信息工程大学, 智能故障诊断, 脑机接口, 嵌入式系统" />
+  <meta name="description" content="Personal academic homepage of Muyang Xu (许穆杨), undergraduate in Computer Science and Technology. Research interests: intelligent fault diagnosis, biomedical data analysis, brain-computer interfaces, embedded systems." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap');
+
+    :root {
+      --bg: #f8f7f4;
+      --grid-color: rgba(0,0,0,.055);
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --text-light: #999;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --highlight-bg: #fef9c3;
+      --highlight-border: #f59e0b;
+      --border: #d4d0c8;
+      --tag-bg: #f0ede8;
+      --max-width: 920px;
+      --font-serif: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color .15s; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 56px 32px 80px; }
+
+    /* ---------- Header ---------- */
+    .site-header { margin-bottom: 36px; }
+    .site-header h1 { font-family: var(--font-hand); font-size: 3.4rem; font-weight: 600; line-height: 1.1; margin-bottom: 10px; }
+    .site-header .tagline { color: var(--text-muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .site-header .tagline span.dot { color: var(--text-light); }
+
+    .unseen-section-divider { border: none; margin: 0; visibility: hidden; height: 34px; }
+
+    /* ---------- Bio ---------- */
+    .bio-section { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: start; }
+    .bio-avatar img { width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .avatar-placeholder { width: 150px; height: 150px; border-radius: 6px; border: 1px solid var(--border); background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-hand); font-size: 3.6rem; color: var(--text-muted); }
+    .bio-text p { margin-bottom: 12px; color: var(--text); }
+    .bio-text strong { font-weight: 600; }
+    .bio-text details { margin-top: 10px; }
+    .bio-text summary { cursor: pointer; font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); user-select: none; }
+    .bio-text details[open] summary { margin-bottom: 10px; }
+    .bio-detail p { font-size: .93rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 10px; }
+    .highlight-box { margin-top: 14px; padding: 12px 16px; background: var(--highlight-bg); border-left: 3px solid var(--highlight-border); font-size: .92rem; line-height: 1.7; border-radius: 0 4px 4px 0; }
+
+    /* ---------- News ---------- */
+    .section-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 18px; }
+    .news-list { list-style: none; display: grid; gap: 8px; }
+    .news-item { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: baseline; font-size: .95rem; }
+    .news-date { font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); white-space: nowrap; }
+    .news-toggle { margin-top: 10px; background: none; border: none; font-family: var(--font-mono); font-size: .78rem; color: var(--accent); cursor: pointer; padding: 0; }
+    .news-toggle:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    /* ---------- Education / Experience ---------- */
+    .edu-list, .exp-list { list-style: none; display: grid; gap: 18px; }
+    .edu-item, .exp-item { display: grid; grid-template-columns: 72px 56px 1fr; gap: 16px; align-items: start; }
+    .edu-years, .exp-period { font-family: var(--font-mono); font-size: .74rem; color: var(--text-muted); line-height: 1.6; }
+    .edu-logo, .exp-logo { position: relative; width: 56px; height: 56px; border-radius: 6px; border: 1px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .68rem; color: var(--text-muted); text-align: center; line-height: 1.2; padding: 4px; overflow: hidden; }
+    .edu-content .school, .exp-content .org { font-weight: 600; font-size: 1rem; }
+    .edu-content .dept, .exp-content .role { color: var(--text-muted); font-size: .9rem; }
+    .edu-content .degree { color: var(--text-light); font-size: .82rem; font-family: var(--font-mono); margin-top: 2px; }
+
+    /* ---------- Publications ---------- */
+    .pub-list { list-style: none; display: grid; gap: 18px; }
+    .pub-item { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; }
+    .pub-thumb { position: relative; width: 120px; height: 84px; border-radius: 6px; border: 1px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .8rem; color: var(--text-muted); letter-spacing: .05em; overflow: hidden; }
+    .pub-thumb img, .exp-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pub-title { font-weight: 600; font-size: .98rem; line-height: 1.5; margin-bottom: 4px; }
+    .pub-authors { font-size: .88rem; color: var(--text-muted); margin-bottom: 4px; }
+    .pub-authors .self { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--highlight-border); text-underline-offset: 3px; }
+    .pub-venue { font-size: .82rem; }
+    .venue-name { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); }
+
+    /* ---------- Honors ---------- */
+    .honors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .honor-card { border: 1px solid var(--border); border-radius: 6px; background: #fffdf5; padding: 14px 16px; }
+    .award-name { font-weight: 600; font-size: .95rem; }
+    .award-event { color: var(--text-muted); font-size: .82rem; margin-top: 2px; }
+    .honors-other { list-style: none; display: grid; gap: 8px; }
+    .honors-other li { display: grid; grid-template-columns: 72px 1fr; gap: 14px; font-size: .92rem; align-items: baseline; }
+    .h-year { font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); }
+    .skills-line { color: var(--text-muted); font-size: .88rem; }
+    .skills-line .skill-tag { display: inline-block; background: var(--tag-bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px 12px; margin: 0 6px 8px 0; font-size: .8rem; font-family: var(--font-mono); color: var(--text); }
+
+    .site-footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--text-light); font-family: var(--font-mono); font-size: .74rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 760px) {
+      .container { padding: 36px 20px 60px; }
+      .site-header h1 { font-size: 2.6rem; }
+      .bio-section { grid-template-columns: 1fr; }
+      .bio-avatar { justify-self: center; }
+      .pub-item { grid-template-columns: 1fr; }
+      .pub-thumb { width: 100%; }
+      .edu-item, .exp-item { grid-template-columns: 1fr; gap: 8px; }
+      .honors-grid { grid-template-columns: 1fr; }
+      .news-item, .honors-other li { grid-template-columns: 60px 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header class="site-header">
+    <h1>Muyang Xu / 许穆杨</h1>
+    <p class="tagline">
+      🎓 计算机科学与技术专业（本科生）
+      <span class="dot">·</span>
+      🔬 智能故障诊断 / 脑机接口 / 嵌入式智能系统
+      <span class="dot">·</span>
+      🏆 3 项国家级一等奖 · 均为第一负责人
+    </p>
+  </header>
+
+  <hr class="unseen-section-divider" />
+
+  <section class="bio-section" id="about">
+    <div class="bio-avatar">
+      <img src="assets/rong/avatar.png" alt="Muyang Xu"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+      <div class="avatar-placeholder" style="display:none;">许</div>
+    </div>
+    <div class="bio-text">
+      <p>
+        Hi! I am <strong>Muyang Xu (许穆杨)</strong>, an undergraduate student majoring in Computer Science and Technology at Anhui Jianzhu University, in the joint undergraduate training program with Nanjing University of Information Science and Technology.
+      </p>
+      <p>
+        My research focuses on <strong>intelligent fault diagnosis</strong>, <strong>biomedical data analysis</strong>, and <strong>brain-computer interfaces</strong>. I have published 2 SCI journal papers (third and fourth author, both in print) and hold 1 granted invention patent, and I have won 3 national first prizes and 1 national second prize as first project lead, including a National Innovation Training Program project.
+      </p>
+
+      <details>
+        <summary>Detailed Profile (详细个人介绍)</summary>
+        <div class="bio-detail">
+          <p>许穆杨，安徽建筑大学与南京信息工程大学联合培养的计算机科学与技术专业本科生。</p>
+          <p>以第三作者、第四作者身份各发表 SCI 期刊论文 1 篇（Journal of Process Control、International Journal of Molecular Sciences，均已见刊）；作为第五发明人获授权发明专利 1 项。</p>
+          <p>主持国家级大学生创新创业训练计划项目（脑机接口手康复系统），并以第一负责人身份获中国机器人及人工智能大赛、全国大学生智能汽车竞赛全国总决赛一等奖等 3 项国家级奖项。</p>
+          <p>在科研与工程项目之外，正在系统学习操作系统、算法与数据结构、计算机体系结构、计算机网络等核心课程。</p>
+        </div>
+      </details>
+
+      <div class="highlight-box">
+        科研合作与学术交流欢迎联系（联系方式即将更新）。
+      </div>
+    </div>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="news">
+    <h2 class="section-title">News</h2>
+    <ul class="news-list" id="news-list">
+      <li class="news-item">
+        <span class="news-date">2026</span>
+        <span class="news-content">🎉 第四作者论文发表于 International Journal of Molecular Sciences（SCI）</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">2026</span>
+        <span class="news-content">🎉 第三作者论文发表于 Journal of Process Control（SCI）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2026</span>
+        <span class="news-content">🏆 中国机器人及人工智能大赛全国总决赛一等奖（第一负责人）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2026</span>
+        <span class="news-content">🏆 中国国际大学生创新大赛安徽赛区金奖（第一负责人）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2025</span>
+        <span class="news-content">🏆 中国机器人及人工智能大赛全国总决赛一等奖（第一负责人）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2025</span>
+        <span class="news-content">🏆 第二十届全国大学生智能汽车竞赛全国总决赛一等奖（第一负责人）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2025</span>
+        <span class="news-content">🏆 睿抗机器人开发者大赛全国总决赛二等奖（第一负责人）</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">2025</span>
+        <span class="news-content">🎖️ 获南京信息工程大学校长奖学金</span>
+      </li>
+      <li class="news-item news-hidden">
+        <span class="news-date">—</span>
+        <span class="news-content">🎖️ 发明专利「基于多模态时序数据深度学习的轻度抑郁症动态预测系统」获授权（第五发明人）</span>
+      </li>
+    </ul>
+    <button class="news-toggle" id="news-toggle-btn" onclick="toggleNews()">Show more ▾</button>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <ul class="edu-list">
+      <li class="edu-item">
+        <div class="edu-years">2024.09<br/>—<br/>至今</div>
+        <div class="edu-logo">AHJZU</div>
+        <div class="edu-content">
+          <div class="school">Anhui Jianzhu University · 安徽建筑大学</div>
+          <div class="dept">Computer Science and Technology · 计算机科学与技术（本科）</div>
+          <div class="degree">Joint Undergraduate Training Program with Nanjing University of Information Science &amp; Technology · 与南京信息工程大学联合培养</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="publications">
+    <h2 class="section-title">Publications</h2>
+    <ul class="pub-list">
+      <li class="pub-item">
+        <div class="pub-thumb"><span>JPC</span><img src="assets/rong/pub-jpc.png" alt="" onerror="this.remove()" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Supervised Boltzmann-machine-based Voting Method for AHU Sensor Fault Diagnosis</div>
+          <div class="pub-authors">Hao Wang†, Ying Yan†, <span class="self">Muyang Xu</span>, Shanjin Rong, Zhixuan Zhang, Jun Cai, Edmond-Qi Wu, Liangliang Sun <span style="color:var(--text-light);font-size:.76rem;">(† 共同第一作者)</span></div>
+          <div class="pub-venue"><span class="venue-name">Journal of Process Control · Vol. 165 · 2026 · Third Author</span> <a href="https://doi.org/10.1016/j.jprocont.2026.103809" target="_blank" style="font-family:var(--font-mono);font-size:.74rem;">[DOI]</a></div>
+        </div>
+      </li>
+      <li class="pub-item">
+        <div class="pub-thumb"><span>IJMS</span><img src="assets/rong/pub-ijms.png" alt="" onerror="this.remove()" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Transcriptomic Identification of Diagnostic Biomarkers for Alcohol-Associated Liver Cirrhosis: Integration of Population-Level Epidemiology with Multi-Cohort Transcriptomic Analysis</div>
+          <div class="pub-authors">Hao Wang, Wenzhang Ding, Linjie Zhang, <span class="self">Muyang Xu</span>, Jing Sui</div>
+          <div class="pub-venue">
+            <span class="venue-name">International Journal of Molecular Sciences · 2026 · 27(13): 5809 · Fourth Author</span>
+            <a href="https://doi.org/10.3390/ijms27135809" target="_blank" style="font-family:var(--font-mono);font-size:.74rem;">[DOI]</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub-item">
+        <div class="pub-thumb"><span>Patent</span><img src="assets/rong/pub-patent.png" alt="" onerror="this.remove()" /></div>
+        <div class="pub-body">
+          <div class="pub-title">基于多模态时序数据深度学习的轻度抑郁症动态预测系统</div>
+          <div class="pub-authors">发明专利 · 第五发明人</div>
+          <div class="pub-venue"><span class="venue-name">已授权 · Granted Invention Patent</span></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="projects">
+    <h2 class="section-title">Research Projects</h2>
+    <ul class="exp-list">
+      <li class="exp-item">
+        <div class="exp-period">国家级<br/>大创项目</div>
+        <div class="exp-logo"><span>BCI</span><img src="assets/rong/proj-bci.png" alt="" onerror="this.remove()" /></div>
+        <div class="exp-content">
+          <div class="org">意驱新生——面向脑卒中软瘫期的多模态脑机接口手康复系统</div>
+          <div class="role">第一负责人 · Multi-Modal BCI Hand Rehabilitation System for Stroke Patients</div>
+        </div>
+      </li>
+      <li class="exp-item">
+        <div class="exp-period">国家级<br/>一等奖×2</div>
+        <div class="exp-logo"><span>IV</span><img src="assets/rong/proj-car.png" alt="" onerror="this.remove()" /></div>
+        <div class="exp-content">
+          <div class="org">智能汽车与自主驾驶系统研发</div>
+          <div class="role">第一负责人 · 智能汽车竞赛国一 · 中国机器人及AI大赛国一 · Raspberry Pi / OpenCV / YOLOv5</div>
+        </div>
+      </li>
+      <li class="exp-item">
+        <div class="exp-period">国家级<br/>一等奖</div>
+        <div class="exp-logo"><span>SLAM</span><img src="assets/rong/proj-robot.png" alt="" onerror="this.remove()" /></div>
+        <div class="exp-content">
+          <div class="org">智慧药房自主配送机器人系统</div>
+          <div class="role">第一负责人 · 中国机器人及AI大赛国一 · ROS / Cartographer / SLAM</div>
+        </div>
+      </li>
+      <li class="exp-item">
+        <div class="exp-period">竞赛<br/>项目</div>
+        <div class="exp-logo"><span>EEG</span><img src="assets/rong/proj-eeg.png" alt="" onerror="this.remove()" /></div>
+        <div class="exp-content">
+          <div class="org">非侵入式脑电采集与六轴机械臂控制系统</div>
+          <div class="role">第一负责人 · STM32 / ADS1299 / 8通道EEG / PyQt5</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="honors">
+    <h2 class="section-title">Honors &amp; Awards</h2>
+    <div class="honors-grid">
+      <div class="honor-card">
+        <div class="award-name">中国机器人及人工智能大赛 · 国家级一等奖 ×2</div>
+        <div class="award-event">2025 &amp; 2026 · 全国总决赛 · 第一负责人</div>
+      </div>
+      <div class="honor-card">
+        <div class="award-name">全国大学生智能汽车竞赛 · 国家级一等奖</div>
+        <div class="award-event">2025 · 第二十届 · 全国总决赛 · 第一负责人</div>
+      </div>
+      <div class="honor-card">
+        <div class="award-name">睿抗机器人开发者大赛 · 国家级二等奖</div>
+        <div class="award-event">2025 · 全国总决赛 · 第一负责人</div>
+      </div>
+      <div class="honor-card">
+        <div class="award-name">南京信息工程大学校长奖学金</div>
+        <div class="award-event">2025</div>
+      </div>
+    </div>
+
+    <ul class="honors-other" id="honors-other-list">
+      <li class="honors-hidden"><span class="h-year">2026</span><span>中国国际大学生创新大赛安徽赛区金奖（第一负责人）</span></li>
+      <li class="honors-hidden"><span class="h-year">2025</span><span>安徽省“挑战杯”大学生创业计划竞赛铜奖（第一负责人）</span></li>
+      <li class="honors-hidden"><span class="h-year">2025</span><span>全国大学生嵌入式芯片与系统设计竞赛中部赛区二等奖（第一负责人）</span></li>
+      <li class="honors-hidden"><span class="h-year">2025</span><span>全球校园人工智能算法精英大赛省级三等奖（第一负责人）</span></li>
+    </ul>
+    <button class="news-toggle" id="honors-toggle-btn" onclick="toggleHonors()">Show more ▾</button>
+  </section>
+
+  <hr class="unseen-section-divider" />
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <p class="skills-line">
+      <span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">MATLAB</span><span class="skill-tag">PyTorch</span><span class="skill-tag">PaddlePaddle</span><span class="skill-tag">OpenCV</span><span class="skill-tag">YOLOv5</span><span class="skill-tag">ROS</span><span class="skill-tag">STM32</span><span class="skill-tag">Raspberry Pi</span><span class="skill-tag">LangGraph</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Linux / Git</span>
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <p>© Muyang Xu / 许穆杨</p>
+    <p>Latest updated · November 2026</p>
+  </footer>
+
+</div>
+
+<script>
+  function toggleNews() {
+    const hiddenItems = document.querySelectorAll('.news-item.news-hidden');
+    const btn = document.getElementById('news-toggle-btn');
+    const isHidden = hiddenItems[0] && getComputedStyle(hiddenItems[0]).display === 'none';
+    hiddenItems.forEach(item => { item.style.display = isHidden ? 'grid' : 'none'; });
+    btn.textContent = isHidden ? 'Show less ▴' : 'Show more ▾';
+  }
+  function toggleHonors() {
+    const hiddenItems = document.querySelectorAll('.honors-other li.honors-hidden');
+    const btn = document.getElementById('honors-toggle-btn');
+    const isHidden = hiddenItems[0] && getComputedStyle(hiddenItems[0]).display === 'none';
+    hiddenItems.forEach(item => { item.style.display = isHidden ? 'grid' : 'none'; });
+    btn.textContent = isHidden ? 'Show less ▴' : 'Show more ▾';
+  }
+</script>
+</body>
+</html>
