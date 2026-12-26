@@ -1,199 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muyang Xu | 许穆杨</title>
-  <meta name="description" content="Personal academic homepage of Muyang Xu (许穆杨), undergraduate in Computer Science and Technology. Intelligent fault diagnosis, biomedical data analysis, brain-computer interfaces, embedded systems." />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
-    :root {
-      --global-bg-color: #ffffff;
-      --global-text-color: #454545;
-      --global-text-color-light: #8f8f8f;
-      --global-theme-color: #1565c0;
-      --global-theme-color-light: rgba(21, 101, 192, .12);
-      --global-hover-color: #0d47a1;
-      --global-divider-color: rgba(0,0,0,.125);
-      --global-card-bg-color: #f9f9f9;
-      --global-badge-bg: #495057;
-      --global-code-bg: #f5f5f5;
-    }
-    html.dark {
-      --global-bg-color: #242424;
-      --global-text-color: #e2e2e2;
-      --global-text-color-light: #a0a0a0;
-      --global-theme-color: #7ab8f5;
-      --global-theme-color-light: rgba(122, 184, 245, .14);
-      --global-hover-color: #9ac8f8;
-      --global-divider-color: rgba(255,255,255,.14);
-      --global-card-bg-color: #2c2c2c;
-      --global-badge-bg: #ced4da;
-      --global-code-bg: #1e1e1e;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans', 'Noto Serif SC', -apple-system, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--global-text-color);
-      background-color: var(--global-bg-color);
-    }
-
-    a { color: var(--global-theme-color); text-decoration: none; }
-    a:hover { color: var(--global-hover-color); text-decoration: underline; }
-    strong { color: var(--global-text-color); }
-
-    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-
-    /* ---------- Navbar ---------- */
-    .navbar { border-bottom: 1px solid var(--global-divider-color); background: var(--global-bg-color); position: sticky; top: 0; z-index: 10; }
-    .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .navbar a.site-title { font-size: 1.05rem; font-weight: 600; color: var(--global-text-color); }
-    .navbar nav { display: flex; gap: 22px; align-items: center; }
-    .navbar nav a { font-size: .85rem; color: var(--global-text-color); }
-    .navbar nav a:hover { color: var(--global-theme-color); text-decoration: none; }
-    .theme-toggle { background: none; border: 1px solid var(--global-divider-color); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; font-size: .9rem; line-height: 1; color: var(--global-text-color); }
-    .lang-switch { font-size: .78rem; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 3px 13px; }
-    .lang-switch:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); text-decoration: none; }
-
-    /* ---------- Layout rows ---------- */
-    section { padding-top: 44px; }
-    h2.section-title { font-size: 1.5rem; font-weight: 600; color: var(--global-text-color); margin-bottom: 20px; }
-    h3.pub-title { font-size: 1.02rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
-    h3.pub-title a { color: var(--global-text-color); }
-    h3.pub-title a:hover { color: var(--global-theme-color); }
-
-    .about-row { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
-    .profile { text-align: center; }
-    .profile img { width: 68%; max-width: 220px; border-radius: 50%; border: 1px solid var(--global-divider-color); }
-    .profile .name { font-size: 1.6rem; font-weight: 700; color: var(--global-text-color); margin-top: 16px; }
-    .profile .role { font-size: .95rem; color: var(--global-text-color-light); margin-top: 4px; }
-    .profile .affiliations { font-size: .85rem; color: var(--global-text-color-light); margin-top: 14px; text-align: left; padding-left: 18%; }
-    .profile .affiliations p { margin-bottom: 6px; }
-    .profile .network { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .profile .network span { font-size: .72rem; font-family: 'JetBrains Mono', monospace; color: var(--global-text-color-light); border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 3px 12px; }
-
-    .news-list { list-style: none; }
-    .news-list li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: baseline; margin-bottom: 10px; font-size: .93rem; }
-    .news-list .n-date { font-weight: 700; color: var(--global-text-color); white-space: nowrap; }
-
-    /* ---------- Publication cards ---------- */
-    .year-heading { font-size: 1.15rem; font-weight: 700; color: var(--global-text-color); margin: 30px 0 14px; }
-    .paper-card { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--global-divider-color); }
-    .paper-card img { width: 170px; height: 108px; object-fit: cover; border-radius: 4px; border: 1px solid var(--global-divider-color); display: block; }
-    .paper-meta p { font-size: .88rem; margin-bottom: 4px; }
-    .paper-meta .authors { color: var(--global-text-color-light); }
-    .paper-meta .authors .self { font-weight: 600; color: var(--global-text-color); }
-    .paper-meta .venue { font-style: italic; color: var(--global-text-color-light); }
-    .badge-row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .badge { display: inline-block; font-size: .72rem; font-weight: 600; background: var(--global-badge-bg); color: var(--global-bg-color); border-radius: 999px; padding: 3px 14px; }
-    .badge.outline { background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); }
-    .badge:hover { background: var(--global-theme-color); color: #fff; text-decoration: none; }
-    details.bibtex { margin-top: 8px; font-size: .8rem; }
-    details.bibtex summary { cursor: pointer; color: var(--global-theme-color); font-family: 'JetBrains Mono', monospace; user-select: none; }
-    details.bibtex pre { margin-top: 8px; padding: 12px; background: var(--global-code-bg); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: .72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
-
-    /* ---------- Project repo cards ---------- */
-    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .repo-card { border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 18px 20px; }
-    .repo-card h3 { font-size: .98rem; font-weight: 600; margin-bottom: 4px; }
-    .repo-card .repo-type { font-size: .72rem; font-family: 'JetBrains Mono', monospace; color: var(--global-text-color-light); text-transform: uppercase; letter-spacing: .04em; }
-    .repo-card p { font-size: .86rem; color: var(--global-text-color-light); margin-top: 8px; }
-    .repo-card .tech { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
-    .repo-card .tech span { font-size: .7rem; background: var(--global-theme-color-light); color: var(--global-theme-color); border-radius: 999px; padding: 2px 10px; }
-
-    footer { margin-top: 60px; padding: 26px 0 34px; border-top: 1px solid var(--global-divider-color); font-size: .8rem; color: var(--global-text-color-light); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-    @media (max-width: 760px) {
-      .about-row { grid-template-columns: 1fr; }
-      .profile { justify-self: center; }
-      .profile .affiliations { padding-left: 0; text-align: center; }
-      .paper-card { grid-template-columns: 1fr; }
-      .paper-card img { width: 100%; height: auto; }
-      .repo-grid { grid-template-columns: 1fr; }
-      .navbar nav { gap: 12px; }
-      .navbar nav a:nth-child(n+5) { display: none; }
-    }
-  </style>
-</head>
-<body>
-
-<header class="navbar">
-  <div class="container navbar-inner">
-    <a class="site-title" href="#about">Muyang Xu</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-      <a class="lang-switch" href="alfolio-zh.html">中文</a>
-      <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme" onclick="toggleTheme()">🌙</button>
-    </nav>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- ============ About ============ -->
-  <section id="about">
-    <div class="about-row">
-      <div class="profile">
-        <img src="assets/rong/avatar.png" alt="Muyang Xu" />
-        <div class="name">Muyang Xu <span style="font-weight:400;">许穆杨</span></div>
-        <div class="role">Computer Science Undergraduate</div>
-        <div class="affiliations">
-          <p>Anhui Jianzhu University</p>
-          <p>Joint Undergraduate Training Program with Nanjing University of Information Science &amp; Technology</p>
-        </div>
-        <div class="network">
-          <span>Hefei, China</span>
-        </div>
-      </div>
-
-      <div>
-        <p style="margin-bottom:16px;">
-          Hi! I am <strong>Muyang Xu</strong> (许穆杨), an undergraduate student majoring in Computer Science and Technology at Anhui Jianzhu University, in the joint undergraduate training program with Nanjing University of Information Science &amp; Technology.
-        </p>
-        <p style="margin-bottom:16px;">
-          My research focuses on <strong>intelligent fault diagnosis</strong>, <strong>biomedical data analysis</strong>, and <strong>brain-computer interfaces</strong>. I have published 2 SCI journal papers (third and fourth author, both in print), hold 1 granted invention patent, and have won 3 national first prizes and 1 national second prize as first project lead, along with a Provincial Gold award in the China International College Students' Innovation Competition and the President Scholarship of NUIST.
-        </p>
-        <p style="margin-bottom:24px;">
-          Alongside research and engineering projects, I am currently strengthening my foundations in operating systems, algorithms, computer architecture, computer networks, and other core areas of computer science.
-        </p>
-
-        <h2 class="section-title" style="font-size:1.25rem;">News</h2>
-        <ul class="news-list">
-          <li><span class="n-date">2026</span><span>Fourth-author paper published in <em>International Journal of Molecular Sciences</em> (SCI indexed)</span></li>
-          <li><span class="n-date">2026</span><span>Third-author paper published in <em>Journal of Process Control</em> (SCI indexed)</span></li>
-          <li><span class="n-date">2026</span><span>National First Prize, China Robot and AI Competition — National Finals, as project lead</span></li>
-          <li><span class="n-date">2026</span><span>Provincial Gold, China International College Students' Innovation Competition (Anhui Division), as project lead</span></li>
-          <li><span class="n-date">2025</span><span>National First Prize, China Robot and AI Competition — National Finals, as project lead</span></li>
-          <li><span class="n-date">2025</span><span>National First Prize, National University Student Intelligent Car Competition — National Finals, as project lead</span></li>
-          <li><span class="n-date">2025</span><span>National Second Prize, RAICOM Robot Developer Competition — National Finals, as project lead</span></li>
-          <li><span class="n-date">2025</span><span>President Scholarship, Nanjing University of Information Science &amp; Technology</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Publications ============ -->
-  <section id="publications">
-    <h2 class="section-title">Publications</h2>
-
-    <div class="year-heading">2026</div>
-
-    <div class="paper-card">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muyang Xu | Academic homepage</title>
+<meta name="description" content="Muyang Xu · Intelligent signal processing, computer vision and robotics">
+<link rel="stylesheet" href="academic.css"></head>
+<body><header><nav><a class="brand" href="#about">Muyang Xu</a><a href="#news">News</a><a href="#publications">Papers</a><a href="#projects">Projects</a><a href="#honors">Honors</a><a class="lang" href="alfolio-zh.html">中文</a><button aria-label="Toggle theme" id="mode">◐</button></nav></header>
+<main><section id="about">
+<img class="portrait" src="assets/rong/avatar.png" alt="Muyang Xu">
+<div><h1>Muyang Xu <span>许穆杨</span></h1>
+<p class="degree">B.Sc. in Computer Science and Technology · 2024–2028 (expected)</p>
+<p>Joint undergraduate program at Anhui Jianzhu University and Nanjing University of Information Science and Technology</p>
+<p class="intro">I work on intelligent signal processing, computer vision and robotics. My current research focuses on mapping snow from limited multispectral imagery and decoding imagined movements from EEG. I also lead a team developing a brain–computer interface for hand rehabilitation.</p>
+<div class="links"><a href="mailto:3052093298@qq.com">3052093298@qq.com</a><a href="https://github.com/muyang2715">GitHub</a><a download href="Muyang-Xu-en.pdf">Download CV ↓</a><span>muyang2715.github.io</span></div></div></section>
+<section id="news"><h2>News</h2><ul>
+<li><b>2026.11</b><span>Submitted my first-author paper to IEEE TGRS · <a href="#snow">SpatialPolyConv</a></span></li>
+<li><b>2026</b><span>Our papers on air handling unit fault diagnosis and transcriptomics were published. <a href="#published">View papers →</a></span></li></ul></section>
+<section id="publications"><h2>Manuscripts</h2>
+<div class="work" id="snow"><strong>SpatialPolyConv</strong> · First author · Under review
+<h3>A Spatially Preserving Polynomial Convolutional Network for Small-Sample Multispectral Snow Segmentation</h3><p>IEEE Transactions on Geoscience and Remote Sensing · Submitted 17 November 2026</p></div>
+<div class="work"><strong>Motor imagery EEG classification</strong> · In preparation
+<p>Using BCI Competition IV-2a, I study how band power and temporal modeling help distinguish imagined movements and evaluate performance by participant.</p></div>
+<h2 id="published">Published papers</h2><div class="paper-card">
       <img src="assets/rong/pub-ijms.png" alt="IJMS paper" />
       <div class="paper-meta">
         <h3 class="pub-title">Transcriptomic Identification of Diagnostic Biomarkers for Alcohol-Associated Liver Cirrhosis: Integration of Population-Level Epidemiology with Multi-Cohort Transcriptomic Analysis</h3>
         <p class="authors">Hao Wang, Wenzhang Ding, Linjie Zhang, <span class="self">Muyang Xu</span>, Jing Sui</p>
-        <p class="venue"><em>International Journal of Molecular Sciences</em>, vol. 27, no. 13, p. 5809, 2026</p>
-        <div class="badge-row">
+        <p class="venue"><em>International Journal of Molecular Sciences</em>, vol. 27, no. 13, 5809, 2026 · Fourth author</p>
+        <p>Contributed to software, formal analysis, data curation and visualization.</p><div class="badge-row">
           <a class="badge" href="https://doi.org/10.3390/ijms27135809" target="_blank" rel="noreferrer">DOI</a>
           <a class="badge outline" href="https://www.mdpi.com/journal/ijms" target="_blank" rel="noreferrer">Journal</a>
         </div>
@@ -218,7 +50,7 @@
       <div class="paper-meta">
         <h3 class="pub-title">Supervised Boltzmann-machine-based Voting Method for AHU Sensor Fault Diagnosis</h3>
         <p class="authors">Hao Wang†, Ying Yan†, <span class="self">Muyang Xu</span>, Shanjin Rong, Zhixuan Zhang, Jun Cai, Edmond-Qi Wu, Liangliang Sun <span style="font-size:.76rem;">(† equal contribution)</span></p>
-        <p class="venue"><em>Journal of Process Control</em>, vol. 165, 2026</p>
+        <p class="venue"><em>Journal of Process Control</em>, vol. 165, 103809, 2026 · Third author</p>
         <div class="badge-row">
           <a class="badge" href="https://doi.org/10.1016/j.jprocont.2026.103809" target="_blank" rel="noreferrer">DOI</a>
         </div>
@@ -229,6 +61,7 @@
   author  = {Wang, Hao and Yan, Ying and Xu, Muyang and Rong, Shanjin and Zhang, Zhixuan and Cai, Jun and Wu, Edmond-Qi and Sun, Liangliang},
   journal = {Journal of Process Control},
   volume  = {165},
+  pages   = {103809},
   year    = {2026},
   doi     = {10.1016/j.jprocont.2026.103809}
 }</pre>
@@ -236,71 +69,30 @@
       </div>
     </div>
 
-    <div class="year-heading" style="margin-top:14px;">Patents</div>
-    <div class="paper-card">
-      <img src="assets/rong/pub-patent.png" alt="Patent" />
-      <div class="paper-meta">
-        <h3 class="pub-title">基于多模态时序数据深度学习的轻度抑郁症动态预测系统</h3>
-        <p class="authors">Invention patent · Fifth inventor</p>
-        <p class="venue"><em>Granted</em>, 2025 or earlier (year per certificate)</p>
-        <div class="badge-row">
-          <span class="badge outline">Granted Invention Patent</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Projects ============ -->
-  <section id="projects">
-    <h2 class="section-title">Projects</h2>
-    <div class="repo-grid">
-      <div class="repo-card">
-        <p class="repo-type">National Innovation Training Program · Project Lead</p>
-        <h3>Multi-Modal BCI Hand Rehabilitation System for Stroke Patients</h3>
-        <p>Brain-computer interface rehabilitation system for stroke patients with hand dysfunction, developed with partner hospitals and research institutes.</p>
-        <div class="tech"><span>BCI</span><span>Medical AI</span><span>Rehabilitation Robotics</span></div>
-      </div>
-      <div class="repo-card">
-        <p class="repo-type">National First Prizes ×2 · Project Lead</p>
-        <h3>Intelligent Vehicle and Autonomous Driving Systems</h3>
-        <p>Raspberry Pi edge platform with lane tracking, obstacle and garage detection (FSM + adaptive PD control), and a CNN behavior-cloning driving model with YOLOv5 traffic-sign recognition.</p>
-        <div class="tech"><span>Raspberry Pi</span><span>OpenCV</span><span>YOLOv5</span><span>PyTorch</span></div>
-      </div>
-      <div class="repo-card">
-        <p class="repo-type">National First Prize · Project Lead</p>
-        <h3>Smart Pharmacy Autonomous Delivery Robot</h3>
-        <p>ROS + Cartographer mobile robot with lidar, depth camera and odometry; QR-code task parsing, multi-target delivery scheduling and voice feedback.</p>
-        <div class="tech"><span>ROS</span><span>SLAM</span><span>Cartographer</span></div>
-      </div>
-      <div class="repo-card">
-        <p class="repo-type">Embedded systems competition · Project Lead</p>
-        <h3>Non-Invasive EEG Acquisition and Six-Axis Robotic Arm Control</h3>
-        <p>STM32 + ADS1299 8-channel dry-electrode EEG board (500 Hz sampling, BP/ERD features) with a PyQt5 host application and PWM-driven six-axis arm.</p>
-        <div class="tech"><span>STM32</span><span>ADS1299</span><span>PyQt5</span></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Muyang Xu</span>
-    <span>Last updated · November 2026</span>
-  </footer>
-
-</main>
-
+    </section>
+<section id="patents"><h2>Granted patent</h2><h3>Dynamic prediction of mild depression using deep learning on multimodal time series</h3><p>Fifth inventor</p></section>
+<section id="projects"><h2>Projects</h2><h3 class="group">Robotics & embedded systems</h3><div class="grid"><article><img loading="lazy" src="assets/rong/proj-bci.png" alt="Project illustration"><h4>Multimodal BCI for hand rehabilitation</h4><p>I lead a national undergraduate innovation project. After visits to three medical institutions, I coordinated EEG processing, hardware design and hand exercises for the flaccid stage after stroke.</p><small>BCI / Rehabilitation</small></article>
+<article><img loading="lazy" src="assets/rong/proj-car.png" alt="Project illustration"><h4>Autonomous driving</h4><p>I used a state machine to switch between lane following, crossing detection and cone avoidance on a 5G vehicle. For urban driving, I trained a CNN on steering labels and used YOLOv5 for traffic signs.</p><small>Raspberry Pi / OpenCV / PyTorch</small></article>
+<article><img loading="lazy" src="assets/rong/proj-robot.png" alt="Project illustration"><h4>Autonomous pharmacy delivery</h4><p>I combined lidar, depth and odometry for mapping and localization. The robot reads QR codes to select delivery windows, waits when a window is busy and returns after delivery.</p><small>ROS / Cartographer / ZBar</small></article>
+<article><img loading="lazy" src="assets/rong/proj-eeg.png" alt="Project illustration"><h4>EEG acquisition and robotic arm control</h4><p>I designed an eight-channel dry-electrode system sampling at 500 Hz, extracted band power and event-related desynchronization, and built monitoring and PWM control for a six-axis arm.</p><small>STM32 / ADS1299 / PyQt5</small></article>
+<article><h4>Agricultural robotics and pollination</h4><p>I built a Jetson navigation stack, combined color cues with YOLOv5 for flower detection and coordinated ground routes across multiple zones with Tello waypoint flights.</p><small>ROS / Gmapping / AMCL / YOLOv5</small></article>
+</div><h3 class="group">Computer vision & biomedical data</h3><div class="grid"><article><h4>SiamCAR object tracking</h4><p>I ran ablations on the classification, centerness and bounding-box branches and compared tracking behavior sequence by sequence.</p><small>SiamCAR / Ablation studies</small></article>
+<article><h4>NIOPN for seizure classification</h4><p>I explored lightweight networks with fractional powers, grouped Bonn EEG segments by recording to prevent leakage across splits and assessed probability calibration.</p><small>EEG / NIOPN / Calibration</small></article>
+<article><h4>Retinal image analysis</h4><p>I compared Hessian filtering and morphological methods for vessel segmentation on DRIVE and built a web viewer for vessel masks and optic cup and disc boundaries.</p><small>MATLAB / DRIVE</small></article>
+<article><h4>PQQ–PRDX5 molecular dynamics</h4><p>I organized nine trajectories from three systems and compared trends across replicates to assess their consistency.</p><small>Molecular dynamics / Data analysis</small></article>
+</div><h3 class="group">Software & interaction</h3><div class="grid"><article><h4>Interactive Jinniuhu campus</h4><p>I prepared a campus model in Blender, exported it as GLB and built a browser walkthrough with three lighting settings.</p><small>Blender / Three.js</small></article>
+<article><h4>Qingsong Xiangban · eldercare prototype</h4><p>I connected ESP32 devices to mobile and web clients and implemented accounts and messaging for shared access to device information.</p><small>Flutter / Flask / MongoDB Atlas</small></article>
+<article><h4>Crate · Chinese shopping assistant</h4><p>I adapted an open-source assistant for Chinese shopping workflows, adding tools for orders, shipping, returns and recommendations with persistent conversation history.</p><small>LangGraph / FastAPI / Streamlit / SQLite</small></article>
+</div></section>
+<section id="honors"><h2>Selected honors</h2><p>As team lead, I received three national first prizes and one national second prize.</p>
+<ul><li><b>2026</b><span>28th China Robot and AI Competition · National First Prize</span></li><li><b>2026</b><span>China International College Students’ Innovation Competition · Anhui Gold</span></li><li><b>2025</b><span>27th China Robot and AI Competition · National First Prize</span></li><li><b>2025</b><span>20th National University Student Intelligent Car Competition · National First Prize</span></li><li><b>2025</b><span>RAICOM Robotics Developer Competition · National Second Prize</span></li><li><b>2025</b><span>President’s Scholarship · Nanjing University of Information Science and Technology</span></li></ul><p class="extra">Additional awards include Anhui Bronze in the Challenge Cup entrepreneurship competition, Central Region Second Prize in the National Undergraduate Embedded Chip and System Design Competition and a provincial Third Prize in the Global Campus AI Algorithm Competition.</p></section>
+<section id="skills"><h2>Technical skills</h2>
+<p>Python · C/C++ · MATLAB · PyTorch · OpenCV · ROS · STM32 · FastAPI · Three.js</p></section>
+<footer>© 2026 Muyang Xu · Updated December 2026 <a href="#about">↑ Back to top</a></footer></main>
 <script>
-  // al-folio 式明暗切换（记忆到 localStorage）
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-    document.getElementById('theme-btn').textContent = '☀️';
-  }
-  function toggleTheme() {
-    const root = document.documentElement;
-    const dark = root.classList.toggle('dark');
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-    document.getElementById('theme-btn').textContent = dark ? '☀️' : '🌙';
-  }
-</script>
-</body>
-</html>
+const root=document.documentElement,mode=document.querySelector('#mode');
+function theme(value){root.dataset.theme=value;mode.setAttribute('aria-pressed',value==='dark')}
+theme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+mode.onclick=()=>{theme(root.dataset.theme==='dark'?'light':'dark');localStorage.setItem('theme',root.dataset.theme)};
+if(location.hash)document.querySelector('.lang').hash=location.hash;
+</script></body></html>
