@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>人工智能期末高频选填速背 · 交互刷题</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-soft: #1e3a5f;
+    --success: #4ade80;
+    --success-bg: #052e16;
+    --danger: #f87171;
+    --danger-bg: #450a0a;
+    --warn: #fbbf24;
+    --warn-bg: #451a03;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 20px 14px 60px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 0.85rem; color: var(--muted); }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.primary:hover { opacity: 0.92; color: #fff; }
+  .btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.83rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .tab .badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: rgba(128,128,128,0.16);
+  }
+  .tab.active .badge { background: rgba(255,255,255,0.25); }
+
+  .stats-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .tag.single { background: var(--primary-soft); color: var(--primary); }
+  .tag.multi { background: var(--warn-bg); color: var(--warn); }
+  .tag.fill { background: #f3e8ff; color: #7e22ce; }
+  [data-theme="dark"] .tag.fill { background: #3b0764; color: #d8b4fe; }
+  .tag.cat { background: var(--bg); color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
+
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 72px;
+    padding: 0 8px;
+    margin: 0 3px;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .opt:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+  .opt.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+  .opt.locked { cursor: default; }
+  .opt-key {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--muted);
+  }
+  .opt.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .explain {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+    background: var(--bg);
+    font-size: 0.92rem;
+    display: none;
+  }
+  .explain.show { display: block; }
+  .explain.ok { border-left-color: var(--success); }
+  .explain.bad { border-left-color: var(--danger); }
+  .explain-title { font-weight: 700; margin-bottom: 4px; }
+
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .kbd-hint { font-size: 0.78rem; color: var(--muted); margin-top: 14px; text-align: center; }
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+  }
+  .empty-state h2 { color: var(--text); margin-bottom: 8px; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>人工智能期末高频选填速背</h1>
+      <div class="subtitle">严格紧扣考纲 · 已剔除概率与偏细冷门 · 填空均已转为选择</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="modeBtn" title="背诵模式直接显示答案与解析">📖 背诵模式：关</button>
+      <button class="btn" id="shuffleBtn">🔀 随机打乱</button>
+      <button class="btn" id="resetBtn">↺ 重置进度</button>
+      <button class="btn" id="themeBtn">🌙 夜间</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stats-bar">
+    <div class="stats-row">
+      <span id="posText">第 1 / 1 题</span>
+      <span id="scoreText">已答 0 ｜ 正确 0 ｜ 正确率 0% ｜ 错题本 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="card" id="quizCard"></div>
+
+  <div class="kbd-hint">快捷键：键盘 1–4 或 A–D 选择选项 · Enter / → 下一题 · ← 上一题</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ============ 一、高频排雷（单选/判断） ============
+  {
+    id: 1, cat: "排雷必刷", type: "single",
+    q: "根据课件内容，世界上第一台电子计算机是（ ）。",
+    opts: ["1946 年的 ENIAC", "1937–1941 年的 ABC（阿塔纳索夫-贝瑞计算机）", "1936 年的图灵机", "冯·诺依曼机 EDVAC"],
+    ans: [1],
+    exp: "第 1 章课件专门蓝字强调：世界第一台电子计算机是 ABC，不是 1946 年的 ENIAC。"
+  },
+  {
+    id: 2, cat: "排雷必刷", type: "single",
+    q: "被称为“人工智能之父”和“人工智能先驱”的分别是（ ）。",
+    opts: ["图灵；麦卡锡", "麦卡锡；图灵", "明斯基；香农", "费根鲍姆；图灵"],
+    ans: [1],
+    exp: "麦卡锡在 1956 年达特茅斯会议正式提出“人工智能”，被称为 AI 之父；图灵提出图灵机（1936）与图灵测试（1950），被称为 AI 先驱。"
+  },
+  {
+    id: 3, cat: "排雷必刷", type: "single",
+    q: "IBM 超级计算机“深蓝”正式击败国际象棋世界冠军卡斯帕罗夫是在（ ）。",
+    opts: ["1996 年", "1997 年", "2000 年", "2016 年"],
+    ans: [1],
+    exp: "1996 年卡斯帕罗夫 4:2 胜深蓝；1997 年深蓝 3.5:2.5 击败卡斯帕罗夫。"
+  },
+  {
+    id: 4, cat: "排雷必刷", type: "single",
+    q: "关于“知识”与“智力”的关系，下列说法正确的是（ ）。",
+    opts: ["智力是一切智能行为的基础", "知识是获取并应用智力的能力", "知识是一切智能行为的基础，智力是获取并应用知识求解问题的能力", "知识与智力互不相关"],
+    ans: [2],
+    exp: "智能是知识与智力的总和：知识是基础，智力是获取并应用知识求解问题的能力，千万别说反！"
+  },
+  {
+    id: 5, cat: "排雷必刷", type: "single",
+    q: "以下哪项推理形式属于典型的“逻辑谬误”（错误推理）？（ ）",
+    opts: ["假言推理：P, P→Q ⇒ Q", "拒取式推理：P→Q, ¬Q ⇒ ¬P", "否定前件：P→Q, ¬P ⇒ ¬Q", "假言三段论：P→Q, Q→R ⇒ P→R"],
+    ans: [2],
+    exp: "自然演绎两大经典谬误：否定前件（P→Q, ¬P ⇏ ¬Q）与肯定后件（P→Q, Q ⇏ P）。"
+  },
+  {
+    id: 6, cat: "排雷必刷", type: "single",
+    q: "关于正向推理与逆向推理，下列说法错误的是（ ）。",
+    opts: ["正向推理又称事实驱动推理", "逆向推理目的性强，利于向用户提供解释", "逆向推理比正向推理实现起来更简单", "默认推理（缺省推理）属于非单调推理"],
+    ans: [2],
+    exp: "逆向推理虽然目的性强，但需要判断假设是否为证据、处理多规则与多条件切换，实现比正向推理更复杂。"
+  },
+  {
+    id: 7, cat: "排雷必刷", type: "single",
+    q: "关于空子句（NIL）与单文字，下列说法正确的是（ ）。",
+    opts: ["空子句是永真的", "单个文字本身不是子句", "空子句不包含任何文字，是永假的、不可满足的", "空子句真值不确定"],
+    ans: [2],
+    exp: "子句是任何文字的析取式，单个文字本身也是子句；空子句 NIL 不含任何文字，永假且不可满足。"
+  },
+  {
+    id: 8, cat: "排雷必刷", type: "single",
+    q: "原谓词公式与其转化得到的子句集之间的关系是（ ）。",
+    opts: ["在逻辑上完全等价", "在不可满足性上是充要等价的", "毫无关系", "子句集恒为真"],
+    ans: [1],
+    exp: "由于 Skolem 化改变了公式语义，二者不一定逻辑等价，但在不可满足性上充要等价（定理 3.1）。"
+  },
+  {
+    id: 9, cat: "排雷必刷", type: "single",
+    q: "在鲁宾逊归结反演过程中，每次得到的归结式 C12 应当如何处理？（ ）",
+    opts: ["直接替换掉原来的亲本子句 C1、C2", "并入原子句集 S 中（保留亲本子句）", "删除原子句集 S", "单独存放不再参与归结"],
+    ans: [1],
+    exp: "推论 2（加入）才是充要等价：S1 不可满足 ⇔ S 不可满足；推论 1（代替）仅单向充分，删亲本会丢失信息。"
+  },
+  {
+    id: 10, cat: "排雷必刷", type: "single",
+    q: "在一阶谓词逻辑中，对子句集 S 反复归结但尚未推出空子句，则可以断定（ ）。",
+    opts: ["S 一定是可满足的", "S 一定是不可满足的", "既不能说 S 不可满足，也不能说 S 可满足", "一定算错了"],
+    ans: [2],
+    exp: "一阶谓词逻辑归结具有半可判定性：未推出空子句时不能下结论。"
+  },
+  {
+    id: 11, cat: "排雷必刷", type: "single",
+    q: "应用归结反演“证明定理”与“求解问题”的终止标志分别是（ ）。",
+    opts: ["均推出空子句 NIL", "推出空子句 NIL；推出仅含 ANSWER(答案) 的子句", "推出 ANSWER；推出空子句 NIL", "均推出永真式"],
+    ans: [1],
+    exp: "3.6 证明定理归结出空子句 NIL 即证毕；3.7 求解问题因析取了 ANSWER，最终归结出仅含 ANSWER(实参) 的子句。"
+  },
+  {
+    id: 12, cat: "排雷必刷", type: "single",
+    q: "关于专家系统的水平与程序综合的特点，下列说法正确的是（ ）。",
+    opts: ["专家系统只能接近、不可能超过人类专家", "专家系统可以达到甚至超过人类专家水平；程序综合只需告诉计算机“做什么”", "程序综合必须详细写出每一步“怎么做”", "专家系统不具有解释功能"],
+    ans: [1],
+    exp: "专家系统水平可达到甚至超过人类专家；程序综合只需告诉计算机“做什么”，无须说明“怎么做”。"
+  },
+
+  // ============ 二、第1章 绪论 ============
+  {
+    id: 13, cat: "第1章 绪论", type: "single",
+    q: "正式采用“人工智能（AI）”这一术语并标志学科诞生的时间与会议是（ ）。",
+    opts: ["1950 年图灵测试", "1956 年夏，美国达特茅斯大学研讨会", "1965 年归结原理会议", "1969 年 IJCAI 大会"],
+    ans: [1],
+    exp: "1956 年夏达特茅斯会议标志 AI 学科正式诞生；IJCAI 成立于 1969 年。"
+  },
+  {
+    id: 14, cat: "第1章 绪论", type: "single",
+    q: "1980 年语言哲学家约翰·塞尔提出“中文屋思考实验”，其目的是证明（ ）。",
+    opts: ["机器只要速度快就能思维", "即使通过图灵测试，也不能说明计算机真正能思维", "图灵测试只适用于英文", "机器已经具备人类意识"],
+    ans: [1],
+    exp: "中文屋实验表明纯符号匹配（外部行为模拟）不等于真正的语义理解与思维。"
+  },
+  {
+    id: 15, cat: "第1章 绪论", type: "single",
+    q: "1977 年提出“知识工程”概念，推动以知识为中心研究的是（ ）。",
+    opts: ["麦卡锡", "明斯基", "费根鲍姆", "鲁宾逊"],
+    ans: [2],
+    exp: "1977 年费根鲍姆在第五届 IJCAI 提出“知识工程”。"
+  },
+  {
+    id: 16, cat: "第1章 绪论", type: "single",
+    q: "关于人类获取外部世界信息的感知比例，正确的是（ ）。",
+    opts: ["80% 以上来自听觉，10% 来自视觉", "80% 以上来自视觉，10% 来自听觉", "50% 来自视觉，50% 来自听觉", "90% 来自触觉"],
+    ans: [1],
+    exp: "人类 80% 以上信息通过视觉获得，10% 通过听觉获得；感知负责信息输入，行为负责信息输出。"
+  },
+  {
+    id: 17, cat: "第1章 绪论", type: "single",
+    q: "三大经典专家系统 DENDRAL、MYCIN、PROSPECTOR 分别用于（ ）。",
+    opts: ["探矿、医疗、分子结构", "分子结构分析、感染性疾病诊断、探矿", "数学求解、青光眼、数论", "围棋、翻译、自动驾驶"],
+    ans: [1],
+    exp: "DENDRAL（首个，分子结构）、MYCIN（感染性疾病诊断治疗）、PROSPECTOR（探矿，发现钼矿）。"
+  },
+  {
+    id: 18, cat: "第1章 绪论", type: "single",
+    q: "我国中科院院士吴文俊建立的机器定理证明“吴方法”，其核心思想是（ ）。",
+    opts: ["将谓词公式化为子句集", "将几何代数化", "用神经网络逼近", "用遗传算法搜索"],
+    ans: [1],
+    exp: "吴文俊院士把几何代数化，建立了著名的机器定理证明“吴方法”。"
+  },
+  {
+    id: 19, cat: "第1章 绪论", type: "multi",
+    q: "【多选】1956 年共同发起达特茅斯会议的四位核心学者包括（ ）。",
+    opts: ["麦卡锡", "明斯基", "洛切斯特", "香农", "图灵"],
+    ans: [0, 1, 2, 3],
+    exp: "四发起人为麦卡锡、明斯基、洛切斯特、香农；图灵于 1954 年去世，未参加会议。"
+  },
+  {
+    id: 20, cat: "第1章 绪论", type: "multi",
+    q: "【多选】20 世纪人类三大科学技术成就是（ ）。",
+    opts: ["空间技术", "原子能技术", "人工智能", "区块链技术"],
+    ans: [0, 1, 2],
+    exp: "20 世纪三大科技成就：空间技术、原子能技术、人工智能。"
+  },
+  {
+    id: 21, cat: "第1章 绪论", type: "multi",
+    q: "【多选】智能概念的三大主要流派包括（ ）。",
+    opts: ["思维理论", "知识阈值理论", "进化理论", "概率论"],
+    ans: [0, 1, 2],
+    exp: "智能三大流派：思维理论、知识阈值理论、进化理论。"
+  },
+  {
+    id: 22, cat: "第1章 绪论", type: "multi",
+    q: "【多选】关于“形象思维（直感思维）”的特点，以下正确的有（ ）。",
+    opts: ["并行协同式处理", "形式化困难", "在信息变形或缺少情况下仍可能得到较满意结果", "串行处理、容易形式化"],
+    ans: [0, 1, 2],
+    exp: "串行、容易形式化、严密可靠是“逻辑思维（抽象思维）”的特点。"
+  },
+  {
+    id: 23, cat: "第1章 绪论", type: "multi",
+    q: "【多选】人工智能研究的基本内容包括哪五大方面？（选出全部正确项）",
+    opts: ["知识表示", "机器感知与机器思维", "机器学习", "机器行为"],
+    ans: [0, 1, 2, 3],
+    exp: "AI 研究五大内容：知识表示、机器感知、机器思维、机器学习、机器行为。"
+  },
+
+  // ============ 三、第2 & 3章 知识表示与确定性推理 ============
+  {
+    id: 24, cat: "第2-3章 核心", type: "single",
+    q: "十进制下“1+1=2”，二进制下“1+1=10”，这体现了知识的哪一特性？（ ）",
+    opts: ["不确定性", "相对正确性", "可表示性", "可利用性"],
+    ans: [1],
+    exp: "知识在特定条件及环境下才是正确的，称为相对正确性。"
+  },
+  {
+    id: 25, cat: "第2-3章 核心", type: "single",
+    q: "产生式表示法最主要的缺点之一是（ ）。",
+    opts: ["不能表示不确定知识", "不具有模块性", "不能表达结构性知识", "不够自然清晰"],
+    ans: [2],
+    exp: "产生式优点是自然、模块、有效、清晰；缺点是效率不高、不能表达结构性知识。"
+  },
+  {
+    id: 26, cat: "第2-3章 核心", type: "single",
+    q: "关于产生式与谓词逻辑中“蕴含式”的区别，下列说法错误的是（ ）。",
+    opts: ["产生式右部可以是操作（如“立即关闭风门”），而蕴含式不能", "产生式既可表示精确知识也可表示不精确知识", "产生式支持不精确（模糊）匹配，蕴含式要求精确匹配", "产生式与逻辑蕴含式完全等价，没有任何区别"],
+    ans: [3],
+    exp: "产生式 ≠ 逻辑蕴含式！这是第 2 章核心高频考点。"
+  },
+  {
+    id: 27, cat: "第2-3章 核心", type: "single",
+    q: "语义网络中，表示“实例→类”和“子类→父类”的有向弧分别是（ ）。",
+    opts: ["AKO；ISA", "ISA；AKO", "part-of；ISA", "AKO；part-of"],
+    ans: [1],
+    exp: "ISA（实例联系：我的饭桌→桌子）、AKO（泛化联系：桌子→家具）、part-of（聚集联系：桌腿→饭桌）。"
+  },
+  {
+    id: 28, cat: "第2-3章 核心", type: "single",
+    q: "命题“有一个人是所有雇员的经理”用一阶谓词逻辑表示，正确的是（ ）。",
+    opts: ["(∀x)(∃y)(Employee(x) → Manager(y, x))", "(∃y)(∀x)(Employee(x) → Manager(y, x))", "(∀x)(∀y)(Employee(x) → Manager(y, x))", "(∃x)(∃y)(Employee(x) ∧ Manager(y, x))"],
+    ans: [1],
+    exp: "(∃y) 在前表示“存在同一个人 y”管理所有雇员 x；(∀x)(∃y) 表示每个雇员各有自己的经理。"
+  },
+  {
+    id: 29, cat: "第2-3章 核心", type: "single",
+    q: "将谓词公式化为子句集进行 Skolem 化时，若存在量词 (∃y) 出现在全称量词 (∀x)(∀z) 的辖域内，应将 y 替换为（ ）。",
+    opts: ["一个新的个体常量 a", "一元函数 f(x)", "二元 Skolem 函数 f(x, z)", "直接删去量词保留 y"],
+    ans: [2],
+    exp: "存在量词不在任何全称辖域内用新常量；在全称辖域内必须用关于全部外层全称变元的 Skolem 函数替换。"
+  },
+  {
+    id: 30, cat: "第2-3章 核心", type: "single",
+    q: "若子句集 S 不含任何个体常量，也不含任何函数符号，则其海伯伦域（H 域）是（ ）。",
+    opts: ["空集 ∅", "单元素有限集 {α}", "无穷集", "无法构造"],
+    ans: [1],
+    exp: "无常量时任取常量 α 令 H0={α}（绝不为空集）；无函数符号时 H0=H1=…=H∞={α} 为有限集。"
+  },
+  {
+    id: 31, cat: "第2-3章 核心", type: "single",
+    q: "自然演绎推理最主要的缺点是（ ）。",
+    opts: ["表达证明过程不自然", "推理规则匮乏", "易产生组合爆炸，中间结论呈指数递增", "无法嵌入启发式知识"],
+    ans: [2],
+    exp: "自然演绎推理优点是自然、灵活、易嵌启发知识；核心缺点是易产生组合爆炸。"
+  },
+  {
+    id: 32, cat: "第2-3章 核心", type: "multi",
+    q: "【多选】引起知识“不确定性”的四大来源包括（ ）。",
+    opts: ["随机性", "模糊性", "经验性", "不完全性"],
+    ans: [0, 1, 2, 3],
+    exp: "不考概率计算，但四大不确定性来源常考多选：随机性、模糊性、经验、不完全性。"
+  },
+  {
+    id: 33, cat: "第2-3章 核心", type: "multi",
+    q: "【多选】选择知识表示方法的四项基本原则是（ ）。",
+    opts: ["充分表示领域知识", "有利于对知识的利用", "便于对知识的组织、维护与管理", "便于理解与实现"],
+    ans: [0, 1, 2, 3],
+    exp: "第 2 章必背四原则：充分表示、利于利用、便于组织维护管理、便于理解实现。"
+  },
+  {
+    id: 34, cat: "第2-3章 核心", type: "multi",
+    q: "【多选】框架表示法（1975 明斯基提出）的三大显著特点是（ ）。",
+    opts: ["结构性", "继承性（下层可继承并修改上层槽值）", "自然性", "严密的数理逻辑推理性"],
+    ans: [0, 1, 2],
+    exp: "框架由框架名+槽(Slot)+侧面(Facet)组成，三大特点：结构性、继承性、自然性。"
+  },
+  {
+    id: 35, cat: "第2-3章 核心", type: "multi",
+    q: "【多选】化子句集第 2 步“把否定符号 ¬ 移到紧靠谓词位置”时，需要用到的等价律包括（ ）。",
+    opts: ["双重否定律", "德·摩根律", "量词转换律", "分配律"],
+    ans: [0, 1, 2],
+    exp: "第 2 步用双重否定律、德·摩根律、量词转换律；分配律用于第 6 步化为 Skolem 标准形（CNF）。"
+  },
+
+  // ============ 四、第5-19章 & 计算机图形学 ============
+  {
+    id: 36, cat: "后半章与图形学", type: "single",
+    q: "启发式搜索 A* 算法中，估价函数 f(n) = g(n) + h(n)，保证找到最优解的条件是（ ）。",
+    opts: ["h(n) ≥ h*(n)", "h(n) ≤ h*(n)（估计代价不超过实际最小代价）", "g(n) = 0", "h(n) 恒大于 100"],
+    ans: [1],
+    exp: "A* 算法的可采纳性条件：h(n) ≤ h*(n)，满足时保证找到最优解。"
+  },
+  {
+    id: 37, cat: "后半章与图形学", type: "single",
+    q: "专家系统与传统程序最本质的结构区别在于（ ）。",
+    opts: ["传统程序 = 知识 + 推理", "专家系统 = 知识 + 推理，知识库与推理机相分离", "专家系统只能做数值计算", "专家系统没有解释功能"],
+    ans: [1],
+    exp: "传统程序 = 数据结构 + 算法；专家系统 = 知识 + 推理，知识库与推理机分离，具有透明性（解释功能）。"
+  },
+  {
+    id: 38, cat: "后半章与图形学", type: "single",
+    q: "关于知识发现（KDD）与数据挖掘（DM），下列说法正确的是（ ）。",
+    opts: ["两者毫无关系", "两者本质含义相同，只是流行的学科领域不同", "DM 只用于图像，KDD 只用于文本", "KDD 不需要数据预处理"],
+    ans: [1],
+    exp: "KDD 偏重 AI/机器学习领域，DM 偏重统计/数据库领域，二者本质含义相同。"
+  },
+  {
+    id: 39, cat: "后半章与图形学", type: "single",
+    q: "关于深度学习的实质，课件明确指出（ ）。",
+    opts: ["“特征学习”是手段，“深度模型”是目的", "“深度模型”是手段，“特征学习”是目的", "深度学习只能使用人工设计的规则特征", "深度学习不需要神经网络"],
+    ans: [1],
+    exp: "深度学习通过多隐层模型和海量数据自动学习高层特征：“深度模型”是手段，“特征学习”是目的。"
+  },
+  {
+    id: 40, cat: "后半章与图形学", type: "single",
+    q: "计算机图形学与计算机视觉的关系是（ ）。",
+    opts: ["完全相同", "同一过程的两个相反方向（数据→图形 vs 图像→符号/语义）", "图像到图像的变换", "互不相关"],
+    ans: [1],
+    exp: "老师录音重点强调：图形学（数据→图形）与计算机视觉（图像→符号/语义）是同一过程的两个相反方向；图像处理是图像→图像；模式识别是图形学的逆操作。"
+  },
+  {
+    id: 41, cat: "后半章与图形学", type: "single",
+    q: "1974 年首次召开、被公认为计算机图形学领域最高水平的 CCF-A 类国际会议是（ ）。",
+    opts: ["CVPR", "AAAI", "ACM SIGGRAPH", "IJCAI"],
+    ans: [2],
+    exp: "ACM SIGGRAPH 是计算机图形学公认顶级会议（CCF-A），对应顶刊为 ACM TOG。"
+  },
+  {
+    id: 42, cat: "后半章与图形学", type: "multi",
+    q: "【多选】老师录音重点强调：区分“图形”与“图像”要从哪四个方面进行？（ ）",
+    opts: ["数据来源", "处理方法", "理论基础", "主要用途"],
+    ans: [0, 1, 2, 3],
+    exp: "口诀“来、方、理、用”：数据来源、处理方法、理论基础、主要用途。"
+  },
+  {
+    id: 43, cat: "后半章与图形学", type: "multi",
+    q: "【多选】卷积神经网络（CNN）的四大核心机制包括（ ）。",
+    opts: ["局部连接", "权值共享", "多卷积核", "池化（下采样）"],
+    ans: [0, 1, 2, 3],
+    exp: "CNN 受生物视觉感受野启发，四大核心：局部连接、权值共享、多卷积核、池化。"
+  },
+  {
+    id: 44, cat: "后半章与图形学", type: "multi",
+    q: "【多选】人工神经网络（ANN）模拟人脑的三大特点是（ ）。",
+    opts: ["处理单元的广泛连接", "并行分布式信息存储与处理", "自适应学习能力", "严格的符号串行演绎"],
+    ans: [0, 1, 2],
+    exp: "ANN 三大特点：广泛连接、并行分布式存储与处理、自适应学习能力。"
+  },
+  {
+    id: 45, cat: "后半章与图形学", type: "multi",
+    q: "【多选】智能操作系统的三大特点是（ ）。",
+    opts: ["并行性", "分布性", "智能性", "单机封闭性"],
+    ans: [0, 1, 2],
+    exp: "智能操作系统三大特点：并行性、分布性、智能性。"
+  },
+  {
+    id: 46, cat: "后半章与图形学", type: "multi",
+    q: "【多选】模式识别的三大主要方法包括（ ）。",
+    opts: ["统计模式识别", "结构模式识别", "神经网络模式识别", "随机猜测模式识别"],
+    ans: [0, 1, 2],
+    exp: "第 13 章模式识别三大方法：统计模式识别、结构模式识别（形式语言文法+自动机）、神经网络模式识别。"
+  },
+  {
+    id: 47, cat: "后半章与图形学", type: "multi",
+    q: "【多选】智能控制的基本类型包括（ ）。",
+    opts: ["专家智能控制", "模糊控制", "神经网络控制", "纯手动机械控制"],
+    ans: [0, 1, 2],
+    exp: "智能控制三大基本类型：专家智能控制、模糊控制、神经网络控制。"
+  },
+
+  // ============ 五、核心名词解释【填空变选择】速背 ============
+  {
+    id: 48, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】知识表示是将人类知识形式化或者模型化，主要分为【 ___ 】和【 ___ 】两大类。",
+    opts: ["符号表示法；连接机制表示法", "联机表示法；离线表示法", "图形表示法；图像表示法", "正向表示法；逆向表示法"],
+    ans: [0],
+    exp: "注意手写别把“连接机制表示法”误写成“联机机制”！"
+  },
+  {
+    id: 49, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】机器学习是研究如何使计算机具有类似人的学习能力，能从环境或历史数据中自动获取知识并不断改善自身性能的一门【 ___ 】。",
+    opts: ["数据库", "学科", "编译器", "硬件平台"],
+    ans: [1],
+    exp: "名词解释问“机器学习”时落脚在“学科”，问“机器学习系统”才落脚在“系统”。"
+  },
+  {
+    id: 50, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】机器感知以【 ___ 】与【 ___ 】为主，将接收到的外部刺激信号转换为以语言或符号形式表达的心理量。",
+    opts: ["机器视觉；机器听觉", "机器触觉；机器味觉", "数据挖掘；专家系统", "图形建模；虚拟现实"],
+    ans: [0],
+    exp: "机器感知以机器视觉与机器听觉为主，对应人类的信息输入功能。"
+  },
+  {
+    id: 51, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】专家系统是一种智能计算机程序，运用知识和推理解决只有人类专家才能解决的复杂问题，其核心结构特点是【 ___ 】与【 ___ 】分离。",
+    opts: ["知识库；处理机", "知识库；推理机", "硬盘；内存", "输入层；输出层"],
+    ans: [1],
+    exp: "切记是“知识库与推理机分离”（不是处理机！），核心公式：专家系统 = 知识 + 推理。"
+  },
+  {
+    id: 52, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】计算机图形学是研究图形的表示、生成、处理和显示的原理、方法和技术的学科，本质是由【 ___ 】到【 ___ 】的映射过程。",
+    opts: ["图像；符号", "图像；图像", "数据/参数；图形", "模式；类别"],
+    ans: [2],
+    exp: "图形学：数据/参数 → 图形；视觉：图像 → 符号/语义；图像处理：图像 → 图像；模式识别：模式 → 类别。"
+  },
+  {
+    id: 53, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】计算机图形学的三大核心基础是【 ___ 】。",
+    opts: ["编码、交叉、变异", "建模、渲染、交互", "词法、句法、语义", "反应、执行、思考"],
+    ans: [1],
+    exp: "图形学三大核心：建模（Modeling）、渲染（Rendering）、交互（Interaction）。"
+  },
+  {
+    id: 54, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】自然语言理解（NLU）的处理过程通常分为四个层次，依次是【 ___ 】。",
+    opts: ["输入、存储、运算、输出", "词法、句法、语义、语用", "预处理、建模、评估、应用", "选择、交叉、变异、适应度"],
+    ans: [1],
+    exp: "自然语言理解四层次：词法分析 → 句法分析 → 语义分析 → 语用分析。"
+  },
+  {
+    id: 55, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】在模式识别中，能够表征或刻画对象类属特征的信息模型称为【 ___ 】，判定待识模式所属类别的过程称为【 ___ 】。",
+    opts: ["模式类；模式", "模式；模式识别", "特征；聚类", "图像；视觉"],
+    ans: [1],
+    exp: "模式 = 刻画类属特征的信息模型；模式类 = 具共同特性模式的集合；模式识别 = 判定所属类别的过程。"
+  },
+  {
+    id: 56, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】将谓词公式化为子句集的最后一步（第 9 步）是【 ___ 】，目的是使不同子句中不出现相同的变元名。",
+    opts: ["消去蕴含符号", "Skolem 化", "子句变量标准化", "略去全称量词"],
+    ans: [2],
+    exp: "第 9 步子句变量标准化是 30+ 分大题最容易漏写扣分的一步！"
+  },
+  {
+    id: 57, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】产生式系统由【 ___ 】、综合数据库和控制系统（推理机）三部分组成。",
+    opts: ["规则库", "语义图库", "框架库", "图像库"],
+    ans: [0],
+    exp: "产生式系统三要素：规则库 + 综合数据库（事实库/上下文/黑板）+ 控制系统（推理机）。"
+  },
+  {
+    id: 58, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】框架（Frame）由框架名、若干【 ___ 】和若干【 ___ 】组成。",
+    opts: ["结点；有向弧", "槽（Slot）；侧面（Facet）", "前件；后件", "文字；子句"],
+    ans: [1],
+    exp: "框架结构：框架名 + 槽（描述对象某方面属性）+ 侧面（描述属性的某个具体方面）。"
+  },
+  {
+    id: 59, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】“图形”的理论基础主要是【 ___ 】，“图像”的理论基础主要是【 ___ 】。",
+    opts: ["信号与图像处理、概率统计；仿射透视与计算几何", "仿射与透视变换、计算几何、样条几何；信号与图像处理、概率统计", "数理逻辑；形式文法", "进化论；群智能"],
+    ans: [1],
+    exp: "记住记忆抓手：图形全是几何（仿射/透视/计算几何/样条），图像是信号与统计！"
+  },
+  {
+    id: 60, cat: "填空变选择速背", type: "fill",
+    q: "【填空选词】遗传算法（GA）的基本遗传操作包括编码、适应度评价以及【 ___ 】三步核心算子。",
+    opts: ["选择、交叉、变异", "建模、渲染、交互", "匹配、冲突消解、执行", "卷积、池化、全连接"],
+    ans: [0],
+    exp: "遗传算法三大核心算子：选择、交叉、变异。"
+  }
+];
+
+const CATS = ["全部", "排雷必刷", "第1章 绪论", "第2-3章 核心", "后半章与图形学", "填空变选择速背", "错题本"];
+const LETTERS = ["A", "B", "C", "D", "E"];
+
+let state = {
+  cat: "全部",
+  reciteMode: false,
+  index: 0,
+  list: [],
+  answered: {}, // id -> { selected: [], correct: bool }
+  wrongIds: JSON.parse(localStorage.getItem("ai_quiz_wrongs") || "[]")
+};
+
+function saveWrongs() {
+  localStorage.setItem("ai_quiz_wrongs", JSON.stringify(state.wrongIds));
+}
+
+function buildList(keepOrder = false) {
+  let base;
+  if (state.cat === "全部") base = [...QUESTIONS];
+  else if (state.cat === "错题本") base = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+  else base = QUESTIONS.filter(q => q.cat === state.cat);
+  if (!keepOrder) state.list = base;
+  if (state.index >= state.list.length) state.index = Math.max(0, state.list.length - 1);
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = "";
+  CATS.forEach(c => {
+    let count = c === "全部" ? QUESTIONS.length
+      : c === "错题本" ? state.wrongIds.length
+      : QUESTIONS.filter(q => q.cat === c).length;
+    const btn = document.createElement("button");
+    btn.className = "tab" + (state.cat === c ? " active" : "");
+    btn.innerHTML = `${c}<span class="badge">${count}</span>`;
+    btn.onclick = () => {
+      state.cat = c;
+      state.index = 0;
+      buildList();
+      render();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function renderStats() {
+  const total = state.list.length;
+  const pos = total ? `${state.index + 1} / ${total}` : "0 / 0";
+  document.getElementById("posText").textContent = `当前：第 ${pos} 题`;
+  const ansVals = Object.values(state.answered);
+  const done = ansVals.length;
+  const ok = ansVals.filter(x => x.correct).length;
+  const rate = done ? Math.round((ok / done) * 100) : 0;
+  document.getElementById("scoreText").textContent =
+    `本次已答 ${done} ｜ 正确 ${ok} ｜ 正确率 ${rate}% ｜ 错题本 ${state.wrongIds.length}`;
+  const pct = total ? ((state.index + 1) / total) * 100 : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function formatQuestionText(q, showAnswer) {
+  let text = q.q;
+  if (q.type === "fill") {
+    const ansStr = q.opts[q.ans[0]];
+    const parts = ansStr.split("；");
+    let i = 0;
+    text = text.replace(/【\s*___\s*】/g, () => {
+      const val = showAnswer ? (parts[i] || ansStr) : "______";
+      i++;
+      return `<span class="blank">${val}</span>`;
+    });
+  }
+  return text;
+}
+
+function checkMulti(q, selected) {
+  const s = [...selected].sort().join(",");
+  const a = [...q.ans].sort().join(",");
+  return s === a;
+}
+
+function recordResult(q, selected, isCorrect) {
+  state.answered[q.id] = { selected: [...selected], correct: isCorrect };
+  if (!isCorrect) {
+    if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+  } else {
+    state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+  }
+  saveWrongs();
+}
+
+let tempMulti = [];
+
+function renderCard() {
+  const card = document.getElementById("quizCard");
+  if (!state.list.length) {
+    card.innerHTML = `<div class="empty-state">
+      <h2>🎉 错题本空空如也！</h2>
+      <p>当前分类下没有题目，切换到“全部”或其它章节继续刷吧。</p>
+    </div>`;
+    return;
+  }
+  const q = state.list[state.index];
+  const rec = state.answered[q.id];
+  const locked = state.reciteMode || Boolean(rec);
+  const showAns = locked;
+
+  const typeLabel = q.type === "multi" ? "多选题" : q.type === "fill" ? "填空变选择" : "单选题";
+  const typeClass = q.type === "multi" ? "multi" : q.type === "fill" ? "fill" : "single";
+
+  let optsHtml = q.opts.map((opt, idx) => {
+    let cls = "opt";
+    if (locked) {
+      cls += " locked";
+      const isAns = q.ans.includes(idx);
+      const isPicked = rec ? rec.selected.includes(idx) : false;
+      if (isAns) cls += " correct";
+      else if (isPicked && !isAns) cls += " wrong";
+    } else if (q.type === "multi" && tempMulti.includes(idx)) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" data-idx="${idx}">
+      <span class="opt-key">${LETTERS[idx]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const ansLetters = q.ans.map(i => LETTERS[i]).join("");
+  let explainCls = "explain";
+  let explainTitle = "";
+  if (showAns) {
+    explainCls += " show";
+    if (state.reciteMode && !rec) {
+      explainTitle = `📌 正确答案：${ansLetters}`;
+    } else if (rec.correct) {
+      explainCls += " ok";
+      explainTitle = `✅ 回答正确！（答案：${ansLetters}）`;
+    } else {
+      explainCls += " bad";
+      explainTitle = `❌ 回答有误，正确答案：${ansLetters}（已加入错题本）`;
+    }
+  }
+
+  const submitMultiBtn = (!locked && q.type === "multi")
+    ? `<button class="btn primary" id="submitMultiBtn">确认提交多选</button>`
+    : "";
+
+  card.innerHTML = `
+    <div class="q-meta">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="tag ${typeClass}">${typeLabel}</span>
+        <span class="tag cat">${q.cat}</span>
+      </div>
+      <span style="font-size:0.82rem;color:var(--muted);">题号 #${q.id}</span>
+    </div>
+    <div class="q-text">${formatQuestionText(q, showAns)}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="${explainCls}">
+      <div class="explain-title">${explainTitle}</div>
+      <div>${q.exp}</div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn" id="prevBtn" ${state.index === 0 ? "disabled" : ""}>← 上一题</button>
+      <div style="display:flex;gap:8px;">
+        ${submitMultiBtn}
+        <button class="btn primary" id="nextBtn">${state.index === state.list.length - 1 ? "回到第 1 题 ↺" : "下一题 →"}</button>
+      </div>
+    </div>
+  `;
+
+  if (!locked) {
+    card.querySelectorAll(".opt").forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.idx);
+        if (q.type === "multi") {
+          if (tempMulti.includes(idx)) tempMulti = tempMulti.filter(x => x !== idx);
+          else tempMulti.push(idx);
+          renderCard();
+        } else {
+          const ok = q.ans.includes(idx);
+          recordResult(q, [idx], ok);
+          render();
+        }
+      };
+    });
+    const sm = document.getElementById("submitMultiBtn");
+    if (sm) {
+      sm.onclick = () => {
+        if (!tempMulti.length) return;
+        const ok = checkMulti(q, tempMulti);
+        recordResult(q, tempMulti, ok);
+        tempMulti = [];
+        render();
+      };
+    }
+  }
+
+  document.getElementById("prevBtn").onclick = () => {
+    if (state.index > 0) {
+      state.index--;
+      tempMulti = [];
+      render();
+    }
+  };
+  document.getElementById("nextBtn").onclick = () => {
+    if (state.index < state.list.length - 1) state.index++;
+    else state.index = 0;
+    tempMulti = [];
+    render();
+  };
+}
+
+function render() {
+  renderTabs();
+  renderStats();
+  renderCard();
+}
+
+document.getElementById("modeBtn").onclick = (e) => {
+  state.reciteMode = !state.reciteMode;
+  e.target.textContent = state.reciteMode ? "📖 背诵模式：开" : "📖 背诵模式：关";
+  e.target.classList.toggle("active", state.reciteMode);
+  renderCard();
+};
+
+document.getElementById("shuffleBtn").onclick = () => {
+  for (let i = state.list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.list[i], state.list[j]] = [state.list[j], state.list[i]];
+  }
+  state.index = 0;
+  tempMulti = [];
+  render();
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  state.answered = {};
+  state.index = 0;
+  tempMulti = [];
+  render();
+};
+
+document.getElementById("themeBtn").onclick = (e) => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  e.target.textContent = isDark ? "🌙 夜间" : "☀️ 日间";
+};
+
+document.addEventListener("keydown", (e) => {
+  if (!state.list.length) return;
+  const q = state.list[state.index];
+  const locked = state.reciteMode || Boolean(state.answered[q.id]);
+  if (e.key === "ArrowRight") {
+    document.getElementById("nextBtn")?.click();
+  } else if (e.key === "ArrowLeft") {
+    document.getElementById("prevBtn")?.click();
+  } else if (e.key === "Enter") {
+    if (!locked && q.type === "multi" && tempMulti.length) {
+      document.getElementById("submitMultiBtn")?.click();
+    } else {
+      document.getElementById("nextBtn")?.click();
+    }
+  } else if (!locked) {
+    const map = { "1":0, "2":1, "3":2, "4":3, "5":4, "a":0, "b":1, "c":2, "d":3, "e":4 };
+    const idx = map[e.key.toLowerCase()];
+    if (idx !== undefined && idx < q.opts.length) {
+      document.querySelector(`.opt[data-idx="${idx}"]`)?.click();
+    }
+  }
+});
+
+buildList();
+render();
+</script>
+</body>
+</html>
