@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《编译原理》期末选填交互刷题系统（105题）</title>
+<title>《编译原理》期末全题型交互总站（100分全覆盖）</title>
 <style>
   :root {
-    --bg: #f5f7fb;
+    --bg: #f4f6fb;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #64748b;
@@ -19,7 +19,9 @@
     --err-bg: #fef2f2;
     --warn: #d97706;
     --warn-bg: #fffbeb;
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --purple: #7e22ce;
+    --purple-bg: #f3e8ff;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
   body.dark {
     --bg: #0f172a;
@@ -30,12 +32,14 @@
     --primary: #3b82f6;
     --primary-soft: #1e3a5f;
     --ok: #22c55e;
-    --ok-bg: #14532d55;
+    --ok-bg: #14532d66;
     --err: #ef4444;
-    --err-bg: #7f1d1d55;
+    --err-bg: #7f1d1d66;
     --warn: #f59e0b;
-    --warn-bg: #78350f44;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --warn-bg: #78350f55;
+    --purple: #d8b4fe;
+    --purple-bg: #581c8755;
+    --shadow: 0 4px 22px rgba(0,0,0,0.38);
   }
   * { box-sizing: border-box; }
   body {
@@ -43,357 +47,331 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
     transition: background 0.2s, color 0.2s;
   }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 18px 16px 60px;
-  }
+  .container { max-width: 1040px; margin: 0 auto; padding: 18px 16px 70px; }
   header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     margin-bottom: 14px;
   }
-  h1 {
-    font-size: 20px;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .top-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  h1 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 8px; }
   .btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    padding: 7px 13px;
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 13px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500;
     transition: all 0.15s;
-    font-weight: 500;
   }
   .btn:hover { border-color: var(--primary); color: var(--primary); }
-  .btn.active, .btn.primary {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
+  .btn.active, .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn.warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .btn.err { background: var(--err); border-color: var(--err); color: #fff; }
   .btn.danger { color: var(--err); border-color: var(--err); }
   .btn.danger:hover { background: var(--err); color: #fff; }
 
-  .mode-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: var(--card);
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
-  }
-  .stats-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .progress-wrap {
-    width: 100%;
-    height: 7px;
-    background: var(--border);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--primary);
-    width: 0%;
-    transition: width 0.25s;
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    background: var(--card); padding: 10px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px;
+    position: sticky; top: 8px; z-index: 20;
   }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px 22px 18px;
-    box-shadow: var(--shadow);
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
   }
-  .q-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+  .muted { color: var(--muted); font-size: 13px; }
+
+  /* Dashboard */
+  .dash-hero {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
   }
+  .dash-hero h2 { margin: 0 0 4px; font-size: 19px; }
+  .dash-hero p { margin: 0; font-size: 13px; opacity: 0.92; }
+  .dash-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+    margin-bottom: 16px;
+  }
+  .dash-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .dash-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .dash-card h3 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .dash-score { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  .dash-stat { font-size: 13px; color: var(--muted); }
+
+  /* Badges */
   .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-  .badge {
-    font-size: 12px;
-    padding: 2px 9px;
-    border-radius: 99px;
-    font-weight: 600;
-  }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
   .badge.choice { background: var(--primary-soft); color: var(--primary); }
-  .badge.blank { background: #f3e8ff; color: #7e22ce; }
-  body.dark .badge.blank { background: #581c8755; color: #d8b4fe; }
+  .badge.blank { background: var(--purple-bg); color: var(--purple); }
   .badge.hot { background: #fee2e2; color: #b91c1c; }
   body.dark .badge.hot { background: #7f1d1d66; color: #fca5a5; }
   .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.green { background: var(--ok-bg); color: var(--ok); }
 
-  .q-text {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 18px;
-    white-space: pre-wrap;
+  /* Quiz styles */
+  .mode-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; background: var(--card); padding: 12px;
+    border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid var(--border);
   }
-  .q-text code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    background: var(--primary-soft);
-    color: var(--primary);
-    padding: 1px 6px;
-    border-radius: 5px;
-    font-size: 0.92em;
+  .stats-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted);
   }
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .progress-wrap { width: 100%; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+  .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .q-text { font-size: 17px; font-weight: 600; margin-bottom: 16px; white-space: pre-wrap; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
   .opt {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
-    text-align: left;
-    font-size: 15px;
-    transition: all 0.15s;
-    width: 100%;
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text);
+    cursor: pointer; text-align: left; font-size: 15px; transition: all 0.15s; width: 100%;
   }
-  .opt:hover:not(.locked) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
+  .opt:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); }
   .opt-key {
-    min-width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
-    flex-shrink: 0;
+    min-width: 26px; height: 26px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
   }
-  .opt.correct {
-    border-color: var(--ok);
-    background: var(--ok-bg);
-  }
-  .opt.correct .opt-key {
-    background: var(--ok);
-    border-color: var(--ok);
-    color: #fff;
-  }
-  .opt.wrong {
-    border-color: var(--err);
-    background: var(--err-bg);
-  }
-  .opt.wrong .opt-key {
-    background: var(--err);
-    border-color: var(--err);
-    color: #fff;
-  }
-  .opt.selected-exam {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-  .opt.selected-exam .opt-key {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
-
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--err); background: var(--err-bg); }
+  .opt.wrong .opt-key { background: var(--err); border-color: var(--err); color: #fff; }
+  .opt.selected-exam { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected-exam .opt-key { background: var(--primary); border-color: var(--primary); color: #fff; }
   .explain {
-    margin-top: 16px;
-    padding: 13px 15px;
-    border-radius: 10px;
-    background: var(--bg);
-    border-left: 4px solid var(--primary);
-    font-size: 14px;
-    display: none;
+    margin-top: 16px; padding: 13px 15px; border-radius: 10px; background: var(--bg);
+    border-left: 4px solid var(--primary); font-size: 14px; display: none;
   }
   .explain.show { display: block; }
   .explain.ok { border-left-color: var(--ok); }
   .explain.err { border-left-color: var(--err); }
   .explain strong { display: block; margin-bottom: 4px; }
-
-  .nav-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .shortcut-tip {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .sheet-card {
-    margin-top: 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-  }
-  .sheet-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .sheet-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
-    gap: 6px;
-  }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; }
   .dot {
-    height: 30px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 30px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
   .dot.current { border: 2px solid var(--primary); color: var(--primary); }
   .dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
   .dot.err { background: var(--err); border-color: var(--err); color: #fff; }
   .dot.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--muted);
-  }
   .result-banner {
-    margin-bottom: 14px;
-    padding: 14px 18px;
-    border-radius: 12px;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary);
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    margin-bottom: 14px; padding: 14px 18px; border-radius: 12px; background: var(--primary-soft);
+    border: 1px solid var(--primary); display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
   }
   .result-banner.show { display: flex; }
+
+  /* Short Answer Cloze */
+  .cloze {
+    display: inline-block; padding: 0 7px; margin: 0 2px; border-radius: 6px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; border: 1.5px dashed var(--primary);
+    background: var(--primary-soft); color: transparent; user-select: none; position: relative;
+  }
+  .cloze::after {
+    content: "点击显示"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    color: var(--primary); font-size: 11px; white-space: nowrap; font-weight: 600;
+  }
+  .cloze.revealed { color: var(--primary); border-style: solid; }
+  .cloze.revealed::after { content: ""; }
+  .full-mode .cloze { color: var(--primary); border: none; cursor: default; }
+  .full-mode .cloze::after { content: ""; }
+  .sa-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; background: var(--card); }
+  .sa-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sa-title { font-size: 16px; font-weight: 700; }
+  .sa-body { font-size: 15px; line-height: 1.9; }
+  .sa-body ul { margin: 6px 0 0 18px; padding: 0; }
+  .sa-body li { margin-bottom: 6px; }
+  .sa-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .write-box { width: 100%; margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; resize: vertical; min-height: 58px; }
+
+  /* Big problems */
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .grammar-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; margin-bottom: 14px; white-space: pre-wrap; }
+  .tree-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.4; overflow-x: auto; white-space: pre; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-family: ui-monospace, monospace; font-size: 14px; font-weight: 600; }
+  .chip.sel { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  table.itbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  table.itbl th, table.itbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+  table.itbl th { background: var(--bg); font-weight: 700; }
+  .cell-hide { cursor: pointer; background: var(--primary-soft); color: transparent; position: relative; user-select: none; min-width: 66px; }
+  .cell-hide::after { content: "?"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--primary); font-weight: 700; }
+  .cell-hide.open { background: var(--card); color: var(--text); cursor: default; }
+  .cell-hide.open::after { content: ""; }
+  .step-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--bg); }
+  .step-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 14px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); border-left: 4px solid var(--ok); }
+  .feedback.err { background: var(--err-bg); border-left: 4px solid var(--err); }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>📘 《编译原理》期末选填刷题（105题）</h1>
-    <div class="top-actions">
-      <button class="btn" id="btnRecite" onclick="toggleRecite()">📖 背题模式：关</button>
-      <button class="btn" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
+    <h1>🚀 《编译原理》期末全题型交互总站</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn" id="btnDark" onclick="toggleDark()">🌙 夜间模式</button>
     </div>
   </header>
 
-  <div class="mode-bar" id="modeBar">
-    <button class="btn active" data-mode="all" onclick="setMode('all')">全部 105 题</button>
-    <button class="btn" data-mode="choice" onclick="setMode('choice')">选择题 (60)</button>
-    <button class="btn" data-mode="blank" onclick="setMode('blank')">填空转选择 (45)</button>
-    <button class="btn" data-mode="hot" onclick="setMode('hot')">🔥 老师原话重点</button>
-    <button class="btn" data-mode="random" onclick="setMode('random')">🎲 全部乱序刷</button>
-    <button class="btn" data-mode="exam" onclick="setMode('exam')">📝 模拟考 (20选+15填=55分)</button>
-    <button class="btn danger" data-mode="wrong" onclick="setMode('wrong')" id="btnWrongMode">❌ 错题本 (0)</button>
-  </div>
-  <div class="mode-bar" id="groupBar" style="align-items:center;">
-    <span style="font-size:12.5px;color:var(--muted);font-weight:600;margin-right:2px;">📦 每 20 题一组：</span>
-    <span id="groupBtns" style="display:flex;flex-wrap:wrap;gap:6px;"></span>
-    <span id="groupTools" style="display:none;margin-left:auto;gap:6px;flex-wrap:wrap;">
-      <button class="btn" onclick="replayCurrentGroup(false)" style="padding:5px 10px;font-size:12px;">🔁 本组重刷</button>
-      <button class="btn" onclick="replayCurrentGroup(true)" style="padding:5px 10px;font-size:12px;">🔀 本组乱序重刷</button>
-    </span>
+  <div class="nav-tabs" id="mainNav">
+    <button class="btn active" data-tab="dash" onclick="switchTab('dash')">🏠 总览 (100分)</button>
+    <button class="btn" data-tab="quiz" onclick="switchTab('quiz')">📝 选填刷题 (105题 · 55分)</button>
+    <button class="btn" data-tab="short" onclick="switchTab('short')">💬 简答挖空 (12题 · 20分)</button>
+    <button class="btn" data-tab="big1" onclick="switchTab('big1')">🌳 大题1：短语句柄 (8分)</button>
+    <button class="btn" data-tab="big2" onclick="switchTab('big2')">🔄 大题2：NFA/DFA (8分)</button>
+    <button class="btn" data-tab="big3" onclick="switchTab('big3')">📊 大题3：LL(1)分析 (9分)</button>
   </div>
 
-  <div class="result-banner" id="resultBanner">
-    <div id="resultText"></div>
-    <button class="btn primary" onclick="setMode('exam')">再考一套</button>
+  <!-- ================= 0. 总览仪表盘 ================= -->
+  <div id="tab-dash">
+    <div class="dash-hero">
+      <div>
+        <h2>全卷 100 分一站式交互复习（完全离线 · 进度自动保存）</h2>
+        <p>试卷结构：选择 20 题（40分）+ 填空 15 题（15分）+ 简答 4 题（20分）+ 大题 3 题（25分）</p>
+      </div>
+      <button class="btn" style="background:#fff;color:#2563eb;border:none;font-weight:700;" onclick="switchTab('quiz');setMode('exam');">📝 立即来一套 55 分选填模拟考</button>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card" onclick="switchTab('quiz')">
+        <div>
+          <h3>📝 选填题库（105 题）<span class="dash-score">55 分</span></h3>
+          <div class="dash-stat" id="dashQuizStat" style="margin-top:8px;"></div>
+        </div>
+        <div class="muted">含 60 道必背选择 + 45 道填空转选择，支持模拟考、随机刷、错题本、背题模式。</div>
+      </div>
+
+      <div class="dash-card" onclick="switchTab('short')">
+        <div>
+          <h3>💬 简答挖空背诵（12 题）<span class="dash-score">20 分</span></h3>
+          <div class="dash-stat" id="dashSaStat" style="margin-top:8px;"></div>
+        </div>
+        <div class="muted">关键词挖空点亮 + 默写框 + 掌握度自评，覆盖老师群里全部原话考点。</div>
+      </div>
+
+      <div class="dash-card" onclick="switchTab('big1')">
+        <div>
+          <h3>🌳 大题 1：短语 / 句柄<span class="dash-score">8 分</span></h3>
+          <div class="dash-stat" style="margin-top:8px;">3 道高频原题（T*P↑(T*F)、acbetba、(i+i)*i）</div>
+        </div>
+        <div class="muted">可折叠语法树 + 亲手勾选短语/直接短语/句柄实时判对错。</div>
+      </div>
+
+      <div class="dash-card" onclick="switchTab('big2')">
+        <div>
+          <h3>🔄 大题 2：NFA 确定化最小化<span class="dash-score">8 分</span></h3>
+          <div class="dash-stat" style="margin-top:8px;">3 道原题（含 PPT 习题课手写原题 R=(ab)*(a|b*)ba）</div>
+        </div>
+        <div class="muted">子集构造表逐格点开核对 + 最小化 Π₀→Π₁→Π₂ 分步揭晓。</div>
+      </div>
+
+      <div class="dash-card" onclick="switchTab('big3')">
+        <div>
+          <h3>📊 大题 3：LL(1) 全流程<span class="dash-score">9 分</span></h3>
+          <div class="dash-stat" style="margin-top:8px;">2 道原题（含题库第 10 题 G[E] & #a+a#）</div>
+        </div>
+        <div class="muted">消左递归 → FIRST/FOLLOW → 预测分析表逐格点开 → 栈分析步进动画。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px;">🎯 考前最高效 3 步通关路线</div>
+      <div class="muted" style="line-height:1.9;">
+        1️⃣ 先点 <b>💬 简答挖空</b>，选 <b>🔥 只看老师原话 (8)</b>，把所有蓝色虚线关键词过 2 遍直到标绿；<br>
+        2️⃣ 再点 <b>📝 选填刷题</b>，先刷 <b>🔥 老师原话重点</b>，再连刷 2~3 套 <b>📝 模拟考</b> 并清空 <b>❌ 错题本</b>；<br>
+        3️⃣ 最后把 <b>🌳 大题 1</b>、<b>🔄 大题 2</b>、<b>📊 大题 3</b> 里的每道原题亲手点一遍、走一遍栈步进，稳拿高分！
+      </div>
+    </div>
   </div>
 
-  <div class="stats-bar">
-    <div id="statLeft">进度：0 / 0</div>
-    <div id="statRight">答对：0 | 答错：0 | 正确率：--</div>
-  </div>
-  <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  <!-- ================= 1. 选填刷题模块 ================= -->
+  <div id="tab-quiz" style="display:none;">
+    <div class="mode-bar" id="modeBar">
+      <button class="btn active" data-mode="all" onclick="setMode('all')">全部 105 题</button>
+      <button class="btn" data-mode="choice" onclick="setMode('choice')">选择题 (60)</button>
+      <button class="btn" data-mode="blank" onclick="setMode('blank')">填空转选择 (45)</button>
+      <button class="btn" data-mode="hot" onclick="setMode('hot')">🔥 老师重点</button>
+      <button class="btn" data-mode="random" onclick="setMode('random')">🎲 全部乱序</button>
+      <button class="btn" data-mode="exam" onclick="setMode('exam')">📝 模拟考 (55分)</button>
+      <button class="btn danger" data-mode="wrong" onclick="setMode('wrong')" id="btnWrongMode">❌ 错题本 (0)</button>
+      <button class="btn" id="btnRecite" onclick="toggleRecite()">📖 背题模式：关</button>
+      <button class="btn" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
+    </div>
 
-  <div class="card" id="quizCard">
-    <div class="q-meta">
-      <div class="badges" id="qBadges"></div>
-      <div id="qActions">
+    <div class="result-banner" id="resultBanner">
+      <div id="resultText"></div>
+      <button class="btn primary" onclick="setMode('exam')">再考一套</button>
+    </div>
+
+    <div class="stats-bar">
+      <div id="statLeft">进度：0 / 0</div>
+      <div id="statRight">答对：0 | 答错：0 | 正确率：--</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="card">
+      <div class="q-meta">
+        <div class="badges" id="qBadges"></div>
         <button class="btn" id="btnRemoveWrong" style="display:none;padding:4px 10px;font-size:12px;" onclick="removeCurrentFromWrong()">✓ 移出错题本</button>
       </div>
-    </div>
-    <div class="q-text" id="qText"></div>
-    <div class="options" id="qOptions"></div>
-    <div class="explain" id="qExplain"></div>
-
-    <div class="nav-bar">
-      <div style="display:flex;gap:8px;">
-        <button class="btn" onclick="prevQ()">← 上一题</button>
-        <button class="btn primary" onclick="nextQ()">下一题 →</button>
-        <button class="btn primary" id="btnSubmitExam" style="display:none;background:#16a34a;border-color:#16a34a;" onclick="submitExam()">📤 交卷评分</button>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+      <div class="nav-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="prevQ()">← 上一题</button>
+          <button class="btn primary" onclick="nextQ()">下一题 →</button>
+          <button class="btn ok" id="btnSubmitExam" style="display:none;" onclick="submitExam()">📤 交卷评分</button>
+        </div>
+        <div class="muted" style="font-size:12px;">快捷键：1~4 / A~D 选答案，← / → 或 Enter 切题</div>
       </div>
-      <div class="shortcut-tip">快捷键：1~4 / A~D 选答案，← / → 或 Enter 切题</div>
+    </div>
+
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="muted" style="font-weight:600;">答题卡（点击题号跳转）</span>
+        <button class="btn" style="padding:3px 10px;font-size:12px;" onclick="setMode(mode)">重置本轮</button>
+      </div>
+      <div class="sheet-grid" id="sheetGrid"></div>
     </div>
   </div>
 
-  <div class="sheet-card">
-    <div class="sheet-title">
-      <span>答题卡（点击题号快速跳转）</span>
-      <button class="btn" style="padding:3px 10px;font-size:12px;" onclick="resetCurrentMode()">重置本轮进度</button>
+  <!-- ================= 2. 简答题模块 ================= -->
+  <div id="tab-short" style="display:none;">
+    <div class="card" style="padding:14px 18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn active" id="saModeCloze" onclick="setSaView('cloze')">🙈 关键词挖空</button>
+          <button class="btn" id="saModeFull" onclick="setSaView('full')">📖 全文高亮</button>
+          <button class="btn active" id="saFilterAll" onclick="setSaFilter('all')">全部 (12)</button>
+          <button class="btn" id="saFilterHot" onclick="setSaFilter('hot')">🔥 老师原话 (8)</button>
+          <button class="btn" id="saFilterWeak" onclick="setSaFilter('weak')">🎯 只看未背熟</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="revealAllCloze(true)">全部揭晓</button>
+          <button class="btn" onclick="revealAllCloze(false)">全部盖住</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:8px;" id="saStats"></div>
     </div>
-    <div class="sheet-grid" id="sheetGrid"></div>
+    <div id="saList"></div>
   </div>
+
+  <!-- ================= 3~5. 大题模块 ================= -->
+  <div id="tab-big1" style="display:none;"><div class="card"><div class="sub-tabs" id="big1Tabs"></div><div id="big1Content"></div></div></div>
+  <div id="tab-big2" style="display:none;"><div class="card"><div class="sub-tabs" id="big2Tabs"></div><div id="big2Content"></div></div></div>
+  <div id="tab-big3" style="display:none;"><div class="card"><div class="sub-tabs" id="big3Tabs"></div><div id="big3Content"></div></div></div>
 </div>
 
 <script>
-// 105 道题：60 道选择题 (type: 'choice') + 45 道填空转选择 (type: 'blank')
-// ans 为 opts 数组中正确答案的索引 (0~3)
 const QUESTIONS = [
   // ==================== 一、必背选择题（60题） ====================
   { id: 1, type: 'choice', tag: '第1章', hot: false,
@@ -820,22 +798,372 @@ const QUESTIONS = [
     exp: 'PPT 第8章 Slide 217：强度削弱（Strength Reduction）。' }
 ];
 
-// 状态管理
+const SHORT_ANSWERS = [
+  {
+    id: 'sa1', hot: true, title: '1. 什么是【最左推导】和【文法的二义性】？',
+    body: `<ul>
+      <li><b>最左推导</b>：在推导的每一步，总是选择当前符号串中 {{最左边}} 的 {{非终结符}} 进行替换。</li>
+      <li><b>文法的二义性</b>：如果一个文法中存在某个句子，它有 {{两棵不同的语法树}}（等价于：有 {{两个不同的最左推导}} 或最右推导），则称该文法是二义性的。</li>
+      <li><b>经典例子</b>：<code>S → if e then S | if e then S else S | other</code>（消歧规则：每个 else 与 {{最近的尚未匹配的 if}} 匹配）。</li>
+    </ul>`
+  },
+  {
+    id: 'sa2', hot: true, title: '2. 简述【自顶向下】和【自底向上】语法分析的基本思想。',
+    body: `<ul>
+      <li><b>自顶向下</b>：从文法的 {{开始符号}} 出发，按照产生式一步一步向下进行 {{直接推导（最左推导）}}，试图推导出与输入串匹配的 {{句子}}（从根到叶构造语法树）。需解决 {{左递归}} 和 {{回溯（提取左公因子）}}。</li>
+      <li><b>自底向上</b>：从 {{输入符号串}} 入手，利用产生式一步一步向上进行 {{直接归约}}（最右推导的逆过程，核心是寻找 {{句柄}}），力求归约到文法的 {{开始符号}}（从叶到根构造语法树）。</li>
+    </ul>`
+  },
+  {
+    id: 'sa3', hot: true, title: '3. 什么是【递归下降分析法】？它对文法有什么要求？',
+    body: `<ul>
+      <li><b>定义</b>：一种 {{自顶向下}} 的确定性语法分析方法。为文法的 {{每个非终结符}} 编写一个对应的 {{递归子程序}}，分析时从开始符号的子程序出发，通过 {{子程序间的递归调用}} 完成对输入串的识别。</li>
+      <li><b>对文法的要求</b>：必须是 {{LL(1) 文法}}（即 {{不含左递归}}、{{无公共左因子/无回溯}}）。</li>
+    </ul>`
+  },
+  {
+    id: 'sa4', hot: true, title: '4. 【Lex 和 Yacc】是什么工具？简述 Lex 的工作原理及冲突解决规则。',
+    body: `<ul>
+      <li><b>Lex</b>：{{词法分析器}} 自动生成工具（Linux 下 lex，Win 下 {{flex}}）。输入正规式，工作原理为：{{正规式 → NFA → DFA → 最小化 DFA}}。源程序分三段，用 {{%%}} 分隔。</li>
+      <li><b>Lex 冲突解决规则</b>：① 总是选择 {{最长的前缀}}；② 若匹配多个模式，选 {{先被列出的模式}}。</li>
+      <li><b>Yacc</b>：{{语法分析器}} 自动生成工具（输入 2 型文法，生成 {{LALR(1)}} 语法分析器）。</li>
+    </ul>`
+  },
+  {
+    id: 'sa5', hot: true, title: '5. 什么是【扫描器】？简述扫描器（词法分析器）和语法分析器的主要任务。',
+    body: `<ul>
+      <li><b>扫描器（词法分析器）</b>：从左到右扫描字符流形式的 {{源程序}}，识别出一个个独立的 {{单词符号}}（关键字、标识符、常数、运算符、{{界符}}），转换成 {{二元式 <种别码, 属性值>}} 序列输出给语法分析器。</li>
+      <li><b>语法分析器</b>：接收单词符号流，根据文法规则进行 {{推导或归约}}，识别各类语法单位（构造 {{语法树}}），判断输入是否为语法上正确的程序。</li>
+    </ul>`
+  },
+  {
+    id: 'sa6', hot: true, title: '6. 【语法分析的分类】有哪些？',
+    body: `<ul>
+      <li>按构造语法树的方向分为两大类：</li>
+      <li>① {{自顶向下分析法}}：包括 {{递归下降分析法}}、{{LL(1) 预测分析法}}。</li>
+      <li>② {{自底向上分析法}}（移进—归约法）：包括 {{算符优先分析法}}、{{LR 分析法}}（LR(0)、SLR(1)、LALR(1)、LR(1)）。</li>
+    </ul>`
+  },
+  {
+    id: 'sa7', hot: true, title: '7. 简述【推导的过程】，以及【句型、句子、语言】的定义。',
+    body: `<ul>
+      <li><b>直接推导（⇒）</b>：若 <code>α → β</code> 是产生式，将 <code>γαδ</code> 中的 <code>α</code> 替换为 <code>β</code> 得 <code>γβδ</code>。<code>⇒⁺</code> 表示 {{一步或多步}}，<code>⇒*</code> 表示 {{零步或多步}}。</li>
+      <li><b>句型</b>：从开始符号出发经有限步推导出的符号串（<code>S ⇒* x</code>，可含非终结符）。</li>
+      <li><b>句子</b>：{{只由终结符}} 构成的句型（<code>x ∈ V_T*</code>）。</li>
+      <li><b>语言</b>：文法生成的 {{一切句子的集合}} <code>L(G)</code>。</li>
+    </ul>`
+  },
+  {
+    id: 'sa8', hot: true, title: '8. 【已知文法求语言】高频原题速背（5 个必考模型）。',
+    body: `<ul>
+      <li><code>S → aSb | ab</code> ⇒ {{ { aⁿbⁿ | n ≥ 1 } }}（若出口为 ε 则 n ≥ 0）</li>
+      <li><code>S → xSx | y</code> ⇒ {{ { xⁿyxⁿ | n ≥ 0 } }}</li>
+      <li><code>S → dAB, A → aA|a, B → Bb|ε</code> ⇒ {{ { daⁿbᵐ | n ≥ 1, m ≥ 0 } }}（可改写为正规文法）</li>
+      <li><code>S → 0A|1B, A → 1S|1, B → 0S|0</code> ⇒ 正规式 {{ (01|10)(01|10)* }}</li>
+      <li><code>N → b|bB, B → bN</code> ⇒ {{ { b^(2i+1) | i ≥ 0 } }}（奇数个 b）</li>
+    </ul>`
+  },
+  {
+    id: 'sa9', hot: false, title: '9. 说明【编译程序和解释程序的区别】，及编译程序的 8 个组成部分。',
+    body: `<ul>
+      <li><b>区别</b>：① 编译 {{产生目标程序}}，解释 {{边解释边执行，不产生目标程序}}；② 编译 {{运行效率高}}，解释 {{便于人机对话}}。</li>
+      <li><b>8 个组成部分</b>：{{词法分析}}、{{语法分析}}、{{语义分析}}、{{中间代码生成}}、{{代码优化}}、{{目标代码生成}} + {{表格管理}}、{{出错处理}}。</li>
+    </ul>`
+  },
+  {
+    id: 'sa10', hot: false, title: '10. 简述 Chomsky 文法分类（0/1/2/3 型），重点写出 2 型和 3 型形式。',
+    body: `<ul>
+      <li><b>0 型（短语文法）</b>：<code>α → β</code>，左部 α 至少含一个 {{非终结符}}。</li>
+      <li><b>1 型（上下文有关）</b>：<code>|β| ≥ |α|</code>（仅 <code>S → ε</code> 例外）。</li>
+      <li><b>2 型（上下文无关）</b>：<code>A → β</code>，左部 A 是 {{单个非终结符}}（<code>A ∈ V_N</code>）。</li>
+      <li><b>3 型（正规文法）</b>：右线性 {{ A → aB 或 A → a }}（左线性 <code>A → Ba | a</code>），对应 {{有穷自动机（FA）}}。</li>
+    </ul>`
+  },
+  {
+    id: 'sa11', hot: false, title: '11. 什么是 DFA 和 NFA？两者的主要区别是什么？',
+    body: `<ul>
+      <li>两者均为五元组 <code>M = (K, Σ, f, S, Z)</code>（状态集、输入字母表、转换函数、初态、终态集）。</li>
+      <li><b>区别 ①</b>：DFA 的转换函数 f 是 {{单值映射}}（且无 ε 弧）；NFA 的 f 是 {{多值映射（映射到状态子集 2^K）}}，允许 ε 弧。</li>
+      <li><b>区别 ②</b>：DFA 有 {{唯一的一个初态}}；NFA 可以有 {{多个初态（初态集）}}。</li>
+    </ul>`
+  },
+  {
+    id: 'sa12', hot: false, title: '12. 简述 SDD 中的【综合属性、继承属性】以及【S-属性、L-属性定义】。',
+    body: `<ul>
+      <li><b>综合属性</b>：由 {{子节点或本身}} 定义（终结符 {{只有综合属性}}，无继承属性）。</li>
+      <li><b>继承属性</b>：由 {{父节点、兄弟节点或本身}} 定义。</li>
+      <li><b>S-属性定义</b>：{{仅使用综合属性}} 的 SDD，适合 {{自底向上（LR）}} 实现，转 SDT 动作放产生式 {{最右端}}。</li>
+      <li><b>L-属性定义</b>：依赖边只能 {{从左到右}}（每个 S-属性定义都是 {{L-属性定义}}）。</li>
+    </ul>`
+  }
+];
+
+const BIG1_DATA = [
+  {
+    name: '题1：T*P↑(T*F)（题库例1）',
+    grammar: '文法 G[T]：\n  T → T*F | F\n  F → F↑P | P\n  P → (T) | i\n目标句型：T*P↑(T*F)',
+    derivation: '最右推导：T ⇒ T*F ⇒ T*F↑P ⇒ T*F↑(T) ⇒ T*F↑(T*F) ⇒ T*P↑(T*F)',
+    tree:
+`        T
+      / | \\
+     T  *  F
+         / | \\
+        F  ↑  P
+        |   / | \\
+        P  (  T  )
+            / | \\
+           T  *  F`,
+    candidates: ['P', 'T*F', '(T*F)', 'P↑(T*F)', 'T*P↑(T*F)', 'T', 'F', 'T*P'],
+    phrases: ['P', 'T*F', '(T*F)', 'P↑(T*F)', 'T*P↑(T*F)'],
+    direct: ['P', 'T*F'],
+    handle: 'P',
+    tip: '口诀：每个非终结符节点的全部叶子=短语；只有父子两层（无孙子）=直接短语（F→P 和 T→T*F）；最左直接短语=句柄（P 在 T*F 左边）。'
+  },
+  {
+    name: '题2：acbetba（题库例3）',
+    grammar: '文法 G[S]：\n  S → aAa | bAb | e | c | t\n  A → SS\n目标句子：acbetba',
+    derivation: '最右推导：S ⇒ aAa ⇒ aSSa ⇒ aSbAba ⇒ aSbSSba ⇒ aSbStba ⇒ aSbetba ⇒ acbetba',
+    tree:
+`          S
+       /  |  \\
+      a   A   a
+         / \\
+        S   S
+        |  /|\\
+        c b A b
+           / \\
+          S   S
+          |   |
+          e   t`,
+    candidates: ['c', 'e', 't', 'et', 'betb', 'cbetb', 'acbetba', 'ac', 'be'],
+    phrases: ['c', 'e', 't', 'et', 'betb', 'cbetb', 'acbetba'],
+    direct: ['c', 'e', 't'],
+    handle: 'c',
+    tip: '只有父子两层的是 S→c, S→e, S→t，最左边是 c，故句柄为 c。'
+  },
+  {
+    name: '题3：(i+i)*i（高频原题）',
+    grammar: '文法 G[E]：\n  E → E+T | T\n  T → T*F | F\n  F → (E) | i\n目标句子：(i+i)*i',
+    derivation: '最左推导：E⇒T⇒T*F⇒F*F⇒(E)*F⇒(E+T)*F⇒(T+T)*F⇒(F+T)*F⇒(i+T)*F⇒(i+F)*F⇒(i+i)*F⇒(i+i)*i',
+    tree:
+`           E
+           |
+           T
+        /  |  \\
+       T   *   F
+       |       |
+       F       i
+     / | \\
+    (  E  )
+     / | \\
+    E  +  T
+    |     |
+    T     F
+    |     |
+    F     i
+    |
+    i`,
+    candidates: ['i', 'i+i', '(i+i)', '(i+i)*i', 'i)*i', '+i'],
+    phrases: ['i', 'i+i', '(i+i)', '(i+i)*i'],
+    direct: ['i'],
+    handle: 'i',
+    tip: '三个 i 都是 F→i（单层分支），去重后直接短语就是 i，句柄是最左边的 i。'
+  }
+];
+
+const BIG2_DATA = [
+  {
+    name: '题1：R=(ab)*(a|b*)ba（🔥PPT习题课手写原题）',
+    desc: '正则表达式：R = (ab)*(a | b*)ba\nNFA 边：0 -a→ 5 -b→ 0；0 -a→ 1；0 -ε→ 2，2 -b→ 2，2 -ε→ 1；1 -b→ 3 -a→ 4(终态)',
+    headers: ['DFA状态', 'NFA子集', '遇 a', '遇 b', '是否终态'],
+    rows: [
+      ['A（初）', '{0, 1, 2}', 'B = {1, 5}', 'C = {1, 2, 3}', '否'],
+      ['B', '{1, 5}', '∅', 'D = {0, 1, 2, 3}', '否'],
+      ['C', '{1, 2, 3}', 'E = {4}', 'C = {1, 2, 3}', '否'],
+      ['D', '{0, 1, 2, 3}', 'F = {1, 4, 5}', 'C = {1, 2, 3}', '否'],
+      ['E（终）', '{4}', '∅', '∅', '是（含4）'],
+      ['F（终）', '{1, 4, 5}', '∅', 'D = {0, 1, 2, 3}', '是（含4）']
+    ],
+    minSteps: [
+      'Π₀（初始划分，非终态 vs 终态）：{A, B, C, D} , {E, F}',
+      'Π₁（看 {E, F} 遇 b：E→∅，F→D 落入不同组）：{E, F} 拆成 {E}, {F}',
+      'Π₂（看 {A, B, C, D} 遇 a：A→B, B→∅, C→E, D→F 全部落入不同组！）：拆成 {A}, {B}, {C}, {D}',
+      '最终结果：6 个状态均不可合并，原 DFA 已是最小化 DFA！'
+    ]
+  },
+  {
+    name: '题2：题库习题15（含ε弧NFA）',
+    desc: 'NFA 识别 (a|b)*(aa|bb)(a|b)*：\n初态 i -ε→ 1(自环a,b) -ε→ 2；2 -a→ 3 -a→ 5；2 -b→ 4 -b→ 5；5 -ε→ 6(自环a,b) -ε→ f(终态)',
+    headers: ['DFA状态', 'NFA子集', '遇 a', '遇 b', '是否终态'],
+    rows: [
+      ['S（初）', '{i,1,2}', 'A = {1,2,3}', 'B = {1,2,4}', '否'],
+      ['A', '{1,2,3}', 'C = {1,2,3,5,6,f}', 'B = {1,2,4}', '否'],
+      ['B', '{1,2,4}', 'A = {1,2,3}', 'D = {1,2,4,5,6,f}', '否'],
+      ['C（终）', '{1,2,3,5,6,f}', 'C', 'E = {1,2,4,6,f}', '是（含f）'],
+      ['D（终）', '{1,2,4,5,6,f}', 'F = {1,2,3,6,f}', 'D', '是（含f）'],
+      ['E（终）', '{1,2,4,6,f}', 'F', 'D', '是（含f）'],
+      ['F（终）', '{1,2,3,6,f}', 'C', 'E', '是（含f）']
+    ],
+    minSteps: [
+      'Π₀：{S, A, B} , {C, D, E, F}（注意：终态组 {C,D,E,F} 无论遇 a 还是遇 b 都留在终态组内，永远不可拆，直接合并成一个终态 D！）',
+      'Π₁（看 {S, A, B} 遇 a：A→C(终态)，S,B→A(非终态)）：拆成 {A}, {S, B}, {C,D,E,F}',
+      'Π₂（看 {S, B} 遇 b：B→D(终态)，S→B(非终态)）：拆成 {S}, {A}, {B}, {C,D,E,F}',
+      '最终最小化 DFA（仅 4 个状态）：S(a→A, b→B)、A(a→D, b→B)、B(a→A, b→D)、D终态(a→D, b→D)。'
+    ]
+  },
+  {
+    name: '题3：r=(a|b)*abb（PPT经典）',
+    desc: 'Thompson 11 状态 NFA (0..10，终态 10)，识别所有以 abb 结尾的串。',
+    headers: ['DFA状态', 'NFA子集', '遇 a', '遇 b', '是否终态'],
+    rows: [
+      ['A（初）', '{0,1,2,4,7}', 'B = {1,2,3,4,6,7,8}', 'C = {1,2,4,5,6,7}', '否'],
+      ['B', '{1,2,3,4,6,7,8}', 'B', 'D = {1,2,4,5,6,7,9}', '否'],
+      ['C', '{1,2,4,5,6,7}', 'B', 'C', '否'],
+      ['D', '{1,2,4,5,6,7,9}', 'B', 'E = {1,2,4,5,6,7,10}', '否'],
+      ['E（终）', '{1,2,4,5,6,7,10}', 'B', 'C', '是（含10）']
+    ],
+    minSteps: [
+      'Π₀：{A, B, C, D} , {E}',
+      'Π₁（遇 b：D→E(终态)，A,B,C 留在非终态）：{A, B, C} , {D} , {E}',
+      'Π₂（遇 b：B→D，A,C→C）：{A, C} , {B} , {D} , {E}',
+      '检查 {A, C}：遇 a 都去 B，遇 b 都去 C，完全等价，合并为 A！最终 4 状态：A(a→B,b→A), B(a→B,b→D), D(a→B,b→E), E终(a→B,b→A)。'
+    ]
+  }
+];
+
+const BIG3_DATA = [
+  {
+    name: '题1：G[E] & #a+a#（🔥题库第10题原题）',
+    grammar: '原文法 G[E]：E → E+T | T    T → T*F | F    F → (E) | a\n任务：①消除左递归 ②求FIRST/FOLLOW并判LL(1) ③构造预测分析表 ④分析 #a+a#',
+    noLeftRec: '(1) E → TE\'   (2) E\' → +TE\'   (3) E\' → ε   (4) T → FT\'   (5) T\' → *FT\'   (6) T\' → ε   (7) F → (E)   (8) F → a',
+    ffRows: [
+      ['E',  '{ (, a }',     '{ ), # }'],
+      ['E\'', '{ +, ε }',    '{ ), # }'],
+      ['T',  '{ (, a }',     '{ +, ), # }'],
+      ['T\'', '{ *, ε }',    '{ +, ), # }'],
+      ['F',  '{ (, a }',     '{ *, +, ), # }']
+    ],
+    ll1Check: 'FIRST(+TE\')∩FOLLOW(E\') = {+}∩{),#} = ∅；FIRST(*FT\')∩FOLLOW(T\') = {*}∩{+,),#} = ∅；FIRST((E))∩FIRST(a) = ∅ ⇒ 无左递归且 SELECT 集两两不相交，是 LL(1) 文法！',
+    tblCols: ['a', '+', '*', '(', ')', '#'],
+    tblRows: [
+      ['E',  'E→TE\'', '', '', 'E→TE\'', '', ''],
+      ['E\'', '', 'E\'→+TE\'', '', '', 'E\'→ε', 'E\'→ε'],
+      ['T',  'T→FT\'', '', '', 'T→FT\'', '', ''],
+      ['T\'', '', 'T\'→ε', 'T\'→*FT\'', '', 'T\'→ε', 'T\'→ε'],
+      ['F',  'F→a', '', '', 'F→(E)', '', '']
+    ],
+    traceTitle: '输入串 #a+a# 的栈分析步进演示',
+    trace: [
+      ['#E',      'a+a#', '查表 M[E,a]：E → TE\'（逆序压栈）'],
+      ['#E\'T',   'a+a#', '查表 M[T,a]：T → FT\''],
+      ['#E\'T\'F','a+a#', '查表 M[F,a]：F → a'],
+      ['#E\'T\'a','a+a#', '栈顶 a == 输入 a，匹配弹出！'],
+      ['#E\'T\'', '+a#',  '查表 M[T\',+]：T\' → ε（直接弹出）'],
+      ['#E\'',    '+a#',  '查表 M[E\',+]：E\' → +TE\''],
+      ['#E\'T+',  '+a#',  '栈顶 + == 输入 +，匹配弹出！'],
+      ['#E\'T',   'a#',   '查表 M[T,a]：T → FT\''],
+      ['#E\'T\'F','a#',   '查表 M[F,a]：F → a'],
+      ['#E\'T\'a','a#',   '栈顶 a == 输入 a，匹配弹出！'],
+      ['#E\'T\'', '#',    '查表 M[T\',#]：T\' → ε'],
+      ['#E\'',    '#',    '查表 M[E\',#]：E\' → ε'],
+      ['#',       '#',    '🎉 # == #，分析成功（acc）！']
+    ]
+  },
+  {
+    name: '题2：S→aH & aaabd#（高频原题）',
+    grammar: '文法：S → aH    H → aMd | d    M → Ab | ε    A → aM | e\n任务：①判LL(1) ②构造预测分析表 ③分析 aaabd#',
+    noLeftRec: '该文法本身不含左递归，无需改写。',
+    ffRows: [
+      ['S', '{ a }',       '{ # }'],
+      ['H', '{ a, d }',    '{ # }'],
+      ['M', '{ ε, a, e }', '{ d, b }'],
+      ['A', '{ a, e }',    '{ b }']
+    ],
+    ll1Check: 'SELECT(H→aMd)∩SELECT(H→d)={a}∩{d}=∅；SELECT(M→Ab)∩SELECT(M→ε)={a,e}∩{d,b}=∅；SELECT(A→aM)∩SELECT(A→e)={a}∩{e}=∅ ⇒ 是 LL(1) 文法！',
+    tblCols: ['a', 'd', 'b', 'e', '#'],
+    tblRows: [
+      ['S', 'S→aH',  '',      '',      '',      ''],
+      ['H', 'H→aMd', 'H→d',   '',      '',      ''],
+      ['M', 'M→Ab',  'M→ε',   'M→ε',   'M→Ab',  ''],
+      ['A', 'A→aM',  '',      '',      'A→e',   '']
+    ],
+    traceTitle: '输入串 aaabd# 的栈分析步进演示',
+    trace: [
+      ['#S',     'aaabd#', 'S → aH'],
+      ['#Ha',    'aaabd#', '匹配 a'],
+      ['#H',     'aabd#',  'H → aMd'],
+      ['#dMa',   'aabd#',  '匹配 a'],
+      ['#dM',    'abd#',   'M → Ab'],
+      ['#dbA',   'abd#',   'A → aM'],
+      ['#dbMa',  'abd#',   '匹配 a'],
+      ['#dbM',   'bd#',    'M → ε（直接弹出）'],
+      ['#db',    'bd#',    '匹配 b'],
+      ['#d',     'd#',     '匹配 d'],
+      ['#',      '#',      '🎉 # == #，分析成功（acc）！']
+    ]
+  }
+];
+
+// ================= 全局状态 =================
+let currentTab = 'dash';
 let mode = 'all';
 let list = [];
 let idx = 0;
-let answers = {};      // q.id -> { chosenOrigIdx, isCorrect }
+let answers = {};
 let examSubmitted = false;
 let reciteMode = false;
 let shuffleOpt = true;
-let shuffledMap = {};  // q.id -> [{ text, origIdx }]
+let shuffledMap = {};
 let wrongIds = new Set(JSON.parse(localStorage.getItem('compiler_wrong_ids') || '[]'));
 
+let saView = 'cloze';
+let saFilter = 'all';
+let saMastery = JSON.parse(localStorage.getItem('compiler_sa_mastery') || '{}');
+
+let big1Idx = 0;
+let big1Sel = { phrases: new Set(), direct: new Set(), handle: '' };
+let big2Idx = 0;
+let big3Idx = 0;
+let traceStep = 0;
+
+function updateDashboard() {
+  document.getElementById('dashQuizStat').textContent =
+    `题库共 105 题 ｜ 当前错题本：${wrongIds.size} 题`;
+  const goodCnt = SHORT_ANSWERS.filter(x => saMastery[x.id] === 'good').length;
+  const badCnt = SHORT_ANSWERS.filter(x => saMastery[x.id] === 'bad').length;
+  document.getElementById('dashSaStat').textContent =
+    `已背熟：${goodCnt} / ${SHORT_ANSWERS.length} 题 ｜ 没记住：${badCnt} 题`;
+}
+
+function switchTab(t) {
+  currentTab = t;
+  ['dash', 'quiz', 'short', 'big1', 'big2', 'big3'].forEach(k => {
+    document.getElementById('tab-' + k).style.display = (k === t ? 'block' : 'none');
+  });
+  document.querySelectorAll('#mainNav .btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === t);
+  });
+  if (t === 'dash') updateDashboard();
+  if (t === 'quiz') renderQuiz();
+  if (t === 'short') renderShortAnswers();
+  if (t === 'big1') renderBig1();
+  if (t === 'big2') renderBig2();
+  if (t === 'big3') renderBig3();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  document.getElementById('btnDark').textContent = isDark ? '☀️ 日间模式' : '🌙 夜间模式';
+}
+
+// ================= 选填刷题逻辑 =================
 function saveWrong() {
   localStorage.setItem('compiler_wrong_ids', JSON.stringify([...wrongIds]));
   document.getElementById('btnWrongMode').textContent = `❌ 错题本 (${wrongIds.size})`;
+  updateDashboard();
 }
-
 function shuffleArr(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -844,7 +1172,6 @@ function shuffleArr(arr) {
   }
   return a;
 }
-
 function getOptsForQ(q) {
   if (!shuffledMap[q.id]) {
     const mapped = q.opts.map((text, origIdx) => ({ text, origIdx }));
@@ -852,63 +1179,15 @@ function getOptsForQ(q) {
   }
   return shuffledMap[q.id];
 }
-
-const GROUP_SIZE = 20;
-const TOTAL_GROUPS = Math.ceil(QUESTIONS.length / GROUP_SIZE);
-let currentGroup = -1; // 0-based when in group mode
-let groupRounds = {};
-try { groupRounds = JSON.parse(localStorage.getItem('compilers_group_rounds') || '{}'); } catch (e) { groupRounds = {}; }
-function saveGroupRounds() {
-  try { localStorage.setItem('compilers_group_rounds', JSON.stringify(groupRounds)); } catch (e) {}
-}
-function renderGroupBar() {
-  const wrap = document.getElementById('groupBtns');
-  if (!wrap) return;
-  let html = '';
-  for (let g = 0; g < TOTAL_GROUPS; g++) {
-    const start = g * GROUP_SIZE + 1;
-    const end = Math.min(QUESTIONS.length, (g + 1) * GROUP_SIZE);
-    const active = (mode === 'group' && currentGroup === g) ? ' active' : '';
-    const r = groupRounds[g] || 0;
-    const tag = r > 0 ? ` · ${r}轮` : '';
-    html += `<button class="btn${active}" style="padding:5px 10px;font-size:12px;" onclick="selectGroup(${g}, false)">第${g + 1}组 (${start}-${end})${tag}</button>`;
-  }
-  wrap.innerHTML = html;
-  const tools = document.getElementById('groupTools');
-  if (tools) tools.style.display = (mode === 'group' && currentGroup >= 0) ? 'inline-flex' : 'none';
-}
-function selectGroup(g, doShuffle) {
-  currentGroup = g;
-  mode = 'group';
-  examSubmitted = false;
-  answers = {};
-  shuffledMap = {};
-  document.getElementById('resultBanner').classList.remove('show');
-  document.querySelectorAll('#modeBar .btn').forEach(b => b.classList.remove('active'));
-  const slice = QUESTIONS.slice(g * GROUP_SIZE, (g + 1) * GROUP_SIZE);
-  list = doShuffle ? shuffleArr(slice) : slice;
-  idx = 0;
-  renderGroupBar();
-  render();
-}
-function replayCurrentGroup(doShuffle) {
-  if (currentGroup < 0) return;
-  groupRounds[currentGroup] = (groupRounds[currentGroup] || 0) + 1;
-  saveGroupRounds();
-  selectGroup(currentGroup, doShuffle);
-}
-
 function setMode(newMode) {
   mode = newMode;
-  if (newMode !== 'group') currentGroup = -1;
   examSubmitted = false;
   answers = {};
   shuffledMap = {};
   document.getElementById('resultBanner').classList.remove('show');
-  document.querySelectorAll('#modeBar .btn').forEach(b => {
+  document.querySelectorAll('#modeBar .btn[data-mode]').forEach(b => {
     b.classList.toggle('active', b.dataset.mode === newMode);
   });
-
   if (mode === 'all') list = QUESTIONS.slice();
   else if (mode === 'choice') list = QUESTIONS.filter(q => q.type === 'choice');
   else if (mode === 'blank') list = QUESTIONS.filter(q => q.type === 'blank');
@@ -921,37 +1200,21 @@ function setMode(newMode) {
     list = [...c20, ...b15];
   }
   idx = 0;
-  renderGroupBar();
-  render();
+  renderQuiz();
 }
-
-function resetCurrentMode() {
-  if (mode === 'group' && currentGroup >= 0) replayCurrentGroup(false);
-  else setMode(mode);
-}
-
 function toggleRecite() {
   reciteMode = !reciteMode;
   const btn = document.getElementById('btnRecite');
   btn.textContent = `📖 背题模式：${reciteMode ? '开' : '关'}`;
   btn.classList.toggle('active', reciteMode);
-  render();
+  renderQuiz();
 }
-
 function toggleShuffleOpt() {
   shuffleOpt = !shuffleOpt;
   shuffledMap = {};
-  const btn = document.getElementById('btnShuffleOpt');
-  btn.textContent = `🔀 选项乱序：${shuffleOpt ? '开' : '关'}`;
-  render();
+  document.getElementById('btnShuffleOpt').textContent = `🔀 选项乱序：${shuffleOpt ? '开' : '关'}`;
+  renderQuiz();
 }
-
-function toggleDark() {
-  document.body.classList.toggle('dark');
-  const isDark = document.body.classList.contains('dark');
-  document.getElementById('btnDark').textContent = isDark ? '☀️ 日间模式' : '🌙 夜间模式';
-}
-
 function removeCurrentFromWrong() {
   const q = list[idx];
   if (!q) return;
@@ -961,65 +1224,45 @@ function removeCurrentFromWrong() {
     list = QUESTIONS.filter(x => wrongIds.has(x.id));
     if (idx >= list.length) idx = Math.max(0, list.length - 1);
   }
-  render();
+  renderQuiz();
 }
-
 function chooseOpt(origIdx) {
   const q = list[idx];
   if (!q) return;
   if (mode === 'exam') {
     if (examSubmitted) return;
     answers[q.id] = { chosenOrigIdx: origIdx, isCorrect: origIdx === q.ans };
-    render();
+    renderQuiz();
     return;
   }
-  if (answers[q.id]) return; // 已作答锁定
+  if (answers[q.id]) return;
   const isCorrect = (origIdx === q.ans);
   answers[q.id] = { chosenOrigIdx: origIdx, isCorrect };
-  if (!isCorrect) {
-    wrongIds.add(q.id);
-    saveWrong();
-  }
-  render();
+  if (!isCorrect) { wrongIds.add(q.id); saveWrong(); }
+  renderQuiz();
 }
-
 function submitExam() {
   if (mode !== 'exam' || examSubmitted) return;
   examSubmitted = true;
   let score = 0, cOk = 0, bOk = 0;
   list.forEach(q => {
     const a = answers[q.id];
-    const ok = a && a.isCorrect;
-    if (ok) {
+    if (a && a.isCorrect) {
       if (q.type === 'choice') { score += 2; cOk++; }
       else { score += 1; bOk++; }
-    } else {
-      wrongIds.add(q.id);
-    }
+    } else { wrongIds.add(q.id); }
   });
   saveWrong();
-  const banner = document.getElementById('resultBanner');
   document.getElementById('resultText').innerHTML =
-    `<strong>模拟考成绩：${score} / 55 分</strong>（选择题答对 ${cOk}/20 得 ${cOk*2} 分，填空转选答对 ${bOk}/15 得 ${bOk} 分；错题已自动加入错题本）`;
-  banner.classList.add('show');
-  render();
+    `<strong>模拟考成绩：${score} / 55 分</strong>（选择 ${cOk}/20 得 ${cOk*2} 分，填空转选 ${bOk}/15 得 ${bOk} 分；错题已入错题本）`;
+  document.getElementById('resultBanner').classList.add('show');
+  renderQuiz();
 }
+function prevQ() { if (idx > 0) { idx--; renderQuiz(); } }
+function nextQ() { if (idx < list.length - 1) { idx++; renderQuiz(); } }
+function jumpTo(i) { idx = i; renderQuiz(); }
 
-function prevQ() {
-  if (idx > 0) { idx--; render(); }
-}
-
-function nextQ() {
-  if (idx < list.length - 1) { idx++; render(); }
-}
-
-function jumpTo(i) {
-  idx = i;
-  render();
-}
-
-function render() {
-  const card = document.getElementById('quizCard');
+function renderQuiz() {
   const sheet = document.getElementById('sheetGrid');
   document.getElementById('btnWrongMode').textContent = `❌ 错题本 (${wrongIds.size})`;
   document.getElementById('btnSubmitExam').style.display =
@@ -1027,7 +1270,7 @@ function render() {
 
   if (list.length === 0) {
     document.getElementById('qBadges').innerHTML = '';
-    document.getElementById('qText').innerHTML = '<div class="empty-state">🎉 错题本目前是空的！去刷一套题或模拟考吧~</div>';
+    document.getElementById('qText').innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);">🎉 错题本目前是空的！去刷一套题或模拟考吧~</div>';
     document.getElementById('qOptions').innerHTML = '';
     document.getElementById('qExplain').className = 'explain';
     document.getElementById('statLeft').textContent = '进度：0 / 0';
@@ -1041,20 +1284,14 @@ function render() {
   const ansRec = answers[q.id];
   const reveal = reciteMode || (mode === 'exam' ? examSubmitted : !!ansRec);
 
-  // Badges
   let badgesHtml = `<span class="badge ${q.type}">${q.type === 'choice' ? '选择题' : '填空转选择'}</span>`;
   badgesHtml += `<span class="badge" style="background:var(--bg);color:var(--muted);border:1px solid var(--border);">${q.tag}</span>`;
   if (q.hot) badgesHtml += `<span class="badge hot">🔥 老师重点</span>`;
   if (q.warn) badgesHtml += `<span class="badge warn">${q.warn}</span>`;
   document.getElementById('qBadges').innerHTML = badgesHtml;
-
-  document.getElementById('btnRemoveWrong').style.display =
-    wrongIds.has(q.id) ? 'inline-block' : 'none';
-
-  // Question text
+  document.getElementById('btnRemoveWrong').style.display = wrongIds.has(q.id) ? 'inline-block' : 'none';
   document.getElementById('qText').textContent = `${idx + 1}. ${q.q}`;
 
-  // Options
   const opts = getOptsForQ(q);
   const letters = ['A', 'B', 'C', 'D'];
   const optsEl = document.getElementById('qOptions');
@@ -1074,36 +1311,29 @@ function render() {
     optsEl.appendChild(btn);
   });
 
-  // Explain
   const expEl = document.getElementById('qExplain');
   if (reveal) {
     const rightLetter = letters[opts.findIndex(o => o.origIdx === q.ans)];
-    let statusTitle = `正确答案：${rightLetter}`;
-    let cls = 'explain show';
+    let statusTitle = `正确答案：${rightLetter}`, cls = 'explain show';
     if (ansRec) {
       if (ansRec.isCorrect) { statusTitle = `✅ 回答正确！正确答案：${rightLetter}`; cls += ' ok'; }
       else { statusTitle = `❌ 回答错误！正确答案：${rightLetter}`; cls += ' err'; }
     }
     expEl.className = cls;
     expEl.innerHTML = `<strong>${statusTitle}</strong>${q.exp}`;
-  } else {
-    expEl.className = 'explain';
-  }
+  } else { expEl.className = 'explain'; }
 
-  // Stats
   const answeredCount = list.filter(x => !!answers[x.id]).length;
   const okCount = list.filter(x => answers[x.id] && answers[x.id].isCorrect).length;
-  const errCount = answeredCount - okCount;
   document.getElementById('statLeft').textContent = `当前：第 ${idx + 1} / ${list.length} 题（已答 ${answeredCount} 题）`;
   if (mode === 'exam' && !examSubmitted) {
     document.getElementById('statRight').textContent = `考试中：已作答 ${answeredCount} / ${list.length} 题（交卷后出分）`;
   } else {
     const rate = answeredCount ? Math.round((okCount / answeredCount) * 100) + '%' : '--';
-    document.getElementById('statRight').textContent = `答对：${okCount} | 答错：${errCount} | 正确率：${rate}`;
+    document.getElementById('statRight').textContent = `答对：${okCount} | 答错：${answeredCount - okCount} | 正确率：${rate}`;
   }
   document.getElementById('progressFill').style.width = `${((idx + 1) / list.length) * 100}%`;
 
-  // Sheet
   sheet.innerHTML = '';
   list.forEach((item, i) => {
     const d = document.createElement('button');
@@ -1120,9 +1350,224 @@ function render() {
   });
 }
 
-// 键盘快捷键
+// ================= 简答题逻辑 =================
+function setSaMastery(id, level) {
+  saMastery[id] = level;
+  localStorage.setItem('compiler_sa_mastery', JSON.stringify(saMastery));
+  renderShortAnswers();
+  updateDashboard();
+}
+function setSaView(v) {
+  saView = v;
+  document.getElementById('saModeCloze').classList.toggle('active', v === 'cloze');
+  document.getElementById('saModeFull').classList.toggle('active', v === 'full');
+  renderShortAnswers();
+}
+function setSaFilter(f) {
+  saFilter = f;
+  document.getElementById('saFilterAll').classList.toggle('active', f === 'all');
+  document.getElementById('saFilterHot').classList.toggle('active', f === 'hot');
+  document.getElementById('saFilterWeak').classList.toggle('active', f === 'weak');
+  renderShortAnswers();
+}
+function revealAllCloze(show) {
+  document.querySelectorAll('#saList .cloze').forEach(el => el.classList.toggle('revealed', show));
+}
+function renderShortAnswers() {
+  const container = document.getElementById('saList');
+  let items = SHORT_ANSWERS.slice();
+  if (saFilter === 'hot') items = items.filter(x => x.hot);
+  if (saFilter === 'weak') items = items.filter(x => saMastery[x.id] !== 'good');
+  const goodCnt = SHORT_ANSWERS.filter(x => saMastery[x.id] === 'good').length;
+  const badCnt = SHORT_ANSWERS.filter(x => saMastery[x.id] === 'bad').length;
+  document.getElementById('saStats').textContent =
+    `掌握进度：已背熟 ${goodCnt} / ${SHORT_ANSWERS.length} 题 ｜ 没记住 ${badCnt} 题（点击蓝色虚线框逐个核对关键词）`;
+  if (items.length === 0) {
+    container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">🎉 这一组简答题已全部背熟！</div>';
+    return;
+  }
+  container.innerHTML = items.map(item => {
+    const htmlBody = item.body.replace(/\{\{(.*?)\}\}/g, (_, kw) =>
+      `<span class="cloze" onclick="this.classList.toggle('revealed')">${kw.trim()}</span>`
+    );
+    const m = saMastery[item.id] || '';
+    const mBadge = m === 'good' ? '<span class="badge green">😎 已背熟</span>' :
+                   m === 'mid'  ? '<span class="badge warn">🤔 有点模糊</span>' :
+                   m === 'bad'  ? '<span class="badge hot">😵 没记住</span>' : '';
+    return `
+      <div class="sa-item ${saView === 'full' ? 'full-mode' : ''}">
+        <div class="sa-header">
+          <div class="sa-title">${item.hot ? '<span class="badge hot">🔥 老师原话</span>' : ''} ${item.title}</div>
+          <div>${mBadge}</div>
+        </div>
+        <div class="sa-body">${htmlBody}</div>
+        <textarea class="write-box" placeholder="✍️ 可选：在这里默写关键词，再点上面色块核对..."></textarea>
+        <div class="sa-footer">
+          <div class="muted">自评掌握度（自动保存）：</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn ${m==='bad'?'err':''}" onclick="setSaMastery('${item.id}','bad')">😵 没记住</button>
+            <button class="btn ${m==='mid'?'warn':''}" onclick="setSaMastery('${item.id}','mid')">🤔 有点模糊</button>
+            <button class="btn ${m==='good'?'ok':''}" onclick="setSaMastery('${item.id}','good')">😎 已背熟</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ================= 大题 1~3 逻辑 =================
+function renderBig1() {
+  document.getElementById('big1Tabs').innerHTML = BIG1_DATA.map((d, i) =>
+    `<button class="btn ${i===big1Idx?'active':''}" onclick="big1Idx=${i};resetBig1Sel()">${d.name}</button>`
+  ).join('');
+  const d = BIG1_DATA[big1Idx];
+  const makeChips = (kind, arr) => arr.map(c => {
+    const isSel = kind === 'handle' ? big1Sel.handle === c : big1Sel[kind].has(c);
+    return `<button class="chip ${isSel?'sel':''}" onclick="toggleBig1Chip('${kind}','${c}')">${c}</button>`;
+  }).join('');
+  document.getElementById('big1Content').innerHTML = `
+    <div class="grammar-box">${d.grammar}</div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 1：推导过程与语法树</span>
+        <button class="btn" onclick="const el=document.getElementById('b1TreeWrap');el.style.display=el.style.display==='none'?'block':'none'">显示/隐藏 语法树</button>
+      </div>
+      <div id="b1TreeWrap" style="display:none;">
+        <div class="muted" style="margin-bottom:8px;">${d.derivation}</div>
+        <div class="tree-box">${d.tree}</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-title"><span>Step 2：勾选【所有短语】（多选）</span></div>
+      <div class="chip-group">${makeChips('phrases', d.candidates)}</div>
+      <div class="step-title" style="margin-top:12px;"><span>Step 3：勾选【直接短语】（多选）</span></div>
+      <div class="chip-group">${makeChips('direct', d.candidates)}</div>
+      <div class="step-title" style="margin-top:12px;"><span>Step 4：选择【句柄】（单选）</span></div>
+      <div class="chip-group">${makeChips('handle', d.candidates)}</div>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <button class="btn primary" onclick="checkBig1()">✅ 提交核对</button>
+        <button class="btn" onclick="resetBig1Sel()">重置选择</button>
+      </div>
+      <div class="feedback" id="big1Fb"></div>
+    </div>`;
+}
+function resetBig1Sel() { big1Sel = { phrases: new Set(), direct: new Set(), handle: '' }; renderBig1(); }
+function toggleBig1Chip(kind, val) {
+  if (kind === 'handle') big1Sel.handle = (big1Sel.handle === val ? '' : val);
+  else if (big1Sel[kind].has(val)) big1Sel[kind].delete(val);
+  else big1Sel[kind].add(val);
+  renderBig1();
+}
+function checkBig1() {
+  const d = BIG1_DATA[big1Idx];
+  const eq = (s, arr) => s.size === arr.length && arr.every(x => s.has(x));
+  const okP = eq(big1Sel.phrases, d.phrases), okD = eq(big1Sel.direct, d.direct), okH = big1Sel.handle === d.handle;
+  const fb = document.getElementById('big1Fb');
+  fb.className = 'feedback show ' + (okP && okD && okH ? 'ok' : 'err');
+  fb.innerHTML = `
+    <div><b>${okP && okD && okH ? '🎉 完全正确！这道大题稳拿满分！' : '⚠️ 有几处漏选或多选，对照修正：'}</b></div>
+    <div>• <b>短语</b>（${okP ? '✅' : '❌'}）：<code>${d.phrases.join(' , ')}</code></div>
+    <div>• <b>直接短语</b>（${okD ? '✅' : '❌'}）：<code>${d.direct.join(' , ')}</code></div>
+    <div>• <b>句柄</b>（${okH ? '✅' : '❌'}）：<code>${d.handle}</code></div>
+    <div class="muted" style="margin-top:6px;">💡 ${d.tip}</div>`;
+}
+
+function renderBig2() {
+  document.getElementById('big2Tabs').innerHTML = BIG2_DATA.map((d, i) =>
+    `<button class="btn ${i===big2Idx?'active':''}" onclick="big2Idx=${i};renderBig2()">${d.name}</button>`
+  ).join('');
+  const d = BIG2_DATA[big2Idx];
+  const thead = '<tr>' + d.headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+  const tbody = d.rows.map(r => '<tr>' + r.map((c, ci) =>
+    ci === 0 ? `<td><b>${c}</b></td>` : `<td class="cell-hide" onclick="this.classList.toggle('open')">${c}</td>`
+  ).join('') + '</tr>').join('');
+  const stepsHtml = d.minSteps.map((s, i) => `
+    <div style="margin-bottom:8px;">
+      <button class="btn" style="font-size:12px;padding:4px 10px;" onclick="const el=document.getElementById('b2s${i}');el.style.display=el.style.display==='none'?'block':'none'">第 ${i+1} 步（点我核对）</button>
+      <div id="b2s${i}" style="display:none;margin-top:6px;padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--border);">${s}</div>
+    </div>`).join('');
+  document.getElementById('big2Content').innerHTML = `
+    <div class="grammar-box">${d.desc}</div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 1：子集构造法确定化（逐格点击蓝色 ? 核对）</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="document.querySelectorAll('#big2Content .cell-hide').forEach(c=>c.classList.add('open'))">全开</button>
+          <button class="btn" onclick="document.querySelectorAll('#big2Content .cell-hide').forEach(c=>c.classList.remove('open'))">全盖</button>
+        </div>
+      </div>
+      <table class="itbl">${thead}${tbody}</table>
+    </div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 2：DFA 最小化等价划分</span>
+        <button class="btn" onclick="for(let i=0;i<${d.minSteps.length};i++)document.getElementById('b2s'+i).style.display='block'">全部展开</button>
+      </div>
+      ${stepsHtml}
+    </div>`;
+}
+
+function renderBig3() {
+  document.getElementById('big3Tabs').innerHTML = BIG3_DATA.map((d, i) =>
+    `<button class="btn ${i===big3Idx?'active':''}" onclick="big3Idx=${i};traceStep=0;renderBig3()">${d.name}</button>`
+  ).join('');
+  const d = BIG3_DATA[big3Idx];
+  const ffHtml = '<tr><th>非终结符</th><th>FIRST 集（点开）</th><th>FOLLOW 集（点开）</th></tr>' +
+    d.ffRows.map(r => `<tr><td><b>${r[0]}</b></td><td class="cell-hide" onclick="this.classList.toggle('open')">${r[1]}</td><td class="cell-hide" onclick="this.classList.toggle('open')">${r[2]}</td></tr>`).join('');
+  const ptHead = '<tr><th></th>' + d.tblCols.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  const ptBody = d.tblRows.map(r => '<tr><td><b>' + r[0] + '</b></td>' +
+    r.slice(1).map(c => c ? `<td class="cell-hide" onclick="this.classList.toggle('open')">${c}</td>` : '<td class="muted">—</td>').join('') + '</tr>').join('');
+  const curTraceRows = d.trace.slice(0, traceStep + 1).map((t, i) => `
+    <tr style="${i===traceStep?'background:var(--primary-soft);font-weight:700;':''}">
+      <td>${i+1}</td><td style="text-align:left;">${t[0]}</td><td style="text-align:right;">${t[1]}</td><td style="text-align:left;">${t[2]}</td>
+    </tr>`).join('');
+  document.getElementById('big3Content').innerHTML = `
+    <div class="grammar-box">${d.grammar}</div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 1：消除左递归</span>
+        <button class="btn" onclick="const el=document.getElementById('b3lr');el.style.display=el.style.display==='none'?'block':'none'">点击核对</button>
+      </div>
+      <div id="b3lr" style="display:none;font-family:monospace;padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--border);">${d.noLeftRec}</div>
+    </div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 2：FIRST & FOLLOW 集（逐格点开）</span>
+        <button class="btn" onclick="document.querySelectorAll('#b3ff .cell-hide').forEach(c=>c.classList.add('open'))">全开</button>
+      </div>
+      <table class="itbl" id="b3ff">${ffHtml}</table>
+      <div class="muted" style="margin-top:6px;">💡 LL(1) 检验：${d.ll1Check}</div>
+    </div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 3：LL(1) 预测分析表（点蓝色 ? 核对）</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="document.querySelectorAll('#b3pt .cell-hide').forEach(c=>c.classList.add('open'))">全开</button>
+          <button class="btn" onclick="document.querySelectorAll('#b3pt .cell-hide').forEach(c=>c.classList.remove('open'))">全盖</button>
+        </div>
+      </div>
+      <table class="itbl" id="b3pt">${ptHead}${ptBody}</table>
+    </div>
+    <div class="step-box">
+      <div class="step-title">
+        <span>Step 4：${d.traceTitle}（第 ${traceStep+1} / ${d.trace.length} 步）</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="if(traceStep>0){traceStep--;renderBig3();}">← 上一步</button>
+          <button class="btn primary" onclick="if(traceStep<${d.trace.length-1}){traceStep++;renderBig3();}">下一步 ▶</button>
+          <button class="btn" onclick="traceStep=${d.trace.length-1};renderBig3();">显示全部</button>
+          <button class="btn" onclick="traceStep=0;renderBig3();">重头开始</button>
+        </div>
+      </div>
+      <table class="itbl">
+        <tr><th>步</th><th>符号栈</th><th>余留输入串</th><th>动作 / 所用产生式</th></tr>
+        ${curTraceRows}
+      </table>
+    </div>`;
+}
+
+// 快捷键（仅在选填刷题页且不在输入框内生效）
 document.addEventListener('keydown', e => {
-  if (list.length === 0) return;
+  if (currentTab !== 'quiz' || list.length === 0) return;
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === 'arrowleft') prevQ();
   else if (k === 'arrowright' || k === 'enter' || k === ' ') {
@@ -1140,6 +1585,7 @@ document.addEventListener('keydown', e => {
 // 初始化
 saveWrong();
 setMode('all');
+updateDashboard();
 </script>
 </body>
 </html>

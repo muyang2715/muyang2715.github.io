@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件工程期末冲刺 · 全题型交互总站（A/B卷全覆盖）</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #18181b;
+    --muted: #52525b;
+    --border: #e4e4e7;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --code-bg: #f4f4f5;
+    --cloze-bg: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  body.dark {
+    --bg: #0f1115;
+    --card: #181b21;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #2a2f3a;
+    --accent: #60a5fa;
+    --accent-soft: #172554;
+    --danger: #f87171;
+    --danger-soft: #3b1212;
+    --ok: #4ade80;
+    --ok-soft: #0f291a;
+    --warn: #fbbf24;
+    --warn-soft: #33240a;
+    --code-bg: #232730;
+    --cloze-bg: #334155;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    padding-bottom: 50px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .nav-tabs {
+    max-width: 1120px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .wrap { max-width: 1120px; margin: 14px auto; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all .15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active, .btn.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  body.dark .btn.active, body.dark .btn.primary { color: #0f172a; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn.warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .btn.err { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn.sm { padding: 4px 9px; font-size: 12px; }
+
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; vertical-align: middle; margin-right: 4px;
+  }
+  .badge.blue { background: var(--accent-soft); color: var(--accent); }
+  .badge.red { background: var(--danger-soft); color: var(--danger); }
+  .badge.green { background: var(--ok-soft); color: var(--ok); }
+  .badge.yellow { background: var(--warn-soft); color: var(--warn); }
+  .badge.gray { background: var(--code-bg); color: var(--muted); }
+
+  .grid-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0;
+  }
+  .stat-box {
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--bg);
+  }
+  .stat-box .num { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .stat-box .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .prog-bar {
+    height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 7px;
+  }
+  .prog-bar > div { height: 100%; background: var(--ok); transition: width .25s; }
+
+  .rule-banner {
+    border-left: 4px solid var(--danger);
+    background: var(--danger-soft);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13px; margin: 10px 0;
+  }
+  .rule-banner b { color: var(--danger); }
+
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+  }
+  .toolbar input[type="search"], .toolbar select {
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px;
+    background: var(--card); color: var(--text); font-size: 13px;
+  }
+
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 15px;
+    margin-bottom: 11px;
+    background: var(--card);
+  }
+  .q-item.master-good { border-left: 4px solid var(--ok); }
+  .q-item.master-bad { border-left: 4px solid var(--danger); }
+  .q-item.master-mid { border-left: 4px solid var(--warn); }
+  .q-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 7px;
+  }
+  .q-title { font-size: 14.5px; font-weight: 700; line-height: 1.45; }
+  .q-body { font-size: 13.8px; line-height: 1.7; }
+  .q-body ul { margin: 5px 0; padding-left: 20px; }
+  .q-body li { margin: 4px 0; }
+  .q-tip {
+    margin-top: 7px; font-size: 12.5px; color: var(--muted);
+    background: var(--code-bg); padding: 6px 10px; border-radius: 6px;
+    display: none;
+  }
+  .q-tip.open, .show-tips .q-tip { display: block; }
+  .cloze {
+    display: inline-block;
+    position: relative;
+    background: repeating-linear-gradient(
+      -45deg,
+      #fde68a,
+      #fde68a 6px,
+      #fcd34d 6px,
+      #fcd34d 12px
+    );
+    color: transparent;
+    border: 1px solid #d97706;
+    border-radius: 5px;
+    padding: 0 7px;
+    margin: 0 2px;
+    cursor: pointer;
+    user-select: none;
+    transition: all .18s ease;
+    min-width: 34px;
+    box-shadow: 0 1px 2px rgba(217,119,6,0.22);
+  }
+  .cloze:hover {
+    filter: brightness(0.96);
+    transform: translateY(-0.5px);
+  }
+  body.dark .cloze {
+    background: repeating-linear-gradient(
+      -45deg,
+      #78350f,
+      #78350f 6px,
+      #92400e 6px,
+      #92400e 12px
+    );
+    border-color: #d97706;
+    box-shadow: none;
+  }
+  .cloze.revealed, .full-mode .cloze {
+    color: var(--danger);
+    font-weight: 700;
+    background: var(--danger-soft);
+    border: 1px dashed var(--danger);
+    box-shadow: none;
+  }
+  .q-foot {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted);
+  }
+  .write-box {
+    width: 100%; min-height: 52px; margin-top: 8px; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 7px;
+    background: var(--bg); color: var(--text); font-size: 13px; resize: vertical;
+    font-family: inherit;
+  }
+  .char-hint { font-size: 12px; margin-top: 3px; min-height: 17px; }
+  .char-hint.bad { color: var(--danger); font-weight: 700; }
+  .char-hint.good { color: var(--ok); }
+
+  .fb-input {
+    width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px;
+    background: var(--bg); color: var(--text); font-size: 13px; margin-top: 7px;
+  }
+  .fb-check-msg { font-size: 12.5px; margin-top: 5px; font-weight: 600; }
+
+  .code-box {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 7px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; white-space: pre-wrap; margin: 8px 0 12px; line-height: 1.5;
+  }
+  .svg-wrap {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; overflow-x: auto; margin: 10px 0; text-align: center;
+  }
+  .step-box {
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 10px 0; background: var(--bg);
+  }
+  .step-title {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-weight: 700; font-size: 13.5px; margin-bottom: 8px;
+  }
+  .quiz-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 6px 0; border-bottom: 1px dashed var(--border); flex-wrap: wrap; font-size: 13px;
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .chip {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+  }
+  .chip.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip.right { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .chip.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .feedback { display: none; margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+  .feedback.err { background: var(--danger-soft); color: var(--danger); }
+
+  table.itbl { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+  table.itbl th, table.itbl td {
+    border: 1px solid var(--border); padding: 7px 8px; text-align: center;
+  }
+  table.itbl td.left, table.itbl th.left { text-align: left; }
+  table.itbl th { background: var(--code-bg); font-weight: 700; }
+  .cell-hide {
+    cursor: pointer; color: var(--accent); font-weight: 700; background: var(--accent-soft);
+  }
+  .cell-hide::before { content: "点击揭晓"; font-size: 11.5px; font-weight: 600; }
+  .cell-hide > span { display: none; }
+  .cell-hide.open { background: transparent; color: var(--danger); }
+  .cell-hide.open::before { content: none; }
+  .cell-hide.open > span { display: inline; }
+
+  .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .paper-sec { margin-top: 14px; }
+  .paper-sec h3 {
+    font-size: 15px; border-bottom: 2px solid var(--text); padding-bottom: 4px; margin: 14px 0 8px;
+  }
+  .paper-q { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; margin-bottom: 7px; background: var(--bg); }
+  .paper-ans { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 13px; }
+  .paper-ans.open { display: block; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; }
+  code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; }
+
+  @media (max-width: 640px) {
+    .topbar-inner { gap: 6px; }
+    .brand { font-size: 15px; }
+    .q-head { flex-direction: column; }
+    .card { padding: 13px 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">软件工程期末冲刺 · 全题型交互总站 <small>A/B 两套卷全覆盖 · 149 题</small></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn sm" id="btnDark" onclick="toggleDark()">🌙 深色</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav-tabs" id="mainTabs">
+  <button class="btn active" data-tab="overview" onclick="switchTab('overview')">总览 · A/B 组卷</button>
+  <button class="btn" data-tab="fill" onclick="switchTab('fill')">填空题 (48)</button>
+  <button class="btn" data-tab="terms" onclick="switchTab('terms')">名词解释 (30)</button>
+  <button class="btn" data-tab="qa" onclick="switchTab('qa')">简答与问答 (61)</button>
+  <button class="btn" data-tab="apps" onclick="switchTab('apps')">应用与画图 (10)</button>
+  <button class="btn" data-tab="review" onclick="switchTab('review')">错题本 · 易混</button>
+</div>
+
+<div class="wrap">
+  <!-- ================= TAB 0: OVERVIEW & A/B PAPER ================= -->
+  <div id="tab-overview">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">期末考试分值结构 & 老师录音红线口径</h2>
+      <div class="rule-banner">
+        <b>① A/B 两套卷（“200 分的卷子”）：</b>教务处随机抽 A 或 B，<b>严禁只押唯一一道题</b>。<br>
+        <b>② 平时分 30%～40%，但补考没有平时分：</b>正考务必一次稳过。<br>
+        <b>③ 10 字以下直接零分：</b>除了填空题，名解/简答/问答务必写完整句（本站所有作答框内置实时字数预警）。<br>
+        <b>④ 本章小结全背（不划范围）：</b>第 3、8、12 章不考；第 1 章仅考小结；第 5 章仅考小结 1 道填空。
+      </div>
+
+      <div class="table-wrap">
+        <table class="itbl">
+          <thead>
+            <tr><th>题型</th><th>分值构成</th><th>合计</th><th>老师明确口径</th><th>本站收录量</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>填空题</b></td><td>10 小题 / 20 空，每空 1 分</td><td><b>20 分</b></td><td class="left">来自本章小结，含第 5 章 1 题</td><td><b>48 题</b>（核心 30 + 补漏 18）</td></tr>
+            <tr><td><b>名词解释</b></td><td>5 小题 × 3 分</td><td><b>15 分</b></td><td class="left">来自本章小结，写完整定义</td><td><b>30 题</b>（核心 12 + 补漏 18）</td></tr>
+            <tr><td><b>简答题</b></td><td>4 小题 × 5 分</td><td><b>20 分</b></td><td class="left">含 <code>11-3</code>（点名简答）</td><td rowspan="2"><b>61 题</b>（全部划定课后习题）</td></tr>
+            <tr><td><b>问答题</b></td><td>3 小题 × 7 分</td><td><b>21 分</b></td><td class="left">含 <code>6-1～6-4</code> 中 1 题</td></tr>
+            <tr><td><b>应用题</b></td><td>3 小题 × 8 分</td><td><b>24 分</b></td><td class="left">含 <code>6-17</code>（点名应用）+ 第 10/13/9 章</td><td><b>10 题</b>（全部画图与计算）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-stats" id="dashStats"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h2 style="margin:0;font-size:17px;">🎯 A / B 套卷模拟抽题器（100 分实战）</h2>
+          <div class="muted">严格按 20 + 15 + 20 + 21 + 24 分值抽取，自动包含老师点名槽位（第5章填空、11-3、6-1~4之一、6-17）。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" onclick="generatePaper('A')">生成模拟 A 卷</button>
+          <button class="btn" onclick="generatePaper('B')">生成模拟 B 卷</button>
+          <button class="btn" onclick="toggleAllPaperAns()">全部展开 / 收起答案</button>
+        </div>
+      </div>
+      <div id="paperWrap" style="margin-top:10px;">
+        <div class="muted">点击上方按钮立即生成一套 100 分全真模拟卷，闭卷自测后再展开核对。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 1: FILL IN THE BLANKS ================= -->
+  <div id="tab-fill" style="display:none;">
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn sm active" id="fbModeCloze" onclick="setFbMode('cloze')">挖空点击</button>
+        <button class="btn sm" id="fbModeFull" onclick="setFbMode('full')">全文背诵</button>
+        <button class="btn sm" id="fbTierAll" onclick="setFbTier('all')">全部 48 题</button>
+        <button class="btn sm" id="fbTierCore" onclick="setFbTier('core')">只看核心 30</button>
+        <select id="fbChSel" onchange="renderFill()">
+          <option value="all">全部章节</option>
+          <option value="1">第 1 章（仅小结）</option>
+          <option value="2">第 2 章</option>
+          <option value="4">第 4 章</option>
+          <option value="5">第 5 章（仅1空）</option>
+          <option value="6">第 6 章</option>
+          <option value="7">第 7 章</option>
+          <option value="9">第 9 章</option>
+          <option value="10">第 10 章</option>
+          <option value="11">第 11 章</option>
+          <option value="13">第 13 章</option>
+        </select>
+        <button class="btn sm" onclick="shuffleList('fill')">🔀 打乱顺序</button>
+        <button class="btn sm" onclick="resetOrder('fill')">↩️ 原序</button>
+        <button class="btn sm" onclick="revealAll('#fillList', true)">全揭胶带</button>
+        <button class="btn sm" onclick="revealAll('#fillList', false)">全贴胶带</button>
+        <button class="btn sm" id="fbTipsBtn" onclick="toggleGlobalTips('fillList', this)">💡 显示口诀</button>
+      </div>
+      <div class="muted" id="fbStats" style="margin-bottom:8px;"></div>
+      <div id="fillList"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: TERMS ================= -->
+  <div id="tab-terms" style="display:none;">
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn sm active" id="tmModeCloze" onclick="setTmMode('cloze')">挖空自测</button>
+        <button class="btn sm" id="tmModeFull" onclick="setTmMode('full')">全文背诵</button>
+        <button class="btn sm active" id="tmTierAll" onclick="setTmTier('all')">全部 30 题</button>
+        <button class="btn sm" id="tmTierCore" onclick="setTmTier('core')">核心 12 题</button>
+        <button class="btn sm" onclick="shuffleList('terms')">🔀 打乱顺序</button>
+        <button class="btn sm" onclick="resetOrder('terms')">↩️ 原序</button>
+        <button class="btn sm" onclick="revealAll('#termList', true)">全揭胶带</button>
+        <button class="btn sm" onclick="revealAll('#termList', false)">全贴胶带</button>
+        <button class="btn sm" id="tmTipsBtn" onclick="toggleGlobalTips('termList', this)">💡 显示口诀</button>
+      </div>
+      <div class="muted" id="tmStats" style="margin-bottom:8px;"></div>
+      <div id="termList"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 3: ALL 61 SHORT & ESSAY QA ================= -->
+  <div id="tab-qa" style="display:none;">
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn sm active" id="qaModeCloze" onclick="setQaMode('cloze')">挖空自测</button>
+        <button class="btn sm" id="qaModeFull" onclick="setQaMode('full')">全文背诵</button>
+        <button class="btn sm active" data-qf="all" onclick="setQaFilter('all')">全部 61 题</button>
+        <button class="btn sm" data-qf="pinned" onclick="setQaFilter('pinned')">🔥 老师点名</button>
+        <button class="btn sm" data-qf="hot" onclick="setQaFilter('hot')">⭐ 核心高频</button>
+        <button class="btn sm" data-qf="weak" onclick="setQaFilter('weak')">待巩固</button>
+        <select id="qaChSel" onchange="renderQa()">
+          <option value="all">全部章节</option>
+          <option value="2">第 2 章（2-6～2-9）</option>
+          <option value="4">第 4 章（4-1～4-15）</option>
+          <option value="6">第 6 章（6-1～6-4）</option>
+          <option value="7">第 7 章（7-1～7-14）</option>
+          <option value="9">第 9 章（9-1/6/7）</option>
+          <option value="10">第 10 章（10-1～11）</option>
+          <option value="11">第 11 章（11-3）</option>
+          <option value="13">第 13 章（13-1～13）</option>
+        </select>
+        <input type="search" id="qaSearch" placeholder="搜索题号/关键词..." oninput="renderQa()">
+        <button class="btn sm" onclick="shuffleList('qa')">🔀 打乱顺序</button>
+        <button class="btn sm" onclick="resetOrder('qa')">↩️ 原序</button>
+        <button class="btn sm" onclick="revealAll('#qaList', true)">全揭胶带</button>
+        <button class="btn sm" onclick="revealAll('#qaList', false)">全贴胶带</button>
+        <button class="btn sm" id="qaTipsBtn" onclick="toggleGlobalTips('qaList', this)">💡 显示提醒</button>
+      </div>
+      <div class="muted" id="qaStats" style="margin-bottom:8px;"></div>
+      <div id="qaList"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 4: 10 APPLICATION QUESTIONS ================= -->
+  <div id="tab-apps" style="display:none;">
+    <div class="card">
+      <div class="sub-tabs" id="appTabs">
+        <button class="btn sm active" data-at="6-17" onclick="switchApp('6-17')">🔥 6-17 确认订单</button>
+        <button class="btn sm" data-at="13-14" onclick="switchApp('13-14')">13-14 边界值</button>
+        <button class="btn sm" data-at="13-15" onclick="switchApp('13-15')">13-15 质数路径</button>
+        <button class="btn sm" data-at="13-11" onclick="switchApp('13-11')">13-11 航班余座</button>
+        <button class="btn sm" data-at="10-8" onclick="switchApp('10-8')">10-8 车票状态图</button>
+        <button class="btn sm" data-at="9-5" onclick="switchApp('9-5')">9-5 邮件界面</button>
+        <button class="btn sm" data-at="10-9" onclick="switchApp('10-9')">10-9 退票流程</button>
+        <button class="btn sm" data-at="10-7" onclick="switchApp('10-7')">10-7 五元素关系</button>
+        <button class="btn sm" data-at="9-2" onclick="switchApp('9-2')">9-2 12306 类图跳转</button>
+        <button class="btn sm" data-at="9-3" onclick="switchApp('9-3')">9-3 12306 顺序图</button>
+      </div>
+
+      <!-- 6-17 -->
+      <div class="app-pane" id="app-pane-6-17">
+        <div class="q-head">
+          <div class="q-title"><span class="badge red">老师点名必考应用</span>【6-17】京东/淘宝“确认订单功能”顺序图与分析类图</div>
+          <div id="appMaster-app-6-17"></div>
+        </div>
+        <div class="code-box">用户确认支付 → 计算购物车中订单价格 → 向支付中心发出支付请求 → 支付中心提醒选择支付方式（微信/支付宝/银行卡）→ 向特定支付方发送金额请求并等待结果 → 成功则订单确认结束；失败（如余额不足）则反馈原因并等待再次选择支付方式。</div>
+        <div class="step-box">
+          <div class="step-title"><span>互动 1：给 6 个核心类选出正确的 BCE 构造型</span><button class="btn sm primary" onclick="check617()">核对答案</button></div>
+          <div id="bce617"></div>
+          <div class="feedback" id="fb617"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-title"><span>互动 2：核心画图检查点</span><button class="btn sm" onclick="toggleEl('svg617')">显示 / 隐藏顺序图</button></div>
+          <ul style="margin:4px 0;padding-left:20px;font-size:13.5px;">
+            <li>外层控制框用 <span class="cloze" tabindex="0">loop [支付未成功]</span>，内层互斥分支用 <span class="cloze" tabindex="0">alt</span>。</li>
+            <li>总额计算放在 <span class="cloze" tabindex="0">loop 之外</span>（只算一次，失败重选不重复建单）。</li>
+            <li>第 (2) 问是 <b>分析类图</b>，按教材 6-09 停留在概念层面，<span class="cloze" tabindex="0">不写 Decimal/String/void</span>。</li>
+          </ul>
+          <div id="svg617" class="svg-wrap" style="display:none;">
+            <svg viewBox="0 0 820 330" width="800" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+              <g stroke="#334155" stroke-width="1.3">
+                <circle cx="55" cy="24" r="9" fill="#fff"/><line x1="55" y1="33" x2="55" y2="50"/><line x1="40" y1="40" x2="70" y2="40"/><line x1="55" y1="50" x2="43" y2="63"/><line x1="55" y1="50" x2="67" y2="63"/>
+                <text x="55" y="77" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">User</text>
+                <rect x="115" y="22" width="110" height="42" rx="4" fill="#eff6ff"/><text x="170" y="38" text-anchor="middle" font-size="10" stroke="none" fill="#2563eb">&lt;&lt;boundary&gt;&gt;</text><text x="170" y="54" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">订单界面</text>
+                <rect x="255" y="22" width="110" height="42" rx="4" fill="#f0fdf4"/><text x="310" y="38" text-anchor="middle" font-size="10" stroke="none" fill="#16a34a">&lt;&lt;controller&gt;&gt;</text><text x="310" y="54" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">订单控制器</text>
+                <rect x="395" y="22" width="100" height="42" rx="4" fill="#fefce8"/><text x="445" y="38" text-anchor="middle" font-size="10" stroke="none" fill="#a16207">&lt;&lt;entity&gt;&gt;</text><text x="445" y="54" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">购物车/订单</text>
+                <rect x="525" y="22" width="110" height="42" rx="4" fill="#f0fdf4"/><text x="580" y="38" text-anchor="middle" font-size="10" stroke="none" fill="#16a34a">&lt;&lt;controller&gt;&gt;</text><text x="580" y="54" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">支付中心</text>
+                <rect x="665" y="22" width="130" height="42" rx="4" fill="#eff6ff"/><text x="730" y="38" text-anchor="middle" font-size="10" stroke="none" fill="#2563eb">&lt;&lt;boundary&gt;&gt;</text><text x="730" y="54" text-anchor="middle" font-weight="700" stroke="none" fill="#0f172a">支付网关/支付方</text>
+              </g>
+              <g stroke="#94a3b8" stroke-dasharray="4,4">
+                <line x1="55" y1="82" x2="55" y2="318"/><line x1="170" y1="64" x2="170" y2="318"/><line x1="310" y1="64" x2="310" y2="318"/>
+                <line x1="445" y1="64" x2="445" y2="318"/><line x1="580" y1="64" x2="580" y2="318"/><line x1="730" y1="64" x2="730" y2="318"/>
+              </g>
+              <g stroke="#0f172a" stroke-width="1.3" fill="#0f172a" font-size="11">
+                <line x1="55" y1="98" x2="165" y2="98"/><polygon points="170,98 162,94 162,102"/><text x="112" y="93" text-anchor="middle" stroke="none">1. 确认支付</text>
+                <line x1="170" y1="118" x2="305" y2="118"/><polygon points="310,118 302,114 302,122"/><text x="240" y="113" text-anchor="middle" stroke="none">2. 提交购物车</text>
+                <line x1="310" y1="138" x2="440" y2="138"/><polygon points="445,138 437,134 437,142"/><text x="377" y="133" text-anchor="middle" stroke="none">3. 计算总额并写入订单</text>
+                <line x1="310" y1="158" x2="575" y2="158"/><polygon points="580,158 572,154 572,162"/><text x="445" y="153" text-anchor="middle" stroke="none">4. 请求支付(金额)</text>
+              </g>
+              <rect x="28" y="170" width="772" height="140" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+              <rect x="28" y="170" width="128" height="20" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="92" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">loop [支付未成功]</text>
+              <g stroke="#0f172a" stroke-width="1.2" fill="#0f172a" font-size="11">
+                <line x1="580" y1="202" x2="60" y2="202"/><polygon points="55,202 63,198 63,206"/><text x="320" y="197" text-anchor="middle" stroke="none">5. 经界面提示选择支付方式 → 用户选择</text>
+                <line x1="580" y1="222" x2="725" y2="222"/><polygon points="730,222 722,218 722,226"/><text x="655" y="217" text-anchor="middle" stroke="none">6. 扣款(方式,金额)</text>
+                <line x1="730" y1="240" x2="585" y2="240" stroke-dasharray="4,3"/><polygon points="580,240 588,236 588,244"/><text x="655" y="236" text-anchor="middle" stroke="none">7. 结果及原因</text>
+              </g>
+              <rect x="38" y="248" width="600" height="55" fill="none" stroke="#d97706" stroke-width="1.2"/>
+              <line x1="38" y1="276" x2="638" y2="276" stroke="#d97706" stroke-dasharray="4,3"/>
+              <text x="45" y="264" font-size="10.5" font-weight="700" fill="#b45309">alt [失败]  支付中心 → 界面 → User：反馈原因并等待重选</text>
+              <text x="45" y="293" font-size="10.5" font-weight="700" fill="#15803d">[成功]  支付中心 → 订单控制器 → 订单：标记已支付 → 结束确认</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13-14 -->
+      <div class="app-pane" id="app-pane-13-14" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 13 章</span>【13-14】布尔变量 x 与 0 ≤ y ≤ 100 边界取值法</div>
+          <div id="appMaster-app-13-14"></div>
+        </div>
+        <div class="code-box">某个函数有两个输入参数 x、y，其中参数 x 是布尔变量，参数 y 是取值范围为 0 ≤ y ≤ 100 的整数。请用边界取值法设计该函数的测试用例。</div>
+        <div class="step-box">
+          <div class="step-title"><span>互动选题：选出 y 的 7 个经典边界与代表值（含越界健壮值）</span><button class="btn sm primary" onclick="check1314()">核对选择</button></div>
+          <div class="chip-group" id="chips1314"></div>
+          <div class="feedback" id="fb1314"></div>
+        </div>
+        <div style="margin-bottom:6px;"><button class="btn sm" onclick="openAllCells('tbl1314')">全部揭晓 14 例</button></div>
+        <div class="table-wrap">
+          <table class="itbl" id="tbl1314">
+            <thead><tr><th>y 取值</th><th>x = false</th><th>x = true</th><th>合法性</th></tr></thead>
+            <tbody>
+              <tr><td>-1</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, -1)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, -1)</span></td><td>低于下界，越界</td></tr>
+              <tr><td>0</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 0)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 0)</span></td><td>下界，合法</td></tr>
+              <tr><td>1</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 1)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 1)</span></td><td>下界内，合法</td></tr>
+              <tr><td>50</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 50)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 50)</span></td><td>中点，合法</td></tr>
+              <tr><td>99</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 99)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 99)</span></td><td>上界内，合法</td></tr>
+              <tr><td>100</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 100)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 100)</span></td><td>上界，合法</td></tr>
+              <tr><td>101</td><td class="cell-hide" onclick="this.classList.add('open')"><span>(false, 101)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>(true, 101)</span></td><td>高于上界，越界</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 13-15 -->
+      <div class="app-pane" id="app-pane-13-15" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 13 章</span>【13-15】质数判断 is_prime（纸质书 p.490：num &gt;= 1 且 i &lt;= num/2）</div>
+          <div id="appMaster-app-13-15"></div>
+        </div>
+        <div class="code-box">(1) public static boolean is_prime(int num) {
+(2)   boolean bPrimeFlag = false;
+(3)   if (num &gt;= 1) {                       // 纸质书实拍为 &gt;= 1
+(4)     for (int i = 2; i &lt;= num/2; i++) {  // 纸质书实拍为 &lt;=
+(5)       if (num % i == 0) {
+(6)         flag = true; break;             // 缺陷：flag 未声明且逻辑写反
+          }
+        }
+      }
+(8)   return bPrimeFlag;
+    }</div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 210" width="740" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11.5">
+            <g stroke="#0f172a" stroke-width="1.3" fill="#fff">
+              <rect x="10" y="20" width="115" height="36" rx="6"/><text x="67" y="42" text-anchor="middle" stroke="none" fill="#0f172a">1: flag=false</text>
+              <polygon points="195,12 255,38 195,64 135,38"/><text x="195" y="42" text-anchor="middle" stroke="none" fill="#0f172a">2: num&gt;=1?</text>
+              <rect x="290" y="20" width="80" height="36" rx="6"/><text x="330" y="42" text-anchor="middle" stroke="none" fill="#0f172a">3: i=2</text>
+              <polygon points="465,12 535,38 465,64 395,38"/><text x="465" y="42" text-anchor="middle" stroke="none" fill="#0f172a">4: i&lt;=num/2?</text>
+              <polygon points="640,12 715,38 640,64 565,38"/><text x="640" y="42" text-anchor="middle" stroke="none" fill="#0f172a">5: num%i==0?</text>
+              <rect x="575" y="102" width="130" height="34" rx="6"/><text x="640" y="123" text-anchor="middle" stroke="none" fill="#0f172a">6: 置true并break</text>
+              <rect x="425" y="102" width="80" height="34" rx="6"/><text x="465" y="123" text-anchor="middle" stroke="none" fill="#0f172a">7: i++</text>
+              <rect x="135" y="158" width="120" height="36" rx="6" fill="#eff6ff"/><text x="195" y="180" text-anchor="middle" stroke="none" font-weight="700" fill="#2563eb">8: return</text>
+            </g>
+            <g stroke="#0f172a" stroke-width="1.2" fill="#0f172a" font-size="10.5">
+              <line x1="125" y1="38" x2="135" y2="38"/><line x1="255" y1="38" x2="290" y2="38"/><text x="272" y="32" text-anchor="middle" stroke="none">T</text>
+              <line x1="370" y1="38" x2="395" y2="38"/><line x1="535" y1="38" x2="565" y2="38"/><text x="550" y="32" text-anchor="middle" stroke="none">T</text>
+              <line x1="195" y1="64" x2="195" y2="158"/><text x="184" y="110" stroke="none">F</text>
+              <path d="M 465 64 L 465 82 L 220 82 L 220 158" fill="none"/><text x="345" y="77" stroke="none">F (4→8)</text>
+              <line x1="640" y1="64" x2="640" y2="102"/><text x="652" y="86" stroke="none">T</text>
+              <path d="M 640 136 L 640 176 L 255 176" fill="none"/><text x="455" y="170" stroke="none">6→8</text>
+              <path d="M 615 56 L 590 119 L 505 119" fill="none"/><text x="548" y="113" stroke="none">F (5→7)</text>
+              <path d="M 425 119 L 405 119 L 405 50" fill="none"/><text x="392" y="95" stroke="none">7→4</text>
+            </g>
+          </svg>
+        </div>
+        <div class="step-box">
+          <div class="step-title"><span>互动 1：验证环路复杂度 V(G)（E=10, N=8, P=3）</span></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span>V(G) = </span>
+            <input id="vgInput" type="number" style="width:70px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);">
+            <button class="btn sm primary" onclick="checkVG()">检查</button>
+            <span id="vgFb" style="font-size:13px;font-weight:600;"></span>
+          </div>
+        </div>
+        <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted">点击揭晓 4 条独立基本路径代表值（<b>P1=0，P4=5</b>！）：</span>
+          <button class="btn sm" onclick="openAllCells('tbl1315')">全部揭晓</button>
+        </div>
+        <div class="table-wrap">
+          <table class="itbl" id="tbl1315">
+            <thead><tr><th>路径</th><th>节点序列</th><th>代表 num</th><th>规格期望</th><th>统一变量名后实测</th></tr></thead>
+            <tbody>
+              <tr><td>P1</td><td class="left">1→2→8（外层假）</td><td class="cell-hide" onclick="this.classList.add('open')"><span>0（非1!）</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>false</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>false</span></td></tr>
+              <tr><td>P2</td><td class="left">1→2→3→4→8（0次循环）</td><td class="cell-hide" onclick="this.classList.add('open')"><span>2</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>true</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>false</span></td></tr>
+              <tr><td>P3</td><td class="left">1→2→3→4→5→6→8（首次整除）</td><td class="cell-hide" onclick="this.classList.add('open')"><span>4</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>false</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>true</span></td></tr>
+              <tr><td>P4</td><td class="left">1→2→3→4→5→7→4→8（回边1次）</td><td class="cell-hide" onclick="this.classList.add('open')"><span>5（非7!）</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>true</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>false</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="q-tip">避坑：<code>num=1</code> 满足 <code>1&gt;=1</code> 会进入 P2；<code>num=7</code> 会循环 <b>2 次</b>，不再是单回边 P4！黑盒等价类建议：非法（<code>num≤1</code>，如 0/-5/1）、合法质数（2、7）、合法合数（4、9）。</div>
+      </div>
+
+      <!-- 13-11 -->
+      <div class="app-pane" id="app-pane-13-11" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 13 章</span>【13-11】航班余座查询 QueryRemainingSeats 等价类表</div>
+          <div id="appMaster-app-13-11"></div>
+        </div>
+        <div class="code-box">接口：Integer QueryRemainingSeats(FlightNo, SeatClass)｜商务座、经济座｜售罄返回 0，非法返回 -1
+示例库存：当日 CA101(商务10/经济20)、当日 CA102(商务0/经济10)、次日 CA103(商务10/经济20)</div>
+        <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted">点击逐格揭晓覆盖等价类与预期返回值：</span>
+          <button class="btn sm" onclick="openAllCells('tbl1311')">全部揭晓</button>
+        </div>
+        <div class="table-wrap">
+          <table class="itbl" id="tbl1311">
+            <thead><tr><th>编号</th><th>FlightNo</th><th>SeatClass</th><th>覆盖等价类</th><th>预期返回值</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td>CA101</td><td>商务座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F1, S1 有余座</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>10</span></td></tr>
+              <tr><td>02</td><td>CA101</td><td>经济座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F1, S2 区分舱位</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>20</span></td></tr>
+              <tr><td>03</td><td>CA102</td><td>商务座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F1, S1 当日售罄(合法!)</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>0</span></td></tr>
+              <tr><td>04</td><td>空串</td><td>经济座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F2 缺航班号</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+              <tr><td>05</td><td>123</td><td>经济座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F3 格式错</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+              <tr><td>06</td><td>CA999</td><td>经济座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F4 无此航班</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+              <tr><td>07</td><td>CA103</td><td>经济座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>F5 仅次日有</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+              <tr><td>08</td><td>CA101</td><td>空串</td><td class="cell-hide" onclick="this.classList.add('open')"><span>S3 缺座位类别</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+              <tr><td>09</td><td>CA101</td><td>头等座</td><td class="cell-hide" onclick="this.classList.add('open')"><span>S4 非法类别</span></td><td class="cell-hide" onclick="this.classList.add('open')"><span>-1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 10-8 -->
+      <div class="app-pane" id="app-pane-10-8" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 10 章</span>【10-8】座位车票状态图与车票类详细设计</div>
+          <div id="appMaster-app-10-8"></div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 680 175" width="660" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+            <circle cx="40" cy="70" r="10" fill="#0f172a"/>
+            <rect x="95" y="48" width="90" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="140" y="74" text-anchor="middle" font-weight="700" fill="#0f172a">可售</text>
+            <rect x="275" y="48" width="130" height="44" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/><text x="340" y="74" text-anchor="middle" font-weight="700" fill="#0f172a">已锁定(待支付)</text>
+            <rect x="495" y="48" width="95" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="542" y="74" text-anchor="middle" font-weight="700" fill="#0f172a">已售</text>
+            <g stroke="#0f172a" stroke-width="1.4" fill="#0f172a" font-size="11">
+              <line x1="50" y1="70" x2="90" y2="70"/><polygon points="95,70 87,66 87,74"/>
+              <line x1="185" y1="70" x2="270" y2="70"/><polygon points="275,70 267,66 267,74"/><text x="230" y="63" text-anchor="middle" stroke="none">确认座位/锁定</text>
+              <line x1="405" y1="70" x2="490" y2="70"/><polygon points="495,70 487,66 487,74"/><text x="450" y="63" text-anchor="middle" stroke="none">支付成功</text>
+              <path d="M 340 48 L 340 22 L 140 22 L 140 43" fill="none"/><polygon points="140,48 136,40 144,40"/><text x="240" y="16" text-anchor="middle" stroke="none">取消/超时/释放锁定</text>
+              <path d="M 542 92 L 542 138 L 140 138 L 140 97" fill="none"/><polygon points="140,92 136,100 144,100"/><text x="340" y="155" text-anchor="middle" stroke="none">退票成功 / 释放座位（不能画终态！）</text>
+            </g>
+          </svg>
+        </div>
+        <div class="q-body"><ul>
+          <li>枚举 <code>TicketState</code>：<span class="cloze" tabindex="0">可售、已锁定(待支付)、已售</span>。</li>
+          <li>车票类属性：<span class="cloze" tabindex="0">票额编号、车次、日期、区间、座位号、席别、票价、状态、订单号[0..1]</span>。</li>
+          <li>车票类方法：<span class="cloze" tabindex="0">查询状态()、锁定()、确认支付()、释放锁定()、退票()</span>。</li>
+        </ul></div>
+      </div>
+
+      <!-- 9-5 -->
+      <div class="app-pane" id="app-pane-9-5" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 9 章</span>【9-5】写邮件界面 4 类元素分类与 UML 类图</div>
+          <div id="appMaster-app-9-5"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-title"><span>互动分类：把邮件界面的控件归入 4 类元素</span><button class="btn sm primary" onclick="check95()">核对分类</button></div>
+          <div id="quiz95"></div>
+          <div class="feedback" id="fb95"></div>
+        </div>
+        <div class="q-tip">类图技巧：单一 <code>《界面》发送邮件界面</code> 类中，<b>静态/动态/用户输入 → 属性</b>（中间栏），<b>用户命令 → 操作/方法</b>（下面栏）。</div>
+      </div>
+
+      <!-- 10-9 -->
+      <div class="app-pane" id="app-pane-10-9" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 10 章</span>【10-9】旅客退票顺序图与类图设计</div>
+          <div id="appMaster-app-10-9"></div>
+        </div>
+        <div class="q-body"><ul>
+          <li>协调角色：由 <span class="cloze" tabindex="0">退票管理者</span> 统一调用票务中心与财务中心（<b>不要</b>画成票务中心直调财务中心！）。</li>
+          <li>两层 <b>alt</b>：先检查合法性 → <code>[不合法]</code> <span class="cloze" tabindex="0">拒绝并说明原因</span>；<code>[合法]</code> 办理退票 → <code>[退票成功]</code> <span class="cloze" tabindex="0">请求财务中心原路退款</span>。</li>
+          <li>关键数据：<code>退票结果</code> 包含 <span class="cloze" tabindex="0">成功标志、失败原因、原支付流水号、应退金额</span>。</li>
+        </ul></div>
+      </div>
+
+      <!-- 10-7 -->
+      <div class="app-pane" id="app-pane-10-7" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 10 章</span>【10-7】五类设计元素之间的 UML 类图关系</div>
+          <div id="appMaster-app-10-7"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-title"><span>互动：选出 4 条连线对应的正确 UML 关系符号</span><button class="btn sm primary" onclick="check107()">核对关系</button></div>
+          <div id="quiz107"></div>
+          <div class="feedback" id="fb107"></div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 680 96" width="660" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+            <rect x="10" y="26" width="96" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><text x="58" y="51" text-anchor="middle" font-weight="700">软件系统</text>
+            <polygon points="106,46 118,39 130,46 118,53" fill="#0f172a"/><line x1="130" y1="46" x2="155" y2="46" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="155" y="26" width="84" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><text x="197" y="51" text-anchor="middle" font-weight="700">子系统</text>
+            <polygon points="239,46 251,39 263,46 251,53" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><line x1="263" y1="46" x2="290" y2="46" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="290" y="26" width="76" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><text x="328" y="51" text-anchor="middle" font-weight="700">构件</text>
+            <polygon points="366,46 378,39 390,46 378,53" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><line x1="390" y1="46" x2="418" y2="46" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="418" y="26" width="84" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><text x="460" y="51" text-anchor="middle" font-weight="700">设计类</text>
+            <polygon points="502,46 515,38 515,54" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><line x1="515" y1="46" x2="555" y2="46" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="555" y="26" width="110" height="40" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.5"/><text x="610" y="51" text-anchor="middle" font-weight="700">用户界面类</text>
+            <text x="130" y="82" text-anchor="middle" font-size="11" fill="#64748b">组合</text>
+            <text x="264" y="82" text-anchor="middle" font-size="11" fill="#64748b">聚合</text>
+            <text x="392" y="82" text-anchor="middle" font-size="11" fill="#64748b">聚合</text>
+            <text x="530" y="82" text-anchor="middle" font-size="11" fill="#64748b">泛化(指向父类)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 9-2 -->
+      <div class="app-pane" id="app-pane-9-2" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 9 章</span>【9-2】自选 12306 功能并用类图表示界面跳转</div>
+          <div id="appMaster-app-9-2"></div>
+        </div>
+        <div class="q-body"><ul>
+          <li>选题示例：<b>“车票预订”功能</b>，涉及 <span class="cloze" tabindex="0">主界面、车次查询结果界面、确认订单界面、支付界面</span> 4 个界面类。</li>
+          <li>类图表示规范：每个界面作为一个类（标 <code>&lt;&lt;界面&gt;&gt;</code>），界面之间用 <span class="cloze" tabindex="0">带箭头的关联/依赖边</span> 表示跳转方向，边上标注 <span class="cloze" tabindex="0">触发动作/命令</span>（如“点击查询”“点击预订”“提交订单”）。</li>
+          <li>答题要点：说明每个界面内的 4 类元素（静态/动态/用户输入/用户命令），并指出跳转关系也可配合顺序图更清晰地表达时间先后。</li>
+        </ul></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 700 100" width="680" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+            <rect x="10" y="26" width="115" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="67" y="54" text-anchor="middle" font-weight="700">主界面</text>
+            <rect x="185" y="26" width="130" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="250" y="54" text-anchor="middle" font-weight="700">车次查询结果界面</text>
+            <rect x="375" y="26" width="125" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="437" y="54" text-anchor="middle" font-weight="700">确认订单界面</text>
+            <rect x="560" y="26" width="115" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="617" y="54" text-anchor="middle" font-weight="700">支付界面</text>
+            <g stroke="#0f172a" stroke-width="1.3" fill="#0f172a" font-size="10.5">
+              <line x1="125" y1="49" x2="180" y2="49"/><polygon points="185,49 177,45 177,53"/><text x="155" y="42" text-anchor="middle" stroke="none">查询</text>
+              <line x1="315" y1="49" x2="370" y2="49"/><polygon points="375,49 367,45 367,53"/><text x="345" y="42" text-anchor="middle" stroke="none">预订</text>
+              <line x1="500" y1="49" x2="555" y2="49"/><polygon points="560,49 552,45 552,53"/><text x="530" y="42" text-anchor="middle" stroke="none">提交订单</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 9-3 -->
+      <div class="app-pane" id="app-pane-9-3" style="display:none;">
+        <div class="q-head">
+          <div class="q-title"><span class="badge blue">第 9 章</span>【9-3】12306 主界面与各界面跳转顺序图</div>
+          <div id="appMaster-app-9-3"></div>
+        </div>
+        <div class="q-body"><ul>
+          <li>参与者与生命线：<code>旅客</code> → <code>主界面</code> → <code>车次查询界面</code> / <code>订单管理界面</code> / <code>个人中心界面</code>。</li>
+          <li>核心要点：按教材 9-04 规范，<b>用顺序图表示不同用户界面之间的跳转关系</b>，每条实线箭头标明用户触发的 <span class="cloze" tabindex="0">命令消息</span>，虚线返回箭头表示 <span class="cloze" tabindex="0">页面返回/跳转结果</span>。</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 5: REVIEW & CONFUSIONS ================= -->
+  <div id="tab-review" style="display:none;">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;font-size:17px;">📌 我的错题本（自动汇总标记为“需巩固 / 没记住”的题目）</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="shuffleList('review')">🔀 打乱错题</button>
+          <button class="btn sm" onclick="exportProgress()">导出进度 JSON</button>
+          <button class="btn sm" onclick="document.getElementById('importFile').click()">导入进度 JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+          <button class="btn sm err" onclick="resetProgress()">清空进度</button>
+        </div>
+      </div>
+      <div id="wrongList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:17px;">⚠️ 7 大高频易混对比表（考前 2 分钟必看）</h2>
+      <div class="table-wrap">
+        <table class="itbl">
+          <thead><tr><th class="left" style="width:28%;">易混项</th><th class="left">准确区分</th></tr></thead>
+          <tbody id="confBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {"fill": [{"id": "fb-01", "ch": "1", "chLabel": "第1章", "tier": "core", "ref": "1-02", "q": "程序的质量包括 ______ 和 ______。", "fullHtml": "程序的质量包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">内部质量</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">外部质量</span>。", "answers": ["内部质量", "外部质量"], "tip": "内看代码结构，外看运行表现 →「内、外」双质量", "note": "仅考小结"}, {"id": "fb-02", "ch": "1", "chLabel": "第1章", "tier": "core", "ref": "1-06", "q": "软件是由 ______、______ 和 ______ 三要素构成的。", "fullHtml": "软件是由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">文档</span> 三要素构成的。", "answers": ["程序", "数据", "文档"], "tip": "软件 =「程数文」→ 写程序、存数据、留文档，缺一不算软件", "note": "仅考小结"}, {"id": "fb-03", "ch": "1", "chLabel": "第1章", "tier": "core", "ref": "1-09", "q": "软件大致可分为 ______、______ 和 ______ 三类。", "fullHtml": "软件大致可分为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">应用软件</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统软件</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">支撑软件</span> 三类。", "answers": ["应用软件", "系统软件", "支撑软件"], "tip": "由底向上三层楼：系统（地基）→ 支撑（工具间）→ 应用（住户）", "note": "仅考小结"}, {"id": "fb-04", "ch": "1", "chLabel": "第1章", "tier": "supp", "ref": "1-01", "q": "程序需要经过 ______、______ 和 ______ 之后才能运行。", "fullHtml": "程序需要经过 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编译</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">部署</span> 之后才能运行。", "answers": ["编码", "编译", "部署"], "tip": "程序上线三步走：写代码(编码) → 变机器码(编译) → 装上机(部署)", "note": "仅考小结"}, {"id": "fb-05", "ch": "1", "chLabel": "第1章", "tier": "supp", "ref": "1-04", "q": "可通过 ______、______、______ 等方式来分析程序质量。", "fullHtml": "可通过 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">人工代码审查</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">自动化分析</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序测试</span> 等方式来分析程序质量。", "answers": ["人工代码审查", "自动化分析", "程序测试"], "tip": "人审、机扫、跑测试 → 人工代码审查、自动化分析、程序测试", "note": "仅考小结"}, {"id": "fb-06", "ch": "1", "chLabel": "第1章", "tier": "supp", "ref": "1-05", "q": "编写程序首先要结合问题进行 ______ 和 ______，并用程序设计语言加以表示；其次是如何确保 ______。", "fullHtml": "编写程序首先要结合问题进行 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据抽象</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">计算抽象</span>，并用程序设计语言加以表示；其次是如何确保 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序代码的质量</span>。", "answers": ["数据抽象", "计算抽象", "程序代码的质量"], "tip": "写程序两大抽象：先管数据(数据抽象)，再管逻辑(计算抽象)", "note": "仅考小结"}, {"id": "fb-07", "ch": "1", "chLabel": "第1章", "tier": "supp", "ref": "1-08", "q": "软件具有 ______、______、______、______、______ 等特点。", "fullHtml": "软件具有 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">产品逻辑性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">需求易变性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">生产方式特殊性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">缺陷隐蔽性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统复杂性</span> 等特点。", "answers": ["产品逻辑性", "需求易变性", "生产方式特殊性", "缺陷隐蔽性", "系统复杂性"], "tip": "「产逻辑、需易变、生特殊、缺隐蔽、系复杂」— 给每个“性”戴上专属帽子", "note": "仅考小结"}, {"id": "fb-08", "ch": "1", "chLabel": "第1章", "tier": "supp", "ref": "1-11", "q": "除正确实现功能外，高质量软件还需满足 ______、______、______、______ 等要求。", "fullHtml": "除正确实现功能外，高质量软件还需满足 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可靠</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">有效</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可信</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">安全</span> 等要求。", "answers": ["可靠", "有效", "可信", "安全"], "tip": "高质量软件4词：「可效信安」= 可靠、有效、可信、安全（区别于需求6性！）", "note": "仅考小结"}, {"id": "fb-09", "ch": "2", "chLabel": "第2章", "tier": "core", "ref": "2-02", "q": "______ 是促使软件工程产生的主要因素，也是推动软件工程发展的主要驱动力。", "fullHtml": "<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件危机</span> 是促使软件工程产生的主要因素，也是推动软件工程发展的主要驱动力。", "answers": ["软件危机"], "tip": "软件太难管引发「危机」，才逼出「软件工程」这门课", "note": ""}, {"id": "fb-10", "ch": "2", "chLabel": "第2章", "tier": "core", "ref": "2-03", "q": "软件工程包含两方面内容：一是将 ______、______ 和 ______ 的方法应用于软件开发、运行和维护；二是针对 ______ 的研究。", "fullHtml": "软件工程包含两方面内容：一是将 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统化</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">规范化</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可量化</span> 的方法应用于软件开发、运行和维护；二是针对 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件工程方法</span> 的研究。", "answers": ["系统化", "规范化", "可量化", "软件工程方法"], "tip": "IEEE定义三板斧：「系、规、量」= 系统化、规范化、可量化", "note": ""}, {"id": "fb-11", "ch": "2", "chLabel": "第2章", "tier": "core", "ref": "2-04", "q": "软件工程的三要素包括 ______、______ 和 ______。", "fullHtml": "软件工程的三要素包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">方法学</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工具</span>。", "answers": ["过程", "方法学", "工具"], "tip": "软工三要素 = 盖房三件套：流程(过程) + 图纸技术(方法学) + 器械(工具)。别和软件「程数文」混！", "note": ""}, {"id": "fb-12", "ch": "2", "chLabel": "第2章", "tier": "core", "ref": "2-09", "q": "从软件工程的视角，软件开发包含 ______ 和 ______ 两项活动。", "fullHtml": "从软件工程的视角，软件开发包含 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件创作</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件生产</span> 两项活动。", "answers": ["软件创作", "软件生产"], "tip": "创作出灵魂（价值），生产出实物（工程化实现）→「创、生」两活动", "note": ""}, {"id": "fb-13", "ch": "2", "chLabel": "第2章", "tier": "supp", "ref": "2-06", "q": "软件开发范式经历了 ______ 和 ______ 的变革，衍生出了 ______。", "fullHtml": "软件开发范式经历了 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工程范式</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开源范式</span> 的变革，衍生出了 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件开发群智范式</span>。", "answers": ["工程范式", "开源范式", "软件开发群智范式"], "tip": "软件开发三范式进化：工匠工程(工程) → 大家开源(开源) → 全民群智(群智)", "note": ""}, {"id": "fb-14", "ch": "4", "chLabel": "第4章", "tier": "core", "ref": "4-01", "q": "软件需求来自软件的 ______，刻画了他们的期望和要求。", "fullHtml": "软件需求来自软件的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">利益相关者</span>，刻画了他们的期望和要求。", "answers": ["利益相关者"], "tip": "所有跟软件有关的人都叫「利益相关者」（不止用户！）", "note": ""}, {"id": "fb-15", "ch": "4", "chLabel": "第4章", "tier": "core", "ref": "4-02", "q": "软件需求表现为三种形式：______、______ 和 ______。其中，______ 是核心，______ 是关键。", "fullHtml": "软件需求表现为三种形式：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">质量需求</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开发约束需求</span>。其中，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求</span> 是核心，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">质量需求</span> 是关键。", "answers": ["功能需求", "质量需求", "开发约束需求", "功能需求", "质量需求"], "tip": "三种需求「功质约」：干什么(功能)是核心，好不好(质量)是关键，限什么(开发约束)", "note": ""}, {"id": "fb-16", "ch": "4", "chLabel": "第4章", "tier": "core", "ref": "4-05", "q": "软件需求是 ______ 的基础，______ 的标准。", "fullHtml": "软件需求是 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件开发</span> 的基础，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件验收</span> 的标准。", "answers": ["软件开发", "软件验收"], "tip": "两头抓：开工前是「软件开发」基础，交付时是「软件验收」标准", "note": ""}, {"id": "fb-17", "ch": "4", "chLabel": "第4章", "tier": "core", "ref": "4-07", "q": "需求工程的过程包括 ______、______、______ 和 ______ 等步骤。", "fullHtml": "需求工程的过程包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">获取软件需求</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析软件需求</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">文档化软件需求</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">验证软件需求</span> 等步骤。", "answers": ["获取软件需求", "分析软件需求", "文档化软件需求", "验证软件需求"], "tip": "「获分文验」= 获取 → 分析 → 文档化 → 验证（第3步是写文档，不是管理！）", "note": ""}, {"id": "fb-18", "ch": "4", "chLabel": "第4章", "tier": "core", "ref": "4-08", "q": "需求工程方法学包括 ______、______ 等。", "fullHtml": "需求工程方法学包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">结构化需求分析方法学</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">面向对象的需求分析方法学</span> 等。", "answers": ["结构化需求分析方法学", "面向对象的需求分析方法学"], "tip": "两大经典流派：老派「结构化」 vs 新派「面向对象」", "note": ""}, {"id": "fb-19", "ch": "4", "chLabel": "第4章", "tier": "supp", "ref": "4-04", "q": "高质量的软件需求必须有价值，满足 ______、______、______、______、______、______ 等质量要求。", "fullHtml": "高质量的软件需求必须有价值，满足 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">正确性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">一致性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">完整性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">无二义性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可行性</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可验证性</span> 等质量要求。", "answers": ["正确性", "一致性", "完整性", "无二义性", "可行性", "可验证性"], "tip": "需求6性口诀：「正一完 + 无二义 + 双可」= 正确、一致、完整、无二义、可行、可验证（不是可复现！）", "note": ""}, {"id": "fb-20", "ch": "4", "chLabel": "第4章", "tier": "supp", "ref": "4-10", "q": "面向数据流图的需求分析方法学提供了以 ______、______ 等为核心的概念和抽象。", "fullHtml": "面向数据流图的需求分析方法学提供了以 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">转换</span> 等为核心的概念和抽象。", "answers": ["数据流", "转换"], "tip": "DFD 数据流图两个魂：「数据流」+「转换」", "note": ""}, {"id": "fb-21", "ch": "5", "chLabel": "第5章", "tier": "core", "ref": "5-14", "q": "用例图的节点表示 ______ 和 ______。", "fullHtml": "用例图的节点表示 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">执行者</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例</span>，边表示执行者与用例之间、执行者与执行者之间、用例之间的关系。", "answers": ["执行者", "用例"], "tip": "用例图画节点只有两种东西：小人(执行者) + 椭圆(用例)", "note": "仅考小结1空"}, {"id": "fb-22", "ch": "5", "chLabel": "第5章", "tier": "core", "ref": "5-13", "q": "用例图刻画了系统的 ______ 以及从这些执行者角度所看到的 ______，可用于描述软件系统的 ______。", "fullHtml": "用例图刻画了系统的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">外部执行者</span> 以及从这些执行者角度所看到的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统功能</span>，可用于描述软件系统的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求</span>。", "answers": ["外部执行者", "系统功能", "功能需求"], "tip": "小人是「外部执行者」，椭圆是「系统功能」，整张图描述「功能需求」（别写“软件需求”！）", "note": "仅考小结1空"}, {"id": "fb-23", "ch": "5", "chLabel": "第5章", "tier": "core", "ref": "5-12", "q": "需求工程师可以综合运用 ______、______、______ 等多种方式来描述初步软件需求。", "fullHtml": "需求工程师可以综合运用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">自然语言</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件原型</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例图</span> 等多种方式来描述初步软件需求。", "answers": ["自然语言", "软件原型", "用例图"], "tip": "描述初步需求三件套：说人话(自然语言) + 做草样(软件原型) + 画小人(用例图)", "note": "仅考小结1空"}, {"id": "fb-24", "ch": "5", "chLabel": "第5章", "tier": "supp", "ref": "5-09", "q": "当前越来越多的软件系统表现为 ______、______。", "fullHtml": "当前越来越多的软件系统表现为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">人机物共生系统</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统之系统</span>。", "answers": ["人机物共生系统", "系统之系统"], "tip": "新时代软件形态：人机物融合(人机物共生系统) + 大系统套小系统(系统之系统)", "note": "仅考小结1空"}, {"id": "fb-25", "ch": "6", "chLabel": "第6章", "tier": "core", "ref": "6-09", "q": "软件需求分析类图中的每个类称为 ______，因为这些类还停留在 ______ 层面，与软件系统的 ______ 无关。", "fullHtml": "软件需求分析类图中的每个类称为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析类</span>，因为这些类还停留在 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">概念</span> 层面，与软件系统的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">具体实现</span> 无关。", "answers": ["分析类", "概念", "具体实现"], "tip": "分析类 =「概念」草图，还没沾代码（「具体实现」）", "note": ""}, {"id": "fb-26", "ch": "6", "chLabel": "第6章", "tier": "core", "ref": "6-12/13", "q": "软件需求确认和验证通常采用 ______ 方式，要以 ______ 为中心，多方人员共同参与。", "fullHtml": "软件需求确认和验证通常采用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">评审</span> 方式，要以 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户</span> 为中心，多方人员共同参与。", "answers": ["评审", "用户"], "tip": "怎么确认验证需求？大家坐一起「评审」，以「用户」为中心", "note": ""}, {"id": "fb-27", "ch": "6", "chLabel": "第6章", "tier": "core", "ref": "6-03/07/10", "q": "UML 表示软件需求的模型包括 ______、______、______ 等。其中，用 ______ 详细描述用例的行为及对象间的协作；针对具有 ______ 的对象，绘制 ______。", "fullHtml": "UML 表示软件需求的模型包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例图</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span> 等。其中，用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图</span> 详细描述用例的行为及对象间的协作；针对具有 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">复杂状态</span> 的对象，绘制 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span>。", "answers": ["用例图", "交互图", "状态图", "交互图", "复杂状态", "状态图"], "tip": "需求UML三剑客：用例(功能) + 交互(对象协作) + 状态(复杂状态对象)", "note": ""}, {"id": "fb-28", "ch": "7", "chLabel": "第7章", "tier": "core", "ref": "7-02", "q": "软件设计是 ______ 和 ______ 之间的桥梁，起到承上启下的作用。", "fullHtml": "软件设计是 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">需求分析</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码实现</span> 之间的桥梁，起到承上启下的作用。", "answers": ["需求分析", "编码实现"], "tip": "承上启下：「需求分析」←【软件设计】→「编码实现」", "note": ""}, {"id": "fb-29", "ch": "7", "chLabel": "第7章", "tier": "core", "ref": "7-05", "q": "软件设计通常需要完成 ______、______、______ 等工作，并撰写 ______ 文档。", "fullHtml": "软件设计通常需要完成 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">体系结构设计</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户界面设计</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">详细设计</span> 等工作，并撰写 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件设计规格说明书</span> 文档。", "answers": ["体系结构设计", "用户界面设计", "详细设计", "软件设计规格说明书"], "tip": "设计三层楼：搭骨架(体系结构) + 画脸面(用户界面) + 填细节(详细设计)，交卷《软件设计规格说明书》", "note": ""}, {"id": "fb-30", "ch": "7", "chLabel": "第7章", "tier": "core", "ref": "7-06", "q": "模块化设计应遵循 ______、______ 原则。", "fullHtml": "模块化设计应遵循 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">高内聚度</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">低耦合度</span> 原则。", "answers": ["高内聚度", "低耦合度"], "tip": "软工第一铁律：模块内部抱团紧(高内聚度)，模块之间牵连少(低耦合度)", "note": ""}, {"id": "fb-31", "ch": "7", "chLabel": "第7章", "tier": "core", "ref": "7-08", "q": "面向数据流的软件设计本质上是一个将 ______ 转换为 ______ 的过程。", "fullHtml": "面向数据流的软件设计本质上是一个将 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流图</span> 转换为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件模块图</span> 的过程。", "answers": ["数据流图", "软件模块图"], "tip": "面向数据流转换：上游「数据流图」→ 下游「软件模块图」", "note": ""}, {"id": "fb-32", "ch": "7", "chLabel": "第7章", "tier": "core", "ref": "7-10/10-06", "q": "面向对象的软件设计应遵循 6 大原则：______、______、______、______、______、______。", "fullHtml": "面向对象的软件设计应遵循 6 大原则：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单一职责原则</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开闭原则</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">里氏替换原则</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">接口隔离原则</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">依赖倒置原则</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">最少知识原则</span>。", "answers": ["单一职责原则", "开闭原则", "里氏替换原则", "接口隔离原则", "依赖倒置原则", "最少知识原则"], "tip": "SOLID+L 口诀：「单、开、里、接、依、少」= 单一职责、开闭、里氏替换、接口隔离、依赖倒置、最少知识", "note": ""}, {"id": "fb-33", "ch": "7", "chLabel": "第7章", "tier": "supp", "ref": "7-08/09", "q": "结构化设计基于 ______ 软件设计思想，将软件需求映射为 ______；面向对象的软件设计是一个对 ______ 不断进行 ______ 的过程。", "fullHtml": "结构化设计基于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模块化</span> 软件设计思想，将软件需求映射为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件模块</span>；面向对象的软件设计是一个对 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件需求模型</span> 不断进行 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">精化</span> 的过程。", "answers": ["模块化", "软件模块", "软件需求模型", "精化"], "tip": "结构化看「模块」，面向对象靠「精化」需求模型", "note": ""}, {"id": "fb-34", "ch": "9", "chLabel": "第9章", "tier": "core", "ref": "9-03", "q": "图形化用户界面主要由 ______、______、______ 和 ______ 4 类界面元素组成。", "fullHtml": "图形化用户界面主要由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">静态元素</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">动态元素</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户输入元素</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户命令元素</span> 4 类界面元素组成。", "answers": ["静态元素", "动态元素", "用户输入元素", "用户命令元素"], "tip": "GUI四类元素两两配对：显示「静态、动态」 + 输入「用户输入、用户命令」", "note": ""}, {"id": "fb-35", "ch": "9", "chLabel": "第9章", "tier": "core", "ref": "9-04", "q": "可以用 UML 的 ______ 来表示用户界面中的 4 类元素，用 UML 的 ______ 来表示不同用户界面之间的跳转关系。", "fullHtml": "可以用 UML 的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类图</span> 来表示用户界面中的 4 类元素，用 UML 的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">顺序图</span> 来表示不同用户界面之间的跳转关系。", "answers": ["类图", "顺序图"], "tip": "静态元素用「类图」（装东西），界面跳转用「顺序图」（走流程）", "note": ""}, {"id": "fb-36", "ch": "9", "chLabel": "第9章", "tier": "core", "ref": "9-05/09", "q": "用户界面设计要以 ______ 为中心；设计结束之后，得到 ______ 及其 ______。", "fullHtml": "用户界面设计要以 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户</span> 为中心；设计结束之后，得到 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户界面原型</span> 及其 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">UML 模型</span>。", "answers": ["用户", "用户界面原型", "UML 模型"], "tip": "界面以「用户」为中心；交货两件套：原型(用户界面原型) + 模型(UML模型)", "note": ""}, {"id": "fb-37", "ch": "9", "chLabel": "第9章", "tier": "supp", "ref": "9-01", "q": "______ 和 ______ 是目前最为常用的人机交互形式。", "fullHtml": "<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">图形化用户界面</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基于语音的交互方式</span> 是目前最为常用的人机交互形式。", "answers": ["图形化用户界面", "基于语音的交互方式"], "tip": "眼看手点(图形化用户界面) + 动嘴说话(基于语音的交互方式)", "note": ""}, {"id": "fb-38", "ch": "10", "chLabel": "第10章", "tier": "core", "ref": "10-03", "q": "软件详细设计包括 ______、______、______、______ 等多个方面。", "fullHtml": "软件详细设计包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例设计</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类设计</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据设计</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">子系统/构件设计</span> 等多个方面。", "answers": ["用例设计", "类设计", "数据设计", "子系统/构件设计"], "tip": "详细设计四大块：用(用例) + 类(类) + 数(数据) + 构(子系统/构件)", "note": ""}, {"id": "fb-39", "ch": "10", "chLabel": "第10章", "tier": "core", "ref": "10-09", "q": "用例设计需要将需求分析阶段所产生的 ______ 转换为 ______。", "fullHtml": "用例设计需要将需求分析阶段所产生的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析类</span> 转换为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计类</span>。", "answers": ["分析类", "设计类"], "tip": "设计过渡一对词：「分析类」→「设计类」", "note": ""}, {"id": "fb-40", "ch": "10", "chLabel": "第10章", "tier": "supp", "ref": "10-05", "q": "可以采用 UML 的 ______、______、______、______ 等来描述软件详细设计的成果。", "fullHtml": "可以采用 UML 的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类图</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">活动图</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span> 等来描述软件详细设计的成果。", "answers": ["类图", "活动图", "交互图", "状态图"], "tip": "详设常用UML四图：类、活、交、状（类图、活动图、交互图、状态图）", "note": ""}, {"id": "fb-41", "ch": "11", "chLabel": "第11章", "tier": "core", "ref": "11-02", "q": "软件实现包括 ______、______、______、______ 等一系列活动。", "fullHtml": "软件实现包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">调试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">部署</span> 等一系列活动。", "answers": ["编码", "测试", "调试", "部署"], "tip": "实现四步曲：编(编码) → 测(测试) → 调(调试) → 部(部署)", "note": ""}, {"id": "fb-42", "ch": "13", "chLabel": "第13章", "tier": "core", "ref": "13-04", "q": "软件测试用例是一个四元组：＜______，______，______，______＞。", "fullHtml": "软件测试用例是一个四元组：＜<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">输入条件</span>，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">前置条件</span>，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试步骤</span>，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">预期输出</span>＞。", "answers": ["输入条件", "前置条件", "测试步骤", "预期输出"], "tip": "四元组记成做菜：「前提」(前置条件) +「食材」(输入条件) +「做法」(测试步骤) →「成品」(预期输出)", "note": ""}, {"id": "fb-43", "ch": "13", "chLabel": "第13章", "tier": "core", "ref": "13-06", "q": "为了运行程序代码以开展软件测试，软件测试工程师需要编写 ______ 和 ______。", "fullHtml": "为了运行程序代码以开展软件测试，软件测试工程师需要编写 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试驱动程序</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">桩模块</span>。", "answers": ["测试驱动程序", "桩模块"], "tip": "测试双替身：上面缺老板写「测试驱动程序」，下面缺下属写「桩模块」", "note": ""}, {"id": "fb-44", "ch": "13", "chLabel": "第13章", "tier": "core", "ref": "13-08", "q": "软件测试通常包括 ______、______、______ 和 ______。", "fullHtml": "软件测试通常包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单元测试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">集成测试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">确认测试</span> 和 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统测试</span>。", "answers": ["单元测试", "集成测试", "确认测试", "系统测试"], "tip": "从小到大测四关：「单 → 集 → 确 → 系」= 单元、集成、确认、系统", "note": ""}, {"id": "fb-45", "ch": "13", "chLabel": "第13章", "tier": "core", "ref": "13-09/10", "q": "单元测试通常采用 ______ 技术，由 ______ 完成；集成、确认、系统测试由 ______ 完成，通常采用 ______ 技术。______ 需要参与软件 ______ 过程。", "fullHtml": "单元测试通常采用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">白盒测试</span> 技术，由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序员</span> 完成；集成、确认、系统测试由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件测试工程师</span> 完成，通常采用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">黑盒测试</span> 技术。<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户</span> 需要参与软件 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">确认测试</span> 过程。", "answers": ["白盒测试", "程序员", "软件测试工程师", "黑盒测试", "用户", "确认测试"], "tip": "单测=白盒=程序员；集/确/系=黑盒=测试工程师；「用户」亲临「确认测试」", "note": ""}, {"id": "fb-46", "ch": "13", "chLabel": "第13章", "tier": "core", "ref": "13-11/12", "q": "______ 是一类典型的白盒测试技术；______、______ 等属于黑盒测试技术。", "fullHtml": "<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基本路径测试</span> 是一类典型的白盒测试技术；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">等价分类法</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">边界取值法</span> 等属于黑盒测试技术。", "answers": ["基本路径测试", "等价分类法", "边界取值法"], "tip": "白盒看内部路线 →「基本路径测试」；黑盒看输入边界 →「等价分类法、边界取值法」", "note": ""}, {"id": "fb-47", "ch": "13", "chLabel": "第13章", "tier": "supp", "ref": "13-05", "q": "软件测试需要运行程序代码，因而软件测试与 ______、______ 有根本性区别。", "fullHtml": "软件测试需要运行程序代码，因而软件测试与 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">代码走查</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">静态分析</span> 有根本性区别。", "answers": ["代码走查", "静态分析"], "tip": "测试要真跑起来（动态），静态不跑的是「代码走查、静态分析」", "note": ""}, {"id": "fb-48", "ch": "13", "chLabel": "第13章", "tier": "supp", "ref": "13-13", "q": "软件非功能测试包括 ______、______、______ 等。", "fullHtml": "软件非功能测试包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">压力测试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">容量测试</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">安全测试</span> 等。", "answers": ["压力测试", "容量测试", "安全测试"], "tip": "非功能测试三代表：「压、容、安」= 压力、容量、安全", "note": ""}], "terms": [{"id": "tm-01", "tier": "core", "term": "软件", "ref": "1-06", "raw": "软件是由 **程序、数据和文档** 三要素所构成的一类系统。这些要素在软件开发和运行过程中发挥着不同的作用，不可或缺，且相互之间存在关联性和依赖性。", "html": "软件是由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序、数据和文档</span> 三要素所构成的一类系统。这些要素在软件开发和运行过程中发挥着不同的作用，不可或缺，且相互之间存在关联性和依赖性。", "tip": ""}, {"id": "tm-02", "tier": "core", "term": "开源软件", "ref": "1-10", "raw": "一类特殊的软件形式，其 **源代码可被自由分发、修改、使用和传播**，依托开源社区借助群智力量促进软件的需求创新和代码的持续演化。", "html": "一类特殊的软件形式，其 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">源代码可被自由分发、修改、使用和传播</span>，依托开源社区借助群智力量促进软件的需求创新和代码的持续演化。", "tip": "四个自由操作：分发、修改、使用、传播"}, {"id": "tm-03", "tier": "core", "term": "软件危机", "ref": "2-02", "raw": "促使软件工程产生和发展的主要因素。尽管表现为软件开发 **成本高、效率低、质量难以保证** 等表面现象，但其 **本质是软件工程方法跟不上软件需求和规模的增长**。", "html": "促使软件工程产生和发展的主要因素。尽管表现为软件开发 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">成本高、效率低、质量难以保证</span> 等表面现象，但其 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">本质是软件工程方法跟不上软件需求和规模的增长</span>。", "tip": "答两层：① 表面现象（成本高、效率低、质量难保证）；② 本质（方法跟不上需求和规模增长）"}, {"id": "tm-04", "tier": "core", "term": "软件工程", "ref": "2-03/04", "raw": "包含两方面内容：一是将 **系统化、规范化和可量化** 的方法应用于软件开发、运行和维护；二是针对 **软件工程方法的研究**。（三要素包括 **过程、方法学和工具**。）", "html": "包含两方面内容：一是将 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统化、规范化和可量化</span> 的方法应用于软件开发、运行和维护；二是针对 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件工程方法的研究</span>。（三要素包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程、方法学和工具</span>。）", "tip": "记「系规量」+ 两方面（工程方法应用 + 方法研究）+ 顺手带三要素"}, {"id": "tm-05", "tier": "core", "term": "软件需求", "ref": "4-01/02/05", "raw": "来自软件的 **利益相关者**，刻画了他们的期望和要求，表现为 **功能需求、质量需求和开发约束需求** 三种形式；是 **软件开发的基础、软件验收的标准**。", "html": "来自软件的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">利益相关者</span>，刻画了他们的期望和要求，表现为 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求、质量需求和开发约束需求</span> 三种形式；是 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件开发的基础、软件验收的标准</span>。", "tip": ""}, {"id": "tm-06", "tier": "core", "term": "分析类", "ref": "6-09", "raw": "软件需求分析类图中的类，之所以称为分析类，是因为这些类还 **停留在概念层面，与软件系统的具体实现无关**。", "html": "软件需求分析类图中的类，之所以称为分析类，是因为这些类还 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">停留在概念层面，与软件系统的具体实现无关</span>。", "tip": ""}, {"id": "tm-07", "tier": "core", "term": "软件设计模式", "ref": "10-07", "raw": "对 **一类共性软件开发问题及其解决方法的抽象表示**，重用设计模式有助于提高软件开发的质量和效率。", "html": "对 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">一类共性软件开发问题及其解决方法的抽象表示</span>，重用设计模式有助于提高软件开发的质量和效率。", "tip": "一句话：共性问题 + 解决方法的抽象表示"}, {"id": "tm-08", "tier": "core", "term": "软件测试用例", "ref": "13-04", "raw": "为发现软件缺陷而设计的测试规范，是一个四元组：**＜输入条件，前置条件，测试步骤，预期输出＞**。", "html": "为发现软件缺陷而设计的测试规范，是一个四元组：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">＜输入条件，前置条件，测试步骤，预期输出＞</span>。", "tip": "直接甩四元组：＜输入条件，前置条件，测试步骤，预期输出＞"}, {"id": "tm-09", "tier": "core", "term": "白盒测试", "ref": "13-09/11", "raw": "需要掌握软件模块的 **内部执行流程** 并以此设计测试用例的测试技术，通常用于 **单元测试**，由程序员完成；典型方法如 **基本路径测试**。", "html": "需要掌握软件模块的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">内部执行流程</span> 并以此设计测试用例的测试技术，通常用于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单元测试</span>，由程序员完成；典型方法如 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基本路径测试</span>。", "tip": "看内部执行流程 + 单元测试 + 程序员 + 基本路径测试"}, {"id": "tm-10", "tier": "core", "term": "黑盒测试", "ref": "13-10/12", "raw": "只需知道软件模块的 **功能** 并以此设计测试用例的测试技术，通常用于 **集成测试、确认测试和系统测试**；典型方法如 **等价分类法、边界取值法** 等。", "html": "只需知道软件模块的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能</span> 并以此设计测试用例的测试技术，通常用于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">集成测试、确认测试和系统测试</span>；典型方法如 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">等价分类法、边界取值法</span> 等。", "tip": "只看功能 + 集成/确认/系统测试 + 等价分类/边界取值"}, {"id": "tm-11", "tier": "core", "term": "程序（备选）", "ref": "1-01", "raw": "由 **计算机可理解和可执行的语句** 组成，借助程序设计语言描述了 **基于计算的问题解决方案**，需经过 **编码、编译和部署** 后才能运行。", "html": "由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">计算机可理解和可执行的语句</span> 组成，借助程序设计语言描述了 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基于计算的问题解决方案</span>，需经过 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码、编译和部署</span> 后才能运行。", "tip": ""}, {"id": "tm-12", "tier": "core", "term": "软件测试（备选）", "ref": "13-01/02", "raw": "通过 **运行程序代码**，将测试数据输入程序处理并判断结果与预期是否一致，以 **找出软件系统中的缺陷和错误**。（**定位和修复缺陷** 不属于软件测试任务范畴。）", "html": "通过 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">运行程序代码</span>，将测试数据输入程序处理并判断结果与预期是否一致，以 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">找出软件系统中的缺陷和错误</span>。（<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">定位和修复缺陷</span> 不属于软件测试任务范畴。）", "tip": "务必补一句易错反转：「定位和修复缺陷」不属于测试范畴！"}, {"id": "tm-13", "tier": "supp", "term": "软件生存周期", "ref": "1-07", "raw": "一个软件从提出开发到投入使用（直至退役）要经历多个不同的阶段，每个阶段会产生不同的 **软件制品**。", "html": "一个软件从提出开发到投入使用（直至退役）要经历多个不同的阶段，每个阶段会产生不同的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件制品</span>。", "tip": ""}, {"id": "tm-14", "tier": "supp", "term": "系统软件 / 支撑软件 / 应用软件", "ref": "1-09", "raw": "**系统软件** 为软件系统的运维提供基础服务；**支撑软件** 为软件开发和维护提供支持；**应用软件** 服务于行业和领域用户，为其提供基于计算的问题解决方案。", "html": "<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统软件</span> 为软件系统的运维提供基础服务；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">支撑软件</span> 为软件开发和维护提供支持；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">应用软件</span> 服务于行业和领域用户，为其提供基于计算的问题解决方案。", "tip": ""}, {"id": "tm-15", "tier": "supp", "term": "过程 / 方法学 / 工具", "ref": "2-04", "raw": "软件工程三要素：**过程** 是软件开发和运维的步骤、活动及管理举措；**方法学** 提供系统化和规范化的技术手段以指导开发和运维；**工具（CASE 工具）** 为过程和方法学提供辅助和支持。", "html": "软件工程三要素：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程</span> 是软件开发和运维的步骤、活动及管理举措；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">方法学</span> 提供系统化和规范化的技术手段以指导开发和运维；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工具（CASE 工具）</span> 为过程和方法学提供辅助和支持。", "tip": ""}, {"id": "tm-16", "tier": "supp", "term": "软件创作与软件生产", "ref": "2-09", "raw": "软件工程视角下软件开发的两项活动：**软件创作** 的成果反映了 **软件的价值**；**软件生产** 负责将创作的成果通过 **工程化的方式加以实现**。", "html": "软件工程视角下软件开发的两项活动：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件创作</span> 的成果反映了 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件的价值</span>；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件生产</span> 负责将创作的成果通过 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工程化的方式加以实现</span>。", "tip": ""}, {"id": "tm-17", "tier": "supp", "term": "需求工程", "ref": "4-06/07", "raw": "提供一系列过程、策略、方法学和工具，帮助多方共同参与开展工程化工作，产生 **高质量的软件需求制品**；过程包括 **获取、分析、文档化和验证** 软件需求。", "html": "提供一系列过程、策略、方法学和工具，帮助多方共同参与开展工程化工作，产生 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">高质量的软件需求制品</span>；过程包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">获取、分析、文档化和验证</span> 软件需求。", "tip": ""}, {"id": "tm-18", "tier": "supp", "term": "用例图", "ref": "5-13/14", "raw": "刻画系统的 **外部执行者** 以及从这些执行者角度看到的 **系统功能**，用于描述 **功能需求**；节点表示 **执行者和用例**，边表示它们之间的关系。", "html": "刻画系统的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">外部执行者</span> 以及从这些执行者角度看到的 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统功能</span>，用于描述 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求</span>；节点表示 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">执行者和用例</span>，边表示它们之间的关系。", "tip": ""}, {"id": "tm-19", "tier": "supp", "term": "需求溯源", "ref": "5-11", "raw": "在获取软件需求的过程中明确 **每一项软件需求源自何处**，以防止无用和没有价值的软件需求。", "html": "在获取软件需求的过程中明确 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">每一项软件需求源自何处</span>，以防止无用和没有价值的软件需求。", "tip": ""}, {"id": "tm-20", "tier": "supp", "term": "可行性分析", "ref": "5-16", "raw": "从 **技术、进度、人员、经费、市场** 等多个方面对获取的初步软件需求进行分析，以尽早发现潜在风险、剔除不可行的软件需求。", "html": "从 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">技术、进度、人员、经费、市场</span> 等多个方面对获取的初步软件需求进行分析，以尽早发现潜在风险、剔除不可行的软件需求。", "tip": ""}, {"id": "tm-21", "tier": "supp", "term": "需求分析（分析软件需求）", "ref": "6-01/02", "raw": "在初步软件需求的基础上，**细化软件需求、建立软件需求模型、撰写软件需求规格说明书**，以获得更为具体和详尽的需求，消除缺陷和问题。", "html": "在初步软件需求的基础上，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">细化软件需求、建立软件需求模型、撰写软件需求规格说明书</span>，以获得更为具体和详尽的需求，消除缺陷和问题。", "tip": ""}, {"id": "tm-22", "tier": "supp", "term": "软件需求评审", "ref": "6-12/13", "raw": "软件需求 **确认和验证** 通常采用的方式；要以 **用户为中心**，由用户、客户、软件设计、质量保证、软件测试等多方人员共同参与。", "html": "软件需求 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">确认和验证</span> 通常采用的方式；要以 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户为中心</span>，由用户、客户、软件设计、质量保证、软件测试等多方人员共同参与。", "tip": "关键词：确认和验证 + 评审方式 + 以用户为中心 + 多方参与"}, {"id": "tm-23", "tier": "supp", "term": "软件设计", "ref": "7-01/02/05", "raw": "针对软件需求给出其 **实现解决方案**，是 **需求分析和编码实现之间的桥梁**；通常包括体系结构设计、用户界面设计和详细设计，并撰写 **软件设计规格说明书**。", "html": "针对软件需求给出其 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">实现解决方案</span>，是 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">需求分析和编码实现之间的桥梁</span>；通常包括体系结构设计、用户界面设计和详细设计，并撰写 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件设计规格说明书</span>。", "tip": ""}, {"id": "tm-24", "tier": "supp", "term": "面向数据流的软件设计", "ref": "7-08", "raw": "结构化设计方法学的重要内容，基于 **模块化** 思想将软件需求映射为软件模块，本质上是一个将 **数据流图转换为软件模块图** 的过程。", "html": "结构化设计方法学的重要内容，基于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模块化</span> 思想将软件需求映射为软件模块，本质上是一个将 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流图转换为软件模块图</span> 的过程。", "tip": ""}, {"id": "tm-25", "tier": "supp", "term": "图形化用户界面（GUI）", "ref": "9-01/03/04", "raw": "目前最常用的人机交互形式之一，主要由 **静态元素、动态元素、用户输入元素和用户命令元素** 4 类组成；可用 UML **类图** 表示元素，用 **顺序图** 表示界面跳转关系。", "html": "目前最常用的人机交互形式之一，主要由 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">静态元素、动态元素、用户输入元素和用户命令元素</span> 4 类组成；可用 UML <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类图</span> 表示元素，用 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">顺序图</span> 表示界面跳转关系。", "tip": ""}, {"id": "tm-26", "tier": "supp", "term": "软件详细设计", "ref": "10-01/02/03", "raw": "对概要设计、用户界面设计产生的设计元素从 **局部、细节** 层次开展的设计，需 **详尽到足以支持编码**；包括用例设计、类设计、数据设计和子系统/构件设计。", "html": "对概要设计、用户界面设计产生的设计元素从 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">局部、细节</span> 层次开展的设计，需 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">详尽到足以支持编码</span>；包括用例设计、类设计、数据设计和子系统/构件设计。", "tip": ""}, {"id": "tm-27", "tier": "supp", "term": "数据设计", "ref": "10-11", "raw": "确定软件系统中需要 **永久存储** 的数据，定义其 **存储和组织方式**，设计数据操作，并输出用类图、活动图等描述的数据设计模型。", "html": "确定软件系统中需要 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">永久存储</span> 的数据，定义其 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">存储和组织方式</span>，设计数据操作，并输出用类图、活动图等描述的数据设计模型。", "tip": ""}, {"id": "tm-28", "tier": "supp", "term": "软件实现", "ref": "11-01/02", "raw": "基于 **软件设计模型** 编写目标程序代码，进行必要测试以发现和纠正缺陷，并将目标代码部署到计算机上运行；包括 **编码、测试、调试、部署** 等活动。", "html": "基于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件设计模型</span> 编写目标程序代码，进行必要测试以发现和纠正缺陷，并将目标代码部署到计算机上运行；包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码、测试、调试、部署</span> 等活动。", "tip": ""}, {"id": "tm-29", "tier": "supp", "term": "测试驱动程序与桩模块", "ref": "13-06", "raw": "为了**运行程序代码**以开展软件测试，由软件测试工程师编写的**辅助测试代码**。（若考细则：驱动程序**模拟上级调用模块**，桩模块**模拟被调用的下级模块**。）", "html": "为了<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">运行程序代码</span>以开展软件测试，由软件测试工程师编写的<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">辅助测试代码</span>。（若考细则：驱动程序<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模拟上级调用模块</span>，桩模块<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模拟被调用的下级模块</span>。）", "tip": ""}, {"id": "tm-30", "tier": "supp", "term": "非功能测试", "ref": "13-13", "raw": "软件测试中除功能测试之外的测试，包括 **压力测试、容量测试、安全测试** 等。", "html": "软件测试中除功能测试之外的测试，包括 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">压力测试、容量测试、安全测试</span> 等。", "tip": ""}], "qa": [{"id": "qa-2-6", "qid": "2-6", "ch": "2", "chLabel": "第2章", "title": "【2-6】软件工程中的“工程”是指什么含义？反映了什么基本理念和思想？", "bodyHtml": "<ul><li>(1) 含义：在<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">成本、工期、人力和技术条件约束</span>下，运用科学方法组织开发与运维，交付满足需求的产品。</li><li>(2) 基本理念：强调目标导向、分工协作、全过程<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">质量控制</span>、风险管理和技术方案的投入产出权衡。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-2-7", "qid": "2-7", "ch": "2", "chLabel": "第2章", "title": "【2-7】诠释“系统化的、可量化的、规范化的”含义。", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统化</span>：将需求、设计、实现、测试和运维视为有机整体，注重各阶段制品的衔接与一致。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可量化</span>：用成本、缺陷密度、响应时间、测试覆盖率等客观指标度量过程与质量。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">规范化</span>：明确角色职责、作业步骤、文档格式与准入/准出条件，使工作可重复执行与检查。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-2-8", "qid": "2-8", "ch": "2", "chLabel": "第2章", "title": "【2-8】软件工程三要素的关系？面向对象软件工程三要素的内涵？", "bodyHtml": "<ul><li>(1) 三要素关系：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程</span>指开发和运维的步骤与管理举措（何时由谁做）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">方法学</span>提供系统化、规范化的技术手段（如何解决）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工具</span>为过程和方法学提供辅助和支持。</li><li>(2) 面向对象三要素：按迭代<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程</span>推进分析、设计与测试；采用对象抽象、封装、继承和多态等<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">方法</span>；借助 UML 建模<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工具</span>与 IDE 完成实现。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-2-9", "qid": "2-9", "ch": "2", "chLabel": "第2章", "title": "【2-9】软件工程目标与一般工程目标的共性和差异性。", "bodyHtml": "<ul><li>(1) 共性：均需在预算、工期和资源<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">约束</span>下满足用户需求，保证<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">质量</span>并控制风险。</li><li>(2) 差异性：软件是易变的逻辑制品，复制成本低且缺陷常隐蔽在特定执行路径中，因此更强调持续演化、配置管理、可维护性与回归测试。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-1", "qid": "4-1", "ch": "4", "chLabel": "第4章", "title": "【4-1】利益相关者有哪些形式？硬件或软件系统算吗？", "bodyHtml": "<ul><li>(1) 形式：包括最终<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户、客户、开发者、管理组织</span>以及与系统交互的其他<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软硬件系统</span>。</li><li>(2) 软硬件系统：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可以</span>。例如检票闸机硬件限定扫码格式与响应时间，外部支付平台限定接口协议与超时约束，均可作为需求来源。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-4-2", "qid": "4-2", "ch": "4", "chLabel": "第4章", "title": "【4-2】软件开发者可以作为利益相关者吗？能否提出需求？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可以</span>。开发者承担系统交付与长期运维责任，最了解技术约束与排错成本。</li><li>(2) 可提出的需求：如可测试性、可诊断性、可维护性等（须说明价值并经评审确认）。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-4-3", "qid": "4-3", "ch": "4", "chLabel": "第4章", "title": "【4-3】软件需求有哪三种形式？关注点有何差别？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">功能需求（核心）</span>：规定系统应提供什么服务（做什么）。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">质量需求（关键/非功能需求）</span>：规定服务须达到的性能、可靠性、安全等水平（做得多好）。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开发约束需求</span>：限定开发语言、运行平台、技术选型与环境等限制条件。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-4", "qid": "4-4", "ch": "4", "chLabel": "第4章", "title": "【4-4】“用 Java 编写”“部署在 Linux 上”是否合法软件需求？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">是合法的</span>，两者均属于 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开发约束需求</span>（前者限定开发语言，后者限定运行平台）。只要源于合同、兼容或运维要求就应写入规格书。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-5", "qid": "4-5", "ch": "4", "chLabel": "第4章", "title": "【4-5】需求遗漏不完整、不清晰和不准确会产生什么影响？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">遗漏不完整（完整性）</span>：导致设计、编码与测试同步漏项。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">描述不清晰（无二义性）</span>：导致不同开发与测试人员各自解读，逻辑冲突、标准不一。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">描述不准确（正确性）</span>：导致团队一致地实现错误功能直到验收才返工，越晚发现修改代价越高。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-4-6", "qid": "4-6", "ch": "4", "chLabel": "第4章", "title": "【4-6】“必须快速响应”“必须具备弹性以满足大量用户同时操作”有何问题？如何改正？", "bodyHtml": "<ul><li>(1) 问题：“快速”“弹性”“大量”缺乏<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">量化指标</span>，无法保证<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可验证性</span>，难以客观测试验收。</li><li>(2) 改正示例：“在每秒 1000 次查询负载下，95% 的请求在 2 秒内返回；负载升至每秒 3000 次时，系统在 3 分钟内自动扩容并恢复上述指标。”</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-4-7", "qid": "4-7", "ch": "4", "chLabel": "第4章", "title": "【4-7】为什么需求很重要？不可验证会对验收带来什么问题？", "bodyHtml": "<ul><li>(1) 重要性：软件需求是<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件开发的基础，软件验收的标准</span>。</li><li>(2) 不可验证的后果：验收缺少客观判据，容易引发甲乙双方争议与返工。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-8", "qid": "4-8", "ch": "4", "chLabel": "第4章", "title": "【4-8】需求工程包含哪些要素？各有什么用途？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">过程</span>：规定需求工作的阶段与顺序（需求开发 4 小步 + 需求管理 3 项活动）。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">策略</span>：指导利益相关者参与、优先级排序与冲突仲裁。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">方法学</span>：提供抽象概念、建模步骤与质量检查规则。</li><li>(4) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">工具</span>：支撑需求记录、建模绘图、版本管理与变更追踪。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-4-9", "qid": "4-9", "ch": "4", "chLabel": "第4章", "title": "【4-9】需求工程的过程有哪 4 个步骤？任务和目的是什么？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">获取软件需求</span>：识别利益相关者与业务目标，导出<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">初步软件需求</span>。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析软件需求</span>：细化规则、确定优先级、消除歧义与矛盾，建立需求模型。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">文档化软件需求</span>：编写规范、无歧义的<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件需求规格说明书（SRS）</span>。</li><li>(4) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">验证软件需求</span>：通过<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">评审</span>核查需求正确、完整、一致、可验证，发现问题及时修正。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-4-10", "qid": "4-10", "ch": "4", "chLabel": "第4章", "title": "【4-10】为什么需要对软件需求进行建模？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">减少自然语言歧义、便于沟通</span>：用简洁图形直观呈现系统全貌、边界、关系和行为。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">辅助检查发现缺陷</span>：可对不同模型交叉检验，更早暴露遗漏、矛盾与异常分支。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-4-11", "qid": "4-11", "ch": "4", "chLabel": "第4章", "title": "【4-11】何为需求工程的方法学？提供哪些支持？", "bodyHtml": "<ul><li>(1) 定义：指导需求获取、分析、表示与验证的一整套系统化技术（含概念、符号、步骤与规则）。</li><li>(2) 支持：指导选择<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">抽象</span>、构建模型并评估质量（如结构化强调父子图平衡，面向对象通过用例与对象协作分配职责）。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-4-12", "qid": "4-12", "ch": "4", "chLabel": "第4章", "title": "【4-12】面向数据流方法学提供了哪些抽象？为何能表示需求？", "bodyHtml": "<ul><li>(1) 四种抽象：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">外部实体</span>（数据源/终点）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流</span>（信息传递）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">加工/转换</span>（数据处理）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据存储</span>（持久化数据）。</li><li>(2) 原因：四者组合能完整刻画信息“从哪里来、经过什么处理、保存到何处、输出给谁”。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-13", "qid": "4-13", "ch": "4", "chLabel": "第4章", "title": "【4-13】DFD 由哪些节点和边组成？", "bodyHtml": "<ul><li>(1) 三类节点：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">外部实体</span>（矩形，数据源/终点）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">转换/加工</span>（圆/圆角矩形，数据处理功能）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据存储</span>（双横线/开口矩形，保存数据）。</li><li>(2) 有向边：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流</span>（箭头指向接收方，线上名称说明传递内容）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-4-14", "qid": "4-14", "ch": "4", "chLabel": "第4章", "title": "【4-14】为何精化“转换”而不是“数据流”？", "bodyHtml": "<ul><li>(1) 精化 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">转换</span>：转换代表功能黑箱与处理逻辑，只有逐层分解才能明确输入如何加工为输出。</li><li>(2) 不精化 <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流</span>：数据流只代表传递的数据内容，其字段细分在<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据字典</span>中完成，不包含处理逻辑。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-4-15", "qid": "4-15", "ch": "4", "chLabel": "第4章", "title": "【4-15】确保数据流图模型质量的策略有哪些？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">逐层分解，保持平衡</span>：严格保证子图与父图外部输入输出平衡。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">检查连线与规则</span>：避免无输入/无输出的黑洞、奇迹与灰洞；禁止外部实体绕过加工直接读写数据存储。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">统一定义</span>：所有元素命名清晰并与数据字典保持一致。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-6-1", "qid": "6-1", "ch": "6", "chLabel": "第6章", "title": "【6-1】为什么初步软件需求不足以指导开发？缺失哪些内容？", "bodyHtml": "<ul><li>(1) 原因：初步需求停留在<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">业务目标层面</span>，粗略抽象，无法直接作为设计与编码契约。</li><li>(2) 缺失：缺少明确的<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统边界、对象职责、交互时序</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">字段范围、计算规则、异常处理</span>及<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">量化验收标准</span>。</li></ul>", "tip": "", "pinned": true, "hot": true, "qtype": "essay"}, {"id": "qa-6-2", "qid": "6-2", "ch": "6", "chLabel": "第6章", "title": "【6-2】为什么测试工程师、设计工程师也要参与分析需求？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计视角</span>：尽早发现跨系统依赖、状态矛盾与难以实现的指标。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试视角</span>：从边界、反例与可验证性出发发现遗漏，降低后期返工成本。</li></ul>", "tip": "", "pinned": true, "hot": true, "qtype": "essay"}, {"id": "qa-6-3", "qid": "6-3", "ch": "6", "chLabel": "第6章", "title": "【6-3】分析软件需求的任务是什么？与获取需求有何区别和联系？", "bodyHtml": "<ul><li>(1) 任务：排序、消解冲突、细化规则、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">建立软件需求模型、撰写软件需求规格说明书</span>并完成确认验证。</li><li>(2) 区别与联系：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">获取</span>聚焦“找出候选目标（导出初步需求）”，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析</span>聚焦“精细化与规格化”；分析中遇规则不清时需返回获取阶段补充。</li></ul>", "tip": "", "pinned": true, "hot": true, "qtype": "essay"}, {"id": "qa-6-4", "qid": "6-4", "ch": "6", "chLabel": "第6章", "title": "【6-4】UML 哪些图表示需求？有何区别？为何要整合？", "bodyHtml": "<ul><li>(1) 各图区别：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例图</span>（功能目标与外部执行者）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图（顺序图/通信图）</span>（对象消息协作）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析类图</span>（概念结构与关系）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span>（复杂对象状态转换）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">活动图</span>（流程分支）。</li><li>(2) 整合原因：各图从不同视角相互<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交叉校验一致性</span>（如顺序图消息须在类图有对应接收类，且状态图允许该转换）。</li></ul>", "tip": "", "pinned": true, "hot": true, "qtype": "essay"}, {"id": "qa-7-1", "qid": "7-1", "ch": "7", "chLabel": "第7章", "title": "【7-1】软件设计与软件需求的本质区别？", "bodyHtml": "<ul><li>需求定义系统“<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">做什么</span>”及达标标准；设计针对需求给出<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">实现解决方案（“如何实现”）</span>，是<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">需求分析和编码实现之间的桥梁</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-2", "qid": "7-2", "ch": "7", "chLabel": "第7章", "title": "【7-2】为什么说软件设计是一项创作活动？", "bodyHtml": "<ul><li>软件设计既是一项<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">生产活动</span>也是一项<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">创作活动</span>。需求无法唯一决定模块划分、算法与交互方式，设计者需<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">构思多种方案</span>并在<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">性能、可靠性、成本与可维护性间权衡</span>。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-3", "qid": "7-3", "ch": "7", "chLabel": "第7章", "title": "【7-3】软件设计产生哪些模型？各从什么视角展开？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">体系结构设计</span>：整体视角（子系统、构件及连接关系）；(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户界面设计</span>：用户视角（页面、控件、操作与反馈）；(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">详细设计</span>：局部视角（设计类、方法、算法与数据结构）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-4", "qid": "7-4", "ch": "7", "chLabel": "第7章", "title": "【7-4】设计元素有哪些？与分析元素有何区别？", "bodyHtml": "<ul><li>(1) 设计元素：子系统、构件、接口、设计类、界面类、方法操作、数据表及依赖关系。</li><li>(2) 区别：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析元素</span>关注问题域概念与职责（概念层）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计元素</span>在此基础上增加具体技术实现决策。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-5", "qid": "7-5", "ch": "7", "chLabel": "第7章", "title": "【7-5】软件设计的一般过程？如何体现抽象和逐步求精？", "bodyHtml": "<ul><li>核对需求与约束 → 体系结构划分并比较方案 → 设计界面与接口 → 逐步细化类、数据与算法 → 评审并记录。先将功能<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">抽象</span>为高层服务，再<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">逐层求精</span>到接口、参数、状态与规则。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-6", "qid": "7-6", "ch": "7", "chLabel": "第7章", "title": "【7-6】设计约束的内涵与体现方面？", "bodyHtml": "<ul><li>指<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">限制设计方案选择空间</span>的客观条件。常见于：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">业务规则、性能指标、运行平台、外部协议</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">预算、团队技能、工期与旧系统兼容要求</span>。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-7", "qid": "7-7", "ch": "7", "chLabel": "第7章", "title": "【7-7】软件设计应遵循哪些原则？为何有助于高质量设计？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模块化与高内聚度、低耦合度</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">信息隐藏</span>缩小修改范围；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">抽象和逐步求精</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">多视点与关注点分离</span>降低理解难度；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件重用</span>减少重复缺陷；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">可追踪性</span>与<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">权衡抉择</span>保障完整覆盖需求。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-8", "qid": "7-8", "ch": "7", "chLabel": "第7章", "title": "【7-8】何为软件设计方法学？提供哪些支持？", "bodyHtml": "<ul><li>规定设计表示符号、映射/求精规则、策略及评价准则的方法体系。指导从需求推导设计（如<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">结构化法</span>将数据流映射为模块结构图，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">面向对象法</span>细化分析类并分配职责）。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-9", "qid": "7-9", "ch": "7", "chLabel": "第7章", "title": "【7-9】面向数据流为何区分变换流和事务流？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">变换流</span>呈“输入—中心处理—输出”连续加工，适合划为输入/变换/输出模块；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">事务流</span>按事件类型分发到互斥路径，需调度模块控制分支，防止把互斥业务误组织为顺序流程。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-10", "qid": "7-10", "ch": "7", "chLabel": "第7章", "title": "【7-10】变换流转换步骤？为何引入额外控制模块？", "bodyHtml": "<ul><li>(1) 步骤：识别输入流、变换中心与输出流边界 → 建立顶层总控模块及输入、变换、输出三个分控模块 → 将各加工映射为下级模块并优化接口。</li><li>(2) 原因：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据流</span>只表示数据依赖而非调用控制，新增<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">控制模块</span>用于组织调用顺序、协调分支与处理异常。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-7-11", "qid": "7-11", "ch": "7", "chLabel": "第7章", "title": "【7-11】结构化设计用什么图？为何主要支持体系结构而非详细设计？", "bodyHtml": "<ul><li>采用<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模块结构图（Structure Chart）</span>；从数据流图可推导模块职责与调用关系，但无法直接确定模块内部的循环、算法与数据结构，需另用伪代码/流程图补充。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-12", "qid": "7-12", "ch": "7", "chLabel": "第7章", "title": "【7-12】软件设计工程师应具备的知识、能力和素质？", "bodyHtml": "<ul><li>既是<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">通才又是专才</span>：掌握特定领域知识和<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件设计技术</span>，具备建模、权衡与评审能力，并具有<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">创新能力</span>和<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件质量意识</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-13", "qid": "7-13", "ch": "7", "chLabel": "第7章", "title": "【7-13】UML 哪些图表示软件设计模型及视角？", "bodyHtml": "<ul><li>(1) 宏观架构层：包图、构件图、部署图；(2) 微观详细层：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类图</span>（静态结构）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图</span>（调用协作）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">活动图</span>（算法逻辑）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span>（生命周期）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-7-14", "qid": "7-14", "ch": "7", "chLabel": "第7章", "title": "【7-14】面向对象设计为何只需精化无需转换？有何优点？", "bodyHtml": "<ul><li>(1) 原因：分析与设计共用同一套<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">对象、类、关系和消息模型</span>，只需补充<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">数据类型、操作签名、可见性与技术接口</span>。</li><li>(2) 优点：保持业务<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">语义连续</span>，消除结构化模型转换带来的<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">语义鸿沟与信息丢失</span>，便于<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">双向追踪</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-9-1", "qid": "9-1", "ch": "9", "chLabel": "第9章", "title": "【9-1】常见人机交互方式、特点及使用领域？", "bodyHtml": "<ul><li>命令行（CLI，高效批处理，运维/开发）；菜单与表单（易学规范，业务录入）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">图形化用户界面（GUI）</span>（直观友好，桌面/移动应用，最常用）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基于语音的交互方式</span>（免手操作/智能咨询，易受噪声影响）。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-9-6", "qid": "9-6", "ch": "9", "chLabel": "第9章", "title": "【9-6 新增补齐！】用户界面设计要遵循哪些原则？为什么有助于得到高质量界面？", "bodyHtml": "<ul><li>(1) 核心原则：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">以用户为中心</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">一致性</span>（降低学习成本）、贴合用户语言、状态可见与及时反馈、错误预防与可恢复性。</li><li>(2) 作用：让用户易学易用、减少误操作与恢复成本，从而显著提升用户对软件系统的满意度和评价。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-9-7", "qid": "9-7", "ch": "9", "chLabel": "第9章", "title": "【9-7 新增补齐！】用户界面的评审要针对哪些内容？为什么要邀请用户参与评审？", "bodyHtml": "<ul><li>(1) 评审维度：任务覆盖度、入口可发现性、文案清晰度、布局一致性、输入校验、等待反馈、错误恢复及无障碍/多屏适配。</li><li>(2) 邀请用户原因：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户</span>是界面的最终使用者，能从真实操作视角发现设计者因过度熟悉界面而忽视的理解障碍、误触与卡点，并给出改进反馈。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-10-1", "qid": "10-1", "ch": "10", "chLabel": "第10章", "title": "【10-1】详细设计与体系结构、用户界面设计的关系？", "bodyHtml": "<ul><li>体系结构确定子系统/构件/接口，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户界面设计</span>确定界面元素；详细设计以前两者为基础，从<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">局部、细节</span>层次展开，详尽到<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">足以支持软件系统的编码</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-10-2", "qid": "10-2", "ch": "10", "chLabel": "第10章", "title": "【10-2】详细设计需参考哪些需求模型？为什么？", "bodyHtml": "<ul><li>参考<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例图、活动图、交互图、分析类图、状态图</span>及数据字典/质量要求；它们从不同视角交叉校验一致性，确保业务规则与约束在代码级设计中准确落地。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-10-3", "qid": "10-3", "ch": "10", "chLabel": "第10章", "title": "【10-3】详细设计用到 UML 哪些图及描述内容？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">类图</span>（属性、方法签名与关系）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">交互图</span>（方法调用链）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">活动图</span>（算法与控制流）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">状态图</span>（事件与状态跃迁）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-10-4", "qid": "10-4", "ch": "10", "chLabel": "第10章", "title": "【10-4】体系结构设计风格与软件设计模式有何区别？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">体系结构风格</span>面向系统整体层面，规定宏观组织方式（如分层架构）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件设计模式</span>是对<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">一类共性软件开发问题及其解决方法的抽象表示</span>，解决局部特定问题。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-10-5", "qid": "10-5", "ch": "10", "chLabel": "第10章", "title": "【10-5】为什么要遵循面向对象设计 6 大原则？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单一职责原则</span>减少类修改原因；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开闭原则</span>支持平滑扩展；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">里氏替换原则</span>保障多态正确性；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">接口隔离原则、依赖倒置原则、最少知识原则</span>降低耦合、提高可维护性与可重用性。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-10-6", "qid": "10-6", "ch": "10", "chLabel": "第10章", "title": "【10-6】设计阶段的“用例设计”与需求阶段的“用例分析”的区别和联系？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例分析</span>从用户目标出发，梳理业务步骤、例外与分析职责；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用例设计</span>在既定架构和界面约束下，将职责落实到具体<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计类</span>、方法参数与失败处理逻辑。前者为后者提供输入。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-10-10", "qid": "10-10", "ch": "10", "chLabel": "第10章", "title": "【10-10】面向对象开发支持软件重用的技术手段？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">封装</span>（稳定接口）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">继承</span>（复用共性）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">多态</span>（替换实现）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">组合/委托</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">泛型与框架</span>、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计模式</span>。</li></ul>", "tip": "", "pinned": false, "hot": false, "qtype": "short"}, {"id": "qa-10-11", "qid": "10-11", "ch": "10", "chLabel": "第10章", "title": "【10-11】分析类与设计类的区别联系及转换步骤？", "bodyHtml": "<ul><li>区别：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分析类</span>描述业务概念（“做什么”），<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">设计类</span>明确属性/方法/关系（“怎么做”）；联系：前者是后者基础。</li><li>步骤：按架构决策保留/拆分/合并分析类 → 从交互消息提取方法 → 从业务数据提取属性 → 补充类型、参数、可见性、接口与关系 → 回放场景验证完整性。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-11-3", "qid": "11-3", "ch": "11", "chLabel": "第11章", "title": "【11-3 重点】简要介绍软件实现的过程。", "bodyHtml": "<ul><li>理解需求与设计 → 准备开发环境与依赖 → 分模块<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">编码</span>与构建 → <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单元测试</span>与代码评审 → <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">调试</span>修复与增量集成 → 系统验证、打包<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">部署</span>与冒烟检查。（全程以软件设计模型为依据，质量保证贯穿始终。）</li></ul>", "tip": "", "pinned": true, "hot": true, "qtype": "short"}, {"id": "qa-13-1", "qid": "13-1", "ch": "13", "chLabel": "第13章", "title": "【13-1 新增补齐！】程序单元测试为什么要由程序员而非软件测试工程师来完成？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">熟悉内部实现</span>：单元测试通常采用<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">白盒测试技术</span>，需要掌握模块内部代码结构、执行流程、分支条件和数据结构，<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">程序员</span>最熟悉自己编写的代码，设计路径/分支用例更精准。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">开发效率与定位成本</span>：程序员可在编码过程中同步编写单元测试并<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">及时调试定位修复</span>缺陷，避免代码反复在开发与测试小组间流转，提高效率、降低修改成本。</li><li>(3) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">分工与独立性原则</span>：软件测试工程师通常不深入单模块内部细节，而是在模块拼装后侧重<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">黑盒测试</span>（集成、确认、系统测试），保持测试视角的独立性。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "essay"}, {"id": "qa-13-2", "qid": "13-2", "ch": "13", "chLabel": "第13章", "title": "【13-2】测试没发现错误是否意味着没错误？为什么？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">不意味着</span>。可能原因是<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试数据不合理或不充分</span>，导致潜藏缺陷未被执行暴露。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-3", "qid": "13-3", "ch": "13", "chLabel": "第13章", "title": "【13-3】测试能用来证明软件是正确的吗？为什么？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">通常不能</span>。穷举所有输入通常不可行；有限个成功样例无法证明全称正确，测试只能<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">证明存在缺陷，不能证明不存在缺陷</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-4", "qid": "13-4", "ch": "13", "chLabel": "第13章", "title": "【13-4】“测试是在代码编写完成后才开始的”正确吗？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">不正确</span>。动态执行虽需可运行代码，但<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试计划与测试用例设计</span>应在开发早期（需求/设计阶段）提前开展。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-5", "qid": "13-5", "ch": "13", "chLabel": "第13章", "title": "【13-5】如何提高软件测试的有效性和高效性？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">有效性</span>：按风险确定重点，综合运用等价类、边界值与基本路径法，全面断言状态副作用。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">高效性</span>：优先高风险用例、剔除冗余用例、复用测试数据、推进<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">回归测试自动化</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-6", "qid": "13-6", "ch": "13", "chLabel": "第13章", "title": "【13-6】测试次序可否反过来（先系统后单元）？为什么？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">不宜倒序</span>。先<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">单元测试</span>（白盒/程序员）排查局部逻辑，再<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">集成</span>查接口、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">确认</span>核对需求（<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">用户参与</span>）、<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">系统</span>测整体环境。倒序会导致底层缺陷阻断场景且根因极难定位。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-7", "qid": "13-7", "ch": "13", "chLabel": "第13章", "title": "【13-7】白盒测试与黑盒测试的本质区别？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">白盒测试</span>依据<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">内部执行流程/代码</span>设计用例（典型：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">基本路径测试</span>）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">黑盒测试</span>不考虑内部实现，仅依据<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">模块功能</span>与输入输出设计用例（典型：<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">等价分类法、边界取值法</span>）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-8", "qid": "13-8", "ch": "13", "chLabel": "第13章", "title": "【13-8】自顶向下 vs 自底向上集成的优缺点？", "bodyHtml": "<ul><li>(1) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">自顶向下</span>：用<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">桩模块</span>替代下层；优点是较早验证主控逻辑与总体流程，缺点是复杂桩难写、底层缺陷暴露晚。</li><li>(2) <span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">自底向上</span>：用<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">测试驱动程序</span>模拟上层；优点是易定位底层错误、无需桩模块，缺点是整体业务流程较晚验证。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-9", "qid": "13-9", "ch": "13", "chLabel": "第13章", "title": "【13-9】软件测试与静态分析的区别与优缺点？", "bodyHtml": "<ul><li>根本区别：动态测试<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">需要运行程序代码</span>（观察真实行为与性能，但受输入覆盖限制）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">静态分析</span>（含代码走查）<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">无须运行程序</span>（早发现规范/空指针/数据流问题，但可能有误报、难测性能）。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-10", "qid": "13-10", "ch": "13", "chLabel": "第13章", "title": "【13-10】软件测试、程序调试、缺陷修复的区别与联系？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">软件测试</span>负责<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">找出缺陷和错误</span>（<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">定位和修复缺陷不属于测试范畴</span>）；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">调试</span>负责复现并定位根因；<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">修复</span>负责改代码消除缺陷并触发复测与<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">回归测试</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-12", "qid": "13-12", "ch": "13", "chLabel": "第13章", "title": "【13-12】软件测试包含哪些方面的工作？", "bodyHtml": "<ul><li><span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">制订测试计划 → 设计测试用例 → 准备环境/驱动/桩 → 开展测试记录缺陷 → 修复后复测与回归 → 撰写测试报告</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}, {"id": "qa-13-13", "qid": "13-13", "ch": "13", "chLabel": "第13章", "title": "【13-13】何为回归测试？为什么要进行？", "bodyHtml": "<ul><li>修改代码、配置或环境后重新运行相关<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">既有测试用例</span>；目的是验证本次修改<span class=\"cloze\" tabindex=\"0\" title=\"点击揭开/贴回记忆胶带\">未引入新缺陷，也未破坏原有正常功能</span>。</li></ul>", "tip": "", "pinned": false, "hot": true, "qtype": "short"}], "apps": [{"id": "app-6-17", "qid": "6-17", "title": "【6-17】确认订单：顺序图与分析类图（老师明确必考应用）", "pinned": true, "tab": "6-17"}, {"id": "app-13-14", "qid": "13-14", "title": "【13-14】布尔变量 x 与 0≤y≤100 边界取值法测试", "pinned": false, "tab": "13-14"}, {"id": "app-13-15", "qid": "13-15", "title": "【13-15】质数判断 is_prime 等价类与基本路径白盒测试", "pinned": false, "tab": "13-15"}, {"id": "app-13-11", "qid": "13-11", "title": "【13-11】航班余座 QueryRemainingSeats 等价类集成测试", "pinned": false, "tab": "13-11"}, {"id": "app-10-8", "qid": "10-8", "title": "【10-8】车票状态图与车票类详细设计", "pinned": false, "tab": "10-8"}, {"id": "app-9-5", "qid": "9-5", "title": "【9-5】写邮件界面 4 类元素分类与 UML 类图", "pinned": false, "tab": "9-5"}, {"id": "app-10-9", "qid": "10-9", "title": "【10-9】旅客退票顺序图与类图设计", "pinned": false, "tab": "10-9"}, {"id": "app-10-7", "qid": "10-7", "title": "【10-7】五类设计元素之间的 UML 类图关系", "pinned": false, "tab": "10-7"}, {"id": "app-9-2", "qid": "9-2", "title": "【9-2】自选 12306 功能并用类图表示界面跳转", "pinned": false, "tab": "9-2"}, {"id": "app-9-3", "qid": "9-3", "title": "【9-3】12306 主界面与各界面跳转顺序图", "pinned": false, "tab": "9-3"}], "conf": [{"title": "软件三要素 vs 软件工程三要素", "html": "软件（1-06）：<b>程序、数据、文档</b>；软件工程（2-04）：<b>过程、方法学、工具</b>"}, {"title": "高质量软件 vs 高质量需求", "html": "高质量软件（1-11）：<b>可靠、有效、可信、安全</b>；高质量需求（4-04）：<b>正确性、一致性、完整性、无二义性、可行性、可验证性</b>（不是“可复现”）"}, {"title": "需求工程 4 步 vs 获取需求 4 步", "html": "需求工程（4-07）：<b>获取 → 分析 → 文档化 → 验证</b>；获取需求（5-07）：<b>明确问题和方案 → 导出和构思需求 → 描述初步需求 → 评审初步需求</b>"}, {"title": "用例图原词（5-12 / 5-13）", "html": "描述的是 <b>功能需求</b>（非“软件需求”）；常用方式是 <b>软件原型</b>（非“系统原型”）"}, {"title": "需求的两头作用（4-05）", "html": "<b>软件开发</b> 的基础，<b>软件验收</b> 的标准"}, {"title": "软件工程目标（2-05）", "html": "<b>指导</b> 软件的开发和运维、<b>满足</b> 工程的约束、<b>确保</b> 软件质量"}, {"title": "高频错别字提醒", "html": "系统<b>复杂</b>性、<b>无二义性</b>、<b>编码实现</b>、<b>构件</b>设计、<b>获取</b>、<b>程序代码的质量</b>（1-05）"}]};
+const STORE_KEY = 'se_full_site_v1';
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+if (!state.mastery) state.mastery = {}; // id -> 'good' | 'mid' | 'bad'
+if (!state.drafts) state.drafts = {};   // id -> text
+
+let fbMode = 'cloze', fbTier = 'all';
+let tmMode = 'cloze', tmTier = 'all';
+let qaMode = 'cloze', qaFilter = 'all';
+let orderMap = { fill: null, terms: null, qa: null, review: null };
+
+// 全局事件委托：点击任意记忆胶带即可揭开 / 贴回（支持键盘回车/空格）
+document.addEventListener('click', (e) => {
+  const cl = e.target.closest('.cloze');
+  if (cl) {
+    cl.classList.toggle('revealed');
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cloze')) {
+    e.preventDefault();
+    e.target.classList.toggle('revealed');
+  }
+});
+
+function toggleCardTape(btn) {
+  const card = btn.closest('.q-item');
+  if (!card) return;
+  const list = card.querySelectorAll('.cloze');
+  const anyHidden = Array.from(list).some(el => !el.classList.contains('revealed'));
+  list.forEach(el => el.classList.toggle('revealed', anyHidden));
+}
+
+function toggleCardTip(btn) {
+  const card = btn.closest('.q-item');
+  if (!card) return;
+  const tip = card.querySelector('.q-tip');
+  if (!tip) return;
+  const open = tip.classList.toggle('open');
+  btn.textContent = open ? '🙈 隐藏口诀' : '💡 偷看口诀';
+}
+
+function toggleGlobalTips(listId, btn) {
+  const el = document.getElementById(listId);
+  if (!el) return;
+  const on = el.classList.toggle('show-tips');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '🙈 隐藏全部口诀' : '💡 显示口诀';
+}
+
+function applyOrder(arr, key) {
+  const ord = orderMap[key];
+  if (!ord) return arr;
+  const idxMap = new Map(ord.map((id, i) => [id, i]));
+  return arr.slice().sort((a, b) => (idxMap.get(a.id) ?? 9999) - (idxMap.get(b.id) ?? 9999));
+}
+function shuffleList(key) {
+  if (key === 'fill') orderMap.fill = shuffle(DB.fill.map(x => x.id));
+  else if (key === 'terms') orderMap.terms = shuffle(DB.terms.map(x => x.id));
+  else if (key === 'qa') orderMap.qa = shuffle(DB.qa.map(x => x.id));
+  else if (key === 'review') {
+    const allIds = [...DB.fill, ...DB.terms, ...DB.qa, ...DB.apps].map(x => x.id);
+    orderMap.review = shuffle(allIds);
+  }
+  if (key === 'fill') renderFill();
+  else if (key === 'terms') renderTerms();
+  else if (key === 'qa') renderQa();
+  else if (key === 'review') renderReview();
+}
+function resetOrder(key) {
+  orderMap[key] = null;
+  if (key === 'fill') renderFill();
+  else if (key === 'terms') renderTerms();
+  else if (key === 'qa') renderQa();
+  else if (key === 'review') renderReview();
+}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  document.getElementById('btnDark').textContent = d ? '☀️ 浅色' : '🌙 深色';
+  localStorage.setItem('se_full_dark', d ? '1' : '0');
+}
+if (localStorage.getItem('se_full_dark') === '1') toggleDark();
+
+function switchTab(id) {
+  document.querySelectorAll('#mainTabs .btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  ['overview', 'fill', 'terms', 'qa', 'apps', 'review'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = (t === id) ? '' : 'none';
+  });
+  if (id === 'overview') renderDash();
+  if (id === 'review') renderReview();
+}
+
+function setMastery(id, lv) {
+  state.mastery[id] = (state.mastery[id] === lv) ? '' : lv;
+  saveState();
+  renderDash();
+  renderFill();
+  renderTerms();
+  renderQa();
+  renderAppMastery();
+  renderReview();
+}
+
+function masteryBtns(id) {
+  const m = state.mastery[id] || '';
+  return `<div style="display:flex;gap:5px;flex-wrap:wrap;">
+    <button class="btn sm ${m==='bad'?'err':''}" onclick="setMastery('${id}','bad')">😵 没记住</button>
+    <button class="btn sm ${m==='mid'?'warn':''}" onclick="setMastery('${id}','mid')">🤔 模糊</button>
+    <button class="btn sm ${m==='good'?'ok':''}" onclick="setMastery('${id}','good')">😎 已掌握</button>
+  </div>`;
+}
+
+function mClass(id) {
+  const m = state.mastery[id];
+  return m === 'good' ? 'master-good' : m === 'bad' ? 'master-bad' : m === 'mid' ? 'master-mid' : '';
+}
+
+function revealAll(containerSel, show) {
+  document.querySelectorAll(containerSel + ' .cloze').forEach(el => el.classList.toggle('revealed', show));
+}
+
+function onDraft(id, el) {
+  state.drafts[id] = el.value;
+  saveState();
+  const hint = document.getElementById('ch-' + id);
+  if (!hint) return;
+  const len = el.value.replace(/\s+/g, '').length;
+  if (len === 0) { hint.className = 'char-hint'; hint.textContent = ''; }
+  else if (len < 10) {
+    hint.className = 'char-hint bad';
+    hint.textContent = `⚠️ 当前 ${len} 字（<10 字红线！老师原话直接零分，请扩写成完整句）`;
+  } else {
+    hint.className = 'char-hint good';
+    hint.textContent = `✅ 当前 ${len} 字（已过 10 字红线，请核对采分关键词）`;
+  }
+}
+
+// ---------- DASH ----------
+function renderDash() {
+  const sections = [
+    { label: '填空题（本章小结）', items: DB.fill, tab: 'fill' },
+    { label: '名词解释（本章小结）', items: DB.terms, tab: 'terms' },
+    { label: '简答与问答（划定课后）', items: DB.qa, tab: 'qa' },
+    { label: '应用与画图（计算/UML）', items: DB.apps, tab: 'apps' },
+  ];
+  document.getElementById('dashStats').innerHTML = sections.map(s => {
+    const good = s.items.filter(x => state.mastery[x.id] === 'good').length;
+    const bad = s.items.filter(x => state.mastery[x.id] === 'bad').length;
+    const pct = Math.round(good * 100 / s.items.length);
+    return `<div class="stat-box" style="cursor:pointer;" onclick="switchTab('${s.tab}')">
+      <div class="num">${good} <span style="font-size:14px;color:var(--muted);">/ ${s.items.length}</span></div>
+      <div class="lbl">${s.label} · ${bad ? `<span style="color:var(--danger);font-weight:700;">错${bad}</span>` : `${pct}%`}</div>
+      <div class="prog-bar"><div style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- A/B PAPER GENERATOR ----------
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function generatePaper(kind) {
+  const fbCh5 = DB.fill.filter(x => x.ch === '5');
+  const fbOtherCore = shuffle(DB.fill.filter(x => x.ch !== '5' && x.tier === 'core'));
+  const pickedFb = [fbCh5[Math.floor(Math.random()*fbCh5.length)], ...fbOtherCore.slice(0, 9)];
+
+  const tmCore = shuffle(DB.terms.filter(x => x.tier === 'core'));
+  const tmSupp = shuffle(DB.terms.filter(x => x.tier === 'supp'));
+  const pickedTm = [...tmCore.slice(0, 3), ...tmSupp.slice(0, 2)];
+
+  const q113 = DB.qa.find(x => x.qid === '11-3');
+  const shortPool = shuffle(DB.qa.filter(x => x.qid !== '11-3' && x.qtype === 'short' && x.hot));
+  const pickedShort = [q113, ...shortPool.slice(0, 3)];
+
+  const q6Pool = shuffle(DB.qa.filter(x => ['6-1','6-2','6-3','6-4'].includes(x.qid)));
+  const essayPool = shuffle(DB.qa.filter(x => !['6-1','6-2','6-3','6-4','11-3'].includes(x.qid) && x.qtype === 'essay' && x.hot));
+  const pickedEssay = [q6Pool[0], ...essayPool.slice(0, 2)];
+
+  const app617 = DB.apps.find(x => x.qid === '6-17');
+  const appOther = shuffle(DB.apps.filter(x => x.qid !== '6-17'));
+  const pickedApp = [app617, ...appOther.slice(0, 2)];
+
+  const mkAns = (id, html) => `<div class="paper-ans" id="pans-${id}">${html}</div>`;
+  let out = `<div style="margin-bottom:6px;"><b>模拟 ${kind} 卷（满分 100 分）</b> <span class="muted">— 点击任意题目的「答案」核对</span></div>`;
+
+  out += `<div class="paper-sec"><h3>一、填空题（20 分，10 小题共约 20 空）</h3>` +
+    pickedFb.map((x, i) => `<div class="paper-q"><div><b>${i+1}.</b> [${x.chLabel}] ${x.q} <button class="btn sm" style="float:right;" onclick="togglePaperAns('fb${i}')">答案</button></div>${mkAns('fb'+i, x.answers.map(a=>`<span class="badge red">${a}</span>`).join(' '))}</div>`).join('') + `</div>`;
+
+  out += `<div class="paper-sec"><h3>二、名词解释（15 分，5 小题 × 3 分）</h3>` +
+    pickedTm.map((x, i) => `<div class="paper-q"><div><b>${i+1}.</b> ${x.term}（${x.ref}） <button class="btn sm" style="float:right;" onclick="togglePaperAns('tm${i}')">答案</button></div>${mkAns('tm'+i, x.raw.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>'))}</div>`).join('') + `</div>`;
+
+  out += `<div class="paper-sec"><h3>三、简答题（20 分，4 小题 × 5 分，必含 11-3）</h3>` +
+    pickedShort.map((x, i) => `<div class="paper-q"><div><b>${i+1}.</b> ${x.title} <button class="btn sm" style="float:right;" onclick="togglePaperAns('sh${i}')">答案</button></div>${mkAns('sh'+i, x.bodyHtml.replace(/class="cloze"/g,'class="cloze revealed"'))}</div>`).join('') + `</div>`;
+
+  out += `<div class="paper-sec"><h3>四、问答题（21 分，3 小题 × 7 分，必含 6-1～6-4 之一）</h3>` +
+    pickedEssay.map((x, i) => `<div class="paper-q"><div><b>${i+1}.</b> ${x.title} <button class="btn sm" style="float:right;" onclick="togglePaperAns('es${i}')">答案</button></div>${mkAns('es'+i, x.bodyHtml.replace(/class="cloze"/g,'class="cloze revealed"'))}</div>`).join('') + `</div>`;
+
+  out += `<div class="paper-sec"><h3>五、应用题（24 分，3 小题 × 8 分，必含 6-17）</h3>` +
+    pickedApp.map((x, i) => `<div class="paper-q"><div><b>${i+1}.</b> ${x.title} <button class="btn sm" style="float:right;" onclick="switchTab('apps');switchApp('${x.tab}')">去互动核对 →</button></div></div>`).join('') + `</div>`;
+
+  document.getElementById('paperWrap').innerHTML = out;
+}
+function togglePaperAns(key) {
+  const el = document.getElementById('pans-' + key);
+  if (el) el.classList.toggle('open');
+}
+function toggleAllPaperAns() {
+  const list = document.querySelectorAll('#paperWrap .paper-ans');
+  if (!list.length) return;
+  const anyClosed = Array.from(list).some(e => !e.classList.contains('open'));
+  list.forEach(e => e.classList.toggle('open', anyClosed));
+}
+
+// ---------- FILL ----------
+function setFbMode(m) {
+  fbMode = m;
+  document.getElementById('fbModeCloze').classList.toggle('active', m === 'cloze');
+  document.getElementById('fbModeFull').classList.toggle('active', m === 'full');
+  renderFill();
+}
+function setFbTier(t) {
+  fbTier = t;
+  document.getElementById('fbTierAll').classList.toggle('active', t === 'all');
+  document.getElementById('fbTierCore').classList.toggle('active', t === 'core');
+  renderFill();
+}
+function checkFillInput(id) {
+  const item = DB.fill.find(x => x.id === id);
+  const val = (document.getElementById('fbi-' + id).value || '').trim();
+  const msg = document.getElementById('fbm-' + id);
+  if (!val) { msg.textContent = '先输入答案关键词，空格分隔'; msg.style.color = 'var(--muted)'; return; }
+  const hit = item.answers.filter(a => val.includes(a)).length;
+  if (hit === item.answers.length) {
+    msg.textContent = `🎉 全部命中（${hit}/${item.answers.length}）！`;
+    msg.style.color = 'var(--ok)';
+  } else {
+    msg.textContent = `命中 ${hit}/${item.answers.length}，标准答案：${item.answers.join('、')}`;
+    msg.style.color = 'var(--danger)';
+  }
+}
+function renderFill() {
+  const ch = document.getElementById('fbChSel').value;
+  const list = applyOrder(DB.fill.filter(x => (fbTier === 'all' || x.tier === 'core') && (ch === 'all' || x.ch === ch)), 'fill');
+  const good = DB.fill.filter(x => state.mastery[x.id] === 'good').length;
+  document.getElementById('fbStats').textContent = `已掌握 ${good} / ${DB.fill.length} ｜ 当前显示 ${list.length} 题${orderMap.fill ? '（已打乱）' : ''}（点击黄色记忆胶带即可揭开/贴回，或输入框默写判分）`;
+  document.getElementById('fillList').innerHTML = list.map((x, idx) => `
+    <div class="q-item ${mClass(x.id)} ${fbMode==='full'?'full-mode':''}">
+      <div class="q-head">
+        <div class="q-title">
+          <span class="badge ${x.tier==='core'?'red':'gray'}">${x.tier==='core'?'核心':'补漏'}</span>
+          <span class="badge blue">${x.chLabel} · ${x.ref}</span>
+          ${x.note ? `<span class="badge yellow">${x.note}</span>` : ''}
+          ${idx+1}.
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${x.tip ? `<button class="btn sm" onclick="toggleCardTip(this)">💡 偷看口诀</button>` : ''}
+          <button class="btn sm" onclick="toggleCardTape(this)">🩹 揭/贴本题</button>
+        </div>
+      </div>
+      <div class="q-body">${x.fullHtml}</div>
+      ${fbMode === 'cloze' ? `
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <input class="fb-input" style="margin-top:0;" id="fbi-${x.id}" placeholder="默写关键词（多个空格隔开），回车或点核对..." onkeydown="if(event.key==='Enter')checkFillInput('${x.id}')">
+          <button class="btn sm primary" onclick="checkFillInput('${x.id}')">核对</button>
+        </div>
+        <div class="fb-check-msg" id="fbm-${x.id}"></div>
+      ` : ''}
+      ${x.tip ? `<div class="q-tip">💡 口诀：${x.tip}</div>` : ''}
+      <div class="q-foot"><span>考点编号 ${x.id}</span>${masteryBtns(x.id)}</div>
+    </div>`).join('');
+}
+
+// ---------- TERMS ----------
+function setTmMode(m) {
+  tmMode = m;
+  document.getElementById('tmModeCloze').classList.toggle('active', m === 'cloze');
+  document.getElementById('tmModeFull').classList.toggle('active', m === 'full');
+  renderTerms();
+}
+function setTmTier(t) {
+  tmTier = t;
+  document.getElementById('tmTierAll').classList.toggle('active', t === 'all');
+  document.getElementById('tmTierCore').classList.toggle('active', t === 'core');
+  renderTerms();
+}
+function renderTerms() {
+  const list = applyOrder(DB.terms.filter(x => tmTier === 'all' || x.tier === 'core'), 'terms');
+  const good = DB.terms.filter(x => state.mastery[x.id] === 'good').length;
+  document.getElementById('tmStats').textContent = `已掌握 ${good} / ${DB.terms.length} ｜ 当前显示 ${list.length} 题${orderMap.terms ? '（已打乱）' : ''}（点击黄色记忆胶带可逐个揭开/贴回）`;
+  document.getElementById('termList').innerHTML = list.map(x => {
+    const dval = (state.drafts[x.id] || '').replace(/"/g, '&quot;');
+    const len = (state.drafts[x.id] || '').replace(/\s+/g, '').length;
+    return `<div class="q-item ${mClass(x.id)} ${tmMode==='full'?'full-mode':''}">
+      <div class="q-head">
+        <div class="q-title">
+          <span class="badge ${x.tier==='core'?'red':'gray'}">${x.tier==='core'?'核心':'补漏'}</span>
+          <span class="badge blue">${x.ref}</span>
+          ${x.term}
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${x.tip ? `<button class="btn sm" onclick="toggleCardTip(this)">💡 偷看口诀</button>` : ''}
+          <button class="btn sm" onclick="toggleCardTape(this)">🩹 揭/贴本题</button>
+        </div>
+      </div>
+      <div class="q-body">${x.html}</div>
+      <textarea class="write-box" placeholder="✍️ 默写完整定义（防 10 字零分红线）..." oninput="onDraft('${x.id}',this)">${dval}</textarea>
+      <div class="char-hint ${len>0?(len<10?'bad':'good'):''}" id="ch-${x.id}">${len===0?'':len<10?`⚠️ 当前 ${len} 字（<10 字红线！）`:`✅ 当前 ${len} 字`}</div>
+      ${x.tip ? `<div class="q-tip">💡 记忆提示：${x.tip}</div>` : ''}
+      <div class="q-foot"><span>名解 ${x.id}</span>${masteryBtns(x.id)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- QA (61) ----------
+function setQaMode(m) {
+  qaMode = m;
+  document.getElementById('qaModeCloze').classList.toggle('active', m === 'cloze');
+  document.getElementById('qaModeFull').classList.toggle('active', m === 'full');
+  renderQa();
+}
+function setQaFilter(f) {
+  qaFilter = f;
+  document.querySelectorAll('[data-qf]').forEach(b => b.classList.toggle('active', b.dataset.qf === f));
+  renderQa();
+}
+function renderQa() {
+  const ch = document.getElementById('qaChSel').value;
+  const kw = (document.getElementById('qaSearch').value || '').trim().toLowerCase();
+  const list = applyOrder(DB.qa.filter(x => {
+    if (qaFilter === 'pinned' && !x.pinned) return false;
+    if (qaFilter === 'hot' && !x.hot) return false;
+    if (qaFilter === 'weak' && state.mastery[x.id] === 'good') return false;
+    if (ch !== 'all' && x.ch !== ch) return false;
+    if (kw && !(x.title.toLowerCase().includes(kw) || x.qid.includes(kw) || x.bodyHtml.toLowerCase().includes(kw))) return false;
+    return true;
+  }), 'qa');
+  const good = DB.qa.filter(x => state.mastery[x.id] === 'good').length;
+  document.getElementById('qaStats').textContent = `已掌握 ${good} / ${DB.qa.length} ｜ 当前显示 ${list.length} 题${orderMap.qa ? '（已打乱）' : ''}（点击黄色记忆胶带可逐个揭开/贴回）`;
+  document.getElementById('qaList').innerHTML = list.length ? list.map(x => {
+    const dval = (state.drafts[x.id] || '').replace(/</g, '&lt;');
+    const len = (state.drafts[x.id] || '').replace(/\s+/g, '').length;
+    return `<div class="q-item ${mClass(x.id)} ${qaMode==='full'?'full-mode':''}">
+      <div class="q-head">
+        <div class="q-title">
+          ${x.pinned ? '<span class="badge red">🔥 老师点名</span>' : (x.hot ? '<span class="badge yellow">⭐ 重点</span>' : '<span class="badge gray">全量覆盖</span>')}
+          <span class="badge blue">${x.chLabel}</span>
+          ${x.title}
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${x.tip ? `<button class="btn sm" onclick="toggleCardTip(this)">💡 偷看提醒</button>` : ''}
+          <button class="btn sm" onclick="toggleCardTape(this)">🩹 揭/贴本题</button>
+        </div>
+      </div>
+      <div class="q-body">${x.bodyHtml}</div>
+      ${x.tip ? `<div class="q-tip">💡 提醒：${x.tip}</div>` : ''}
+      <textarea class="write-box" placeholder="✍️ 可先写出答题要点（<10字直接零分，务必写完整句）..." oninput="onDraft('${x.id}',this)">${dval}</textarea>
+      <div class="char-hint ${len>0?(len<10?'bad':'good'):''}" id="ch-${x.id}">${len===0?'':len<10?`⚠️ 当前 ${len} 字（<10 字红线！）`:`✅ 当前 ${len} 字`}</div>
+      <div class="q-foot"><span>习题 ${x.qid}</span>${masteryBtns(x.id)}</div>
+    </div>`;
+  }).join('') : '<div class="muted" style="text-align:center;padding:24px;">没有匹配的题目，换个筛选条件试试。</div>';
+}
+
+// ---------- APPS ----------
+function switchApp(tab) {
+  document.querySelectorAll('#appTabs .btn').forEach(b => b.classList.toggle('active', b.dataset.at === tab));
+  document.querySelectorAll('.app-pane').forEach(p => p.style.display = (p.id === 'app-pane-' + tab) ? '' : 'none');
+}
+function renderAppMastery() {
+  DB.apps.forEach(a => {
+    const el = document.getElementById('appMaster-' + a.id);
+    if (el) el.innerHTML = masteryBtns(a.id);
+  });
+}
+function toggleEl(id) {
+  const e = document.getElementById(id);
+  e.style.display = (e.style.display === 'none') ? '' : 'none';
+}
+function openAllCells(tblId) {
+  document.querySelectorAll(`#${tblId} .cell-hide`).forEach(td => td.classList.add('open'));
+}
+
+// 6-17 BCE
+const BCE_DATA = [
+  { name: '订单界面', ans: 'boundary' },
+  { name: '订单控制器', ans: 'controller' },
+  { name: '购物车', ans: 'entity' },
+  { name: '订单', ans: 'entity' },
+  { name: '支付中心', ans: 'controller' },
+  { name: '支付网关', ans: 'boundary' },
+];
+const bceSel = {};
+function render617() {
+  document.getElementById('bce617').innerHTML = BCE_DATA.map((d, i) => `
+    <div class="quiz-row"><b>${d.name}</b>
+      <div class="chip-group" style="margin:0;">
+        ${['boundary', 'controller', 'entity'].map(t =>
+          `<button class="chip ${bceSel[i]===t?'sel':''}" data-bce="${i}-${t}" onclick="bceSel[${i}]='${t}';render617()">${t==='boundary'?'边界类':(t==='controller'?'控制类':'实体类')}</button>`
+        ).join('')}
+      </div>
+    </div>`).join('');
+}
+function check617() {
+  let ok = 0;
+  BCE_DATA.forEach((d, i) => {
+    ['boundary', 'controller', 'entity'].forEach(t => {
+      const btn = document.querySelector(`[data-bce="${i}-${t}"]`);
+      btn.classList.remove('right', 'wrong', 'sel');
+      if (bceSel[i] === t) btn.classList.add(t === d.ans ? 'right' : 'wrong');
+    });
+    if (bceSel[i] === d.ans) ok++;
+  });
+  const fb = document.getElementById('fb617');
+  fb.className = 'feedback show ' + (ok === BCE_DATA.length ? 'ok' : 'err');
+  fb.textContent = ok === BCE_DATA.length ? '🎉 全部正确！' : `答对 ${ok}/${BCE_DATA.length}。界面/网关=边界类，调度逻辑=控制类，数据对象=实体类。`;
+}
+
+// 13-14
+const Y_OPTS = [-2, -1, 0, 1, 2, 50, 98, 99, 100, 101, 102];
+const Y_ANS = new Set([-1, 0, 1, 50, 99, 100, 101]);
+const ySel = new Set();
+function render1314() {
+  document.getElementById('chips1314').innerHTML = Y_OPTS.map(v =>
+    `<button class="chip ${ySel.has(v)?'sel':''}" data-y="${v}" onclick="ySel.has(${v})?ySel.delete(${v}):ySel.add(${v});render1314()">${v}</button>`
+  ).join('');
+}
+function check1314() {
+  let wrong = 0, hit = 0;
+  Y_OPTS.forEach(v => {
+    const b = document.querySelector(`[data-y="${v}"]`);
+    b.classList.remove('sel', 'right', 'wrong');
+    if (ySel.has(v) && Y_ANS.has(v)) { b.classList.add('right'); hit++; }
+    else if (ySel.has(v) && !Y_ANS.has(v)) { b.classList.add('wrong'); wrong++; }
+  });
+  const fb = document.getElementById('fb1314');
+  const ok = (hit === Y_ANS.size && wrong === 0);
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+  fb.textContent = ok ? '🎉 满分！-1/0/1/50/99/100/101 再配 x=false/true 共 14 例。' : `命中 ${hit}/7，误选 ${wrong} 个。`;
+}
+
+// 13-15
+function checkVG() {
+  const v = parseInt(document.getElementById('vgInput').value, 10);
+  const fb = document.getElementById('vgFb');
+  if (v === 4) { fb.style.color = 'var(--ok)'; fb.textContent = '✅ 正确！V(G) = 10 - 8 + 2 = 4'; }
+  else { fb.style.color = 'var(--danger)'; fb.textContent = '❌ 再算一遍：E=10, N=8 → E - N + 2 = ?'; }
+}
+
+// 9-5
+const Q95 = [
+  { name: '“收件人”“抄送”“主题”标签', ans: '静态' },
+  { name: '当前字体 10.5 / 按钮选中态', ans: '动态' },
+  { name: '收件人框 / 正文编辑区', ans: '输入' },
+  { name: '发送 / 保存 / 附件 / 加粗 B', ans: '命令' },
+];
+const sel95 = {};
+function render95() {
+  document.getElementById('quiz95').innerHTML = Q95.map((q, i) => `
+    <div class="quiz-row"><b>${q.name}</b>
+      <div class="chip-group" style="margin:0;">
+        ${['静态', '动态', '输入', '命令'].map(t =>
+          `<button class="chip ${sel95[i]===t?'sel':''}" data-q95="${i}-${t}" onclick="sel95[${i}]='${t}';render95()">${t}</button>`
+        ).join('')}
+      </div>
+    </div>`).join('');
+}
+function check95() {
+  let ok = 0;
+  Q95.forEach((q, i) => {
+    ['静态', '动态', '输入', '命令'].forEach(t => {
+      const b = document.querySelector(`[data-q95="${i}-${t}"]`);
+      b.classList.remove('sel', 'right', 'wrong');
+      if (sel95[i] === t) b.classList.add(t === q.ans ? 'right' : 'wrong');
+    });
+    if (sel95[i] === q.ans) ok++;
+  });
+  const fb = document.getElementById('fb95');
+  fb.className = 'feedback show ' + (ok === Q95.length ? 'ok' : 'err');
+  fb.textContent = ok === Q95.length ? '🎉 全部正确！' : `答对 ${ok}/${Q95.length}。`;
+}
+
+// 10-7
+const Q107 = [
+  { name: '软件系统 — 子系统', ans: '组合(实心菱形)' },
+  { name: '子系统 — 构件', ans: '聚合(空心菱形)' },
+  { name: '构件 — 设计类', ans: '聚合(空心菱形)' },
+  { name: '用户界面类 — 设计类', ans: '泛化(空心三角)' },
+];
+const sel107 = {};
+function render107() {
+  document.getElementById('quiz107').innerHTML = Q107.map((q, i) => `
+    <div class="quiz-row"><b>${q.name}</b>
+      <div class="chip-group" style="margin:0;">
+        ${['组合(实心菱形)', '聚合(空心菱形)', '泛化(空心三角)'].map(t =>
+          `<button class="chip ${sel107[i]===t?'sel':''}" data-q107="${i}-${t}" onclick="sel107[${i}]='${t}';render107()">${t}</button>`
+        ).join('')}
+      </div>
+    </div>`).join('');
+}
+function check107() {
+  let ok = 0;
+  Q107.forEach((q, i) => {
+    ['组合(实心菱形)', '聚合(空心菱形)', '泛化(空心三角)'].forEach(t => {
+      const b = document.querySelector(`[data-q107="${i}-${t}"]`);
+      b.classList.remove('sel', 'right', 'wrong');
+      if (sel107[i] === t) b.classList.add(t === q.ans ? 'right' : 'wrong');
+    });
+    if (sel107[i] === q.ans) ok++;
+  });
+  const fb = document.getElementById('fb107');
+  fb.className = 'feedback show ' + (ok === Q107.length ? 'ok' : 'err');
+  fb.textContent = ok === Q107.length ? '🎉 满分！菱形靠整体，空心三角指向父类设计类。' : `答对 ${ok}/${Q107.length}。`;
+}
+
+// ---------- REVIEW & CONFUSIONS ----------
+function renderReview() {
+  document.getElementById('confBody').innerHTML = DB.conf.map(c =>
+    `<tr><td class="left"><b>${c.title}</b></td><td class="left">${c.html}</td></tr>`
+  ).join('');
+
+  const items = [];
+  DB.fill.forEach(x => { if (['bad','mid'].includes(state.mastery[x.id])) items.push({ type: '填空', label: `${x.chLabel} ${x.ref}`, title: x.q, ans: x.answers.join('、'), id: x.id }); });
+  DB.terms.forEach(x => { if (['bad','mid'].includes(state.mastery[x.id])) items.push({ type: '名解', label: x.ref, title: x.term, ans: x.raw.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>'), id: x.id }); });
+  DB.qa.forEach(x => { if (['bad','mid'].includes(state.mastery[x.id])) items.push({ type: '问答', label: x.qid, title: x.title, ans: x.bodyHtml.replace(/class="cloze"/g,'class="cloze revealed"'), id: x.id }); });
+  DB.apps.forEach(x => { if (['bad','mid'].includes(state.mastery[x.id])) items.push({ type: '应用', label: x.qid, title: x.title, ans: '前往「应用与画图」标签页复练', id: x.id }); });
+
+  const sortedItems = applyOrder(items, 'review');
+  document.getElementById('wrongList').innerHTML = sortedItems.length ? sortedItems.map(x => `
+    <div class="q-item ${mClass(x.id)}">
+      <div class="q-head">
+        <div class="q-title"><span class="badge red">${x.type}</span><span class="badge blue">${x.label}</span>${x.title}</div>
+      </div>
+      <div class="q-body">${x.ans}</div>
+      <div class="q-foot"><span>已自动收录</span>${masteryBtns(x.id)}</div>
+    </div>`).join('') : '<div class="muted" style="padding:12px 0;">目前还没有标记为「模糊 / 没记住」的题目。刷题时点一下即可自动收入这里！</div>';
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '软件工程复习进度.json';
+  a.click();
+}
+function importProgress(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj && typeof obj === 'object') {
+        state = { mastery: obj.mastery || {}, drafts: obj.drafts || {} };
+        saveState();
+        renderDash(); renderFill(); renderTerms(); renderQa(); renderAppMastery(); renderReview();
+        alert('✅ 进度已导入！');
+      }
+    } catch (e) { alert('JSON 格式有误'); }
+  };
+  r.readAsText(f);
+}
+function resetProgress() {
+  if (!confirm('确定清空所有掌握度标记与草稿吗？')) return;
+  state = { mastery: {}, drafts: {} };
+  saveState();
+  renderDash(); renderFill(); renderTerms(); renderQa(); renderAppMastery(); renderReview();
+}
+
+renderDash();
+renderFill();
+renderTerms();
+renderQa();
+renderAppMastery();
+render617();
+render1314();
+render95();
+render107();
+renderReview();
+</script>
+</body>
+</html>
