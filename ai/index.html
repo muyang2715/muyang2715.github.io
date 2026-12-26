@@ -312,6 +312,27 @@
     margin-top: 6px; padding: 7px 10px; border-radius: 6px;
     background: var(--accent-soft); border: 1px dashed var(--accent); font-size: 12.8px;
   }
+  .rubric-box {
+    margin-top: 7px; padding: 8px 10px; border-radius: 7px;
+    background: var(--code-bg); border: 1px solid var(--border); font-size: 12.5px;
+  }
+  table.rtbl { width: 100%; border-collapse: collapse; font-size: 12.4px; margin: 6px 0; }
+  table.rtbl th, table.rtbl td {
+    border: 1px solid var(--border); padding: 5px 7px; text-align: left; vertical-align: top;
+  }
+  table.rtbl th { background: var(--code-bg); font-weight: 700; }
+  table.rtbl td.c, table.rtbl th.c { text-align: center; white-space: nowrap; }
+  .st-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 999px;
+    font-size: 11.2px; font-weight: 700; white-space: nowrap;
+  }
+  .st-full { background: var(--ok-soft); color: var(--ok); }
+  .st-partial { background: var(--warn-soft); color: var(--warn); }
+  .st-miss { background: var(--danger-soft); color: var(--danger); }
+  .formula-bar {
+    margin-top: 5px; padding: 5px 9px; border-radius: 6px;
+    background: var(--code-bg); font-size: 12.3px; font-family: ui-monospace, Menlo, monospace;
+  }
   .modal-mask {
     display: none; position: fixed; inset: 0; z-index: 200;
     background: rgba(0,0,0,0.52); align-items: center; justify-content: center; padding: 14px;
@@ -331,6 +352,36 @@
   .key-row { display: flex; gap: 6px; }
   .key-row input { flex: 1; }
 
+  /* Embedded Mind Map Tab */
+  .mm-card { padding: 12px 14px; }
+  .mm-card.mm-full {
+    position: fixed; inset: 0; z-index: 150; margin: 0; border-radius: 0;
+    display: flex; flex-direction: column; height: 100vh; background: var(--card);
+  }
+  .mm-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .mm-grp { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .mm-stage {
+    width: 100%; height: calc(100vh - 255px); min-height: 540px;
+    border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+    cursor: grab; background-color: var(--bg);
+    background-image: radial-gradient(rgba(148,163,184,0.22) 1.2px, transparent 1.2px);
+    background-size: 22px 22px; position: relative;
+  }
+  .mm-card.mm-full .mm-stage { flex: 1; height: auto; min-height: 0; }
+  .mm-stage.dragging { cursor: grabbing; }
+  .mm-stage svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .mm-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 7px; font-size: 12px; color: var(--muted);
+  }
+  .mm-node { cursor: pointer; }
+  .mm-node:hover rect.mm-box { filter: brightness(0.97) drop-shadow(0 2px 6px rgba(15,23,42,0.12)); }
+  .mm-dim { opacity: 0.22; }
+  .mm-match rect.mm-box { stroke: #ef4444 !important; stroke-width: 2.6px !important; }
+  .mm-pill { cursor: pointer; }
+  .btn.hot-on { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn.recite-on { background: var(--warn); border-color: var(--warn); color: #fff; }
+
   @media (max-width: 640px) {
     .topbar-inner { gap: 6px; }
     .brand { font-size: 15px; }
@@ -343,7 +394,7 @@
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">人工智能期末冲刺 · 全题型交互总站 <small>前四章逐页精读典藏版 · 共 161 题零遗漏</small></div>
+    <div class="brand">人工智能期末冲刺 · 全题型交互总站 <small>前四章精读典藏版 · 149 题 + 4 章思维导图</small></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn sm" id="btnAiCfg" onclick="openAiModal()"><span class="ai-dot" id="aiDot"></span>🤖 AI 批改设置</button>
       <button class="btn sm" onclick="resetAllProgress()">↺ 重置记录</button>
@@ -355,9 +406,10 @@
 <div class="nav-tabs" id="mainTabs">
   <button class="btn active" data-tab="overview" onclick="switchTab('overview')">总览 · A/B 抽卷</button>
   <button class="btn" data-tab="mcq" onclick="switchTab('mcq')">选填与判断 (115)</button>
-  <button class="btn" data-tab="terms" onclick="switchTab('terms')">名词解释 (24)</button>
+  <button class="btn" data-tab="terms" onclick="switchTab('terms')">名词解释 (12)</button>
   <button class="btn" data-tab="qa" onclick="switchTab('qa')">简答与对比 (12)</button>
   <button class="btn" data-tab="apps" onclick="switchTab('apps')">🔥 核心大题专题 (10)</button>
+  <button class="btn" data-tab="mindmap" onclick="switchTab('mindmap')">🧠 前四章思维导图 (4)</button>
   <button class="btn" data-tab="review" onclick="switchTab('review')">错题本 · 排雷 25 条</button>
 </div>
 
@@ -435,15 +487,18 @@
     </div>
   </div>
 
-  <!-- ================= TAB 2: TERMS (24) ================= -->
+  <!-- ================= TAB 2: TERMS (12 PURE MACRO CONCEPTS) ================= -->
   <div id="tab-terms" style="display:none;">
     <div class="card">
+      <div class="rule-banner" style="margin-top:0;border-left-color:var(--accent);background:var(--accent-soft);">
+        <b style="color:var(--accent);">紧贴老师口径：</b>名词解释严格只保留 <b>12 个宏观大概念</b>（4 个老师亲口点名 + 8 个整章级核心概念）；过细的算法公式/子概念/图形标准已全部归入「选填与判断 (115)」「核心大题专题 (10)」与「排雷 25 条」，不浪费你的背诵精力！
+      </div>
       <div class="toolbar">
         <button class="btn sm active" id="tmModeCloze" onclick="setTmMode('cloze')">高密挖空</button>
         <button class="btn sm" id="tmModeBlind" onclick="setTmMode('blind')">🔥 整段盲背</button>
         <button class="btn sm" id="tmModeFull" onclick="setTmMode('full')">全文背诵</button>
-        <button class="btn sm active" id="tmTierAll" onclick="setTmTier('all')">全部 24 题</button>
-        <button class="btn sm" id="tmTierCore" onclick="setTmTier('core')">🔥 前四章 + 老师点名 (15)</button>
+        <button class="btn sm active" id="tmTierAll" onclick="setTmTier('all')">全部 12 题</button>
+        <button class="btn sm" id="tmTierCore" onclick="setTmTier('core')">🔥 老师点名 + 核心 (8)</button>
         <button class="btn sm" onclick="revealAll('#termList', true)">全显/全翻</button>
         <button class="btn sm" onclick="revealAll('#termList', false)">全隐/全盖</button>
       </div>
@@ -803,8 +858,12 @@
       <div class="step-box" id="appAiBox" style="margin-top:14px;">
         <div class="step-title">
           <span id="appAiTitle">✍️ 本专题模拟作答 & 🤖 AI 语义阅卷</span>
-          <span class="muted">按语义与采分点宽容给分，同义表达不扣分</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="muted">100 分原子采分表 · 确定性精准计分</span>
+            <button class="btn sm" onclick="toggleEl('appRubricPreview')">📋 评分细则</button>
+          </div>
         </div>
+        <div id="appRubricPreview" class="rubric-box" style="display:none;margin-bottom:8px;"></div>
         <textarea class="write-box" id="appAiInput" style="min-height:84px;" oninput="saveAppDraft()" onkeydown="handleDraftKey(event,'app')"></textarea>
         <div class="write-actions">
           <span class="muted">快捷键 <code>Ctrl/Cmd + Enter</code> 提交批改</span>
@@ -814,6 +873,50 @@
           </div>
         </div>
         <div id="appAiResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 4.5: EMBEDDED CH 1-4 MIND MAPS ================= -->
+  <div id="tab-mindmap" style="display:none;">
+    <div class="card mm-card" id="mmCard">
+      <div class="mm-bar">
+        <div class="mm-grp" id="mmChTabs">
+          <button class="btn sm active" data-mm="ch1" onclick="mmSwitch('ch1')">🧠 第1章 绪论 (91)</button>
+          <button class="btn sm" data-mm="ch2" onclick="mmSwitch('ch2')">🧠 第2章 知识表示 (95)</button>
+          <button class="btn sm" data-mm="ch3" onclick="mmSwitch('ch3')">🧠 第3章 确定性推理 (91)</button>
+          <button class="btn sm" data-mm="ch4" onclick="mmSwitch('ch4')">🧠 第4章 不确定性推理 (81)</button>
+        </div>
+        <div class="mm-grp">
+          <button class="btn sm" onclick="mmExpandTo(1)">骨架(1级)</button>
+          <button class="btn sm" onclick="mmExpandTo(2)">中纲(2级)</button>
+          <button class="btn sm" onclick="mmExpandTo(3)">详尽(3级)</button>
+          <button class="btn sm" onclick="mmExpandTo(99)">全展</button>
+          <button class="btn sm" id="mmBtnRecite" onclick="mmToggleRecite()">🙈 遮挡叶子</button>
+          <button class="btn sm" id="mmBtnHot" onclick="mmToggleHot()">🔥 只亮考点</button>
+        </div>
+      </div>
+      <div class="mm-bar">
+        <div class="mm-grp">
+          <input type="search" id="mmSearch" placeholder="🔍 搜索导图知识点..." oninput="mmOnSearch()" style="padding:4px 9px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:12.5px;width:190px;">
+          <span class="muted" id="mmSearchCnt"></span>
+        </div>
+        <div class="mm-grp">
+          <button class="btn sm" onclick="mmZoomBy(1.18)">＋</button>
+          <button class="btn sm" onclick="mmZoomBy(0.84)">－</button>
+          <button class="btn sm" onclick="mmReset100()">100%</button>
+          <button class="btn sm" onclick="mmFitView()">🎯 全景适配</button>
+          <button class="btn sm" id="mmBtnFull" onclick="mmToggleFull()">⛶ 全屏查看</button>
+          <button class="btn sm" onclick="mmExportSvg()">🖼️ 导出 SVG</button>
+          <button class="btn sm" onclick="mmExportMd()">📥 导出 .md</button>
+        </div>
+      </div>
+      <div class="mm-stage" id="mmStage">
+        <svg id="mmSvg" xmlns="http://www.w3.org/2000/svg"><g id="mmViewport"></g></svg>
+      </div>
+      <div class="mm-foot">
+        <span id="mmStat">准备就绪</span>
+        <span>🔥 核心高频 · ⚠️ 易错排雷 · ✂️ 概率不考跳过 ｜ 触控板双指滑动/拖拽平移 · 捏合或按住⌘滚轮缩放 · 点击节点折展</span>
       </div>
     </div>
   </div>
@@ -875,13 +978,13 @@
       <button class="btn sm" onclick="closeAiModal()">✕ 关闭</button>
     </div>
     <div class="rule-banner" style="margin-top:0;border-left-color:var(--accent);background:var(--accent-soft);">
-      <b style="color:var(--accent);">说明：</b>API Key <b>仅保存在你本机浏览器 localStorage</b>，由页面直连你填写的模型接口（重置做题记录不会清空 Key）。批改按<b>「语义等价 + 采分点覆盖」</b>打分，允许同义词/换句式，绝不死抠字眼！
+      <b style="color:var(--accent);">说明：</b>API Key <b>绝不写入网页源码，仅保存在你本机浏览器 localStorage</b>（适合部署在 GitHub Pages 公开托管）。批改采用<b>「100 分原子采分点清单 + temperature=0 + 前端程序精确求和」</b>，同义表达稳拿满分、重复提交分差趋近 0！
     </div>
 
     <div class="form-row">
       <label for="aiPreset">快速选择服务商（自动填入地址与模型）</label>
       <select id="aiPreset" onchange="applyAiPreset()">
-        <option value="agnes">Agnes AI（已接入 · agnes-3.0-flash）</option>
+        <option value="agnes">Agnes AI（agnes-3.0-flash）</option>
         <option value="deepseek">DeepSeek（国内直连）</option>
         <option value="qwen">通义千问 / 阿里云百炼（国内直连）</option>
         <option value="zhipu">智谱 GLM（glm-4-flash 免费快）</option>
@@ -913,10 +1016,10 @@
     </div>
 
     <div class="form-row">
-      <label for="aiStrict">阅卷宽严档位</label>
+      <label for="aiStrict">阅卷宽严档位（决定部分命中给分比例与硬伤扣分值）</label>
       <select id="aiStrict">
-        <option value="exam">期末宽容语义阅卷（推荐：同义改写/换语序均给全分，严查概念硬伤）</option>
-        <option value="strict">严师冲刺高分模式（要求术语规范、要点齐全，轻微漏点即提醒）</option>
+        <option value="exam">期末宽容语义阅卷（推荐：full=100%，partial=60%，major硬伤-15，minor-5）</option>
+        <option value="strict">严师冲刺高分模式（要求术语规范完整：full=100%，partial=40%，major硬伤-20，minor-8）</option>
       </select>
     </div>
 
@@ -1066,35 +1169,101 @@ const MCQ_DATA = [
   { id:"f_11", cat:"填空变选择", type:"single", q:"【填空选词 · 第4章】C-F 模型中，CF(H,E) 取值范围为【 ___ 】；当两条规则均推得负可信度（同负）时，合成公式为【 ___ 】。", opts:["[0, 1]；CF1 + CF2 - CF1·CF2","[-1, 1]；CF1 + CF2 + CF1·CF2","[-1, 1]；CF1 + CF2 - CF1·CF2","[-1, 1]；(CF1+CF2)/(1-min)"], ans:[1], exp:"同正减乘积，同负加乘积，异号除以 (1 - min{|CF1|,|CF2|})！" }
 ];
 
-// ================= 24 TERMS (HIGH-DENSITY CLOZE) =================
+// ================= 12 PURE MACRO TERMS (ALIGNED WITH TEACHER'S EXAM INTENT) =================
 const TERMS_DATA = [
-  { id:"t1", core:true, tag:"🔥 老师点名", name:"机器学习（ML）", body:"研究如何使{计算机}具有类似人的{学习能力}，能从{外界环境}或{历史数据}中{自动获取知识}并不断{改善自身性能}的一门{学科}。" },
-  { id:"t2", core:true, tag:"🔥 老师点名", name:"机器感知", body:"使计算机具有类似人的{感知能力}，以{机器视觉}与{机器听觉}为主，将{外部刺激信号}转化为以{语言或符号}形式表达的{心理量}的过程（负责{信息输入}；人类外部信息 {80% 以上} 来自视觉、{10%} 来自听觉）。" },
-  { id:"t3", core:true, tag:"🔥 老师点名", name:"专家系统（ES）", body:"{费根鲍姆}定义：一种{智能计算机程序}，运用{知识和推理}来解决只有{人类专家}才能解决的复杂问题（公式：{专家系统 = 知识 + 推理}；结构特征：{知识库与推理机分离}；具备{透明性/解释功能}；水平可{达到甚至超过人类专家}）。" },
-  { id:"t4", core:true, tag:"🔥 老师点名", name:"计算机图形学（CG）", body:"利用计算机研究图形的{表示}、{生成}、{处理}和{显示}的{原理、方法和技术}的学科，本质是由{数据/参数}到{图形}的映射过程（三大核心：{建模}、{渲染}、{交互}）。" },
-  { id:"t5", core:true, tag:"第1章核心", name:"人工智能（AI）与人工智能学科", body:"人工智能是用{人工方法}在{计算机}上实现的{智能}；人工智能学科研究如何构造{智能机器}或{智能系统}，使其{模拟}、{延伸}、{扩展}人类智能（术语于 {1956 年} {达特茅斯会议} 正式提出；AI 之父 {麦卡锡}，AI 先驱 {图灵}）。" },
-  { id:"t6", core:true, tag:"第1章核心", name:"图灵测试与中文屋实验", body:"{1950 年}{图灵}提出：询问者{隔室}与{人和机器}对话，若{无法分辨谁是机器}，则认为机器有智能；{1980 年}{约翰·塞尔}提出{中文屋实验}，证明{即使通过图灵测试}也不能说明计算机{真正能思维/理解}。" },
-  { id:"t7", core:true, tag:"第2章核心", name:"知识与知识表示", body:"知识是对客观世界的{认识与经验}（把有关信息关联形成的{信息结构}），具{相对正确性}、{不确定性}、{可表示性与可利用性}；知识表示是将人类知识{形式化}或{模型化}，使其成为计算机可接受的{数据结构}（分{符号表示法}与{连接机制表示法}）。" },
-  { id:"t8", core:true, tag:"第2章核心", name:"产生式与产生式系统", body:"{1943 年} {Post} 提出，写作 {IF P THEN Q}，可表示{事实、规则或操作}及{不确定性}（区别于逻辑蕴含式）；产生式系统由{规则库}、{综合数据库（事实库/黑板）}和{控制系统（推理机）}三部分组成；最大缺点是{不能表达结构性知识}。" },
-  { id:"t9", core:true, tag:"第2章核心", name:"框架与语义网络", body:"框架（{1975 年} {明斯基}）由{框架名}、{槽（Slot）}和{侧面（Facet）}组成，具{结构性}、{继承性}、{自然性}（缺{严密形式推理体系}）；语义网络（{1968 年} {Quillian}）是{带标识的有向图}，结点表{概念/实例}，有向弧表{语义联系}（{ISA}、{AKO}、{part-of}，蕴含用 {ANTE/CONSE}）。" },
-  { id:"t10", core:true, tag:"第3章核心", name:"原子、文字、子句与空子句（NIL）", body:"不能再分的命题为{原子}；原子及其{否定}为{文字}；文字的{析取式}为{子句}（{单个文字}也是子句）；{不含任何文字}的子句为{空子句 NIL}，它是{永假的}、{不可满足的}。" },
-  { id:"t11", core:true, tag:"第3章核心", name:"Skolem 化与归结反演", body:"Skolem 化是消去{存在量词 ∃}：全称辖域外用{新个体常量}，全称辖域内用{Skolem 函数 f(x1,...,xk)}；归结反演（{1965 年}{鲁宾逊}）采用{反证法}，将 {F, ¬Q} 化子句集反复归结推出{空子句 NIL} 证得 {Q 为真}（求解问题加 {¬Q ∨ ANSWER} 推 {ANSWER(答案)}）。" },
-  { id:"t12", core:true, tag:"第4章核心", name:"不确定性推理", body:"从{不确定性的初始证据}出发，通过运用{不确定性的知识}，最终推出具有一定程度不确定性但{合理或近乎合理结论}的思维过程；知识的不确定性强度称{静态强度}，证据的称{动态强度}；匹配算法算{相似程度}，{阈值}指相似限度。" },
-  { id:"t13", core:true, tag:"第4章核心", name:"可信度（C-F 模型）", body:"{1975 年}{肖特里菲}提出（用于 {MYCIN}）：根据经验对事物为真的相信程度；静态 {CF(H,E)} 与动态 {CF(E)} 取值范围为 {[-1, 1]}；组合证据 AND 取 {min}、OR 取 {max}；传递公式 {CF(H) = CF(H,E)·max(0, CF(E))}（{CF(E) ≤ 0} 时结果为 {0}）。" },
-  { id:"t14", core:true, tag:"第4章核心", name:"D-S 证据理论（信任函数与似然函数）", body:"由 {Dempster} 与 {Shafer} 发展；n 个互斥元素有 {2^n} 个子集；基本概率分配 {M(A)} 满足 {M(∅)=0} 且 {和为 1}（单元素之和可 {小于 1}）；{信任函数 Bel(A)} 是 A 为真的总信任度（{下限}），{似然函数 Pl(A)=1-Bel(¬A)} 是 A 非假的信任度（{上限/不可驳斥函数}），恒有 {Bel(A) ≤ Pl(A)}；组合用{正交和}（{K=1} 矛盾）。" },
-  { id:"t15", core:true, tag:"第4章核心", name:"模糊集合、隶属度与模糊决策", body:"{1965 年}{Zadeh（扎德）}提出：给论域每个元素赋予 {[0, 1]} 间的实数称为{隶属度}，全体构成{隶属函数}；推理用{最大-最小合成}；将模糊向量转为确定值的过程称{模糊决策（解模糊/清晰化）}，三大方法为{最大隶属度法}、{加权平均判决法}、{中位数法}。" },
-  { id:"t16", core:false, tag:"第5章核心", name:"状态空间与 A* 算法", body:"状态空间是四元组 {(S, O, S0, G)}（{状态集、操作集、初始状态、目标状态}）；启发式搜索用估价函数 {f(n)=g(n)+h(n)} 排序 {open 表}；当满足 {h(n) ≤ h*(n)}（{可采纳性}）时为 A* 算法，保证找到{最优解}（另具{单调性}、{信息性}）。" },
-  { id:"t17", core:false, tag:"第6-7章", name:"遗传算法（GA）与群智能（PSO/ACO）", body:"GA（{1975 Holland}）模拟{生物进化}，核心算子为{选择}、{交叉}、{变异}；群智能模拟{群体协作}，PSO（{鸟群觅食}）跟踪{个体极值 pbest} 与 {全局极值 gbest}，ACO（{蚁群}）依赖{信息素正反馈}。" },
-  { id:"t18", core:false, tag:"第8章核心", name:"人工神经网络（ANN）与 CNN", body:"ANN 模拟人脑神经系统，运用大量简单处理单元构成人工网络，具{广泛连接}、{并行分布式存储与处理}、{自适应学习}特点（{隐式}知识表示）；CNN 受{感受野}启发，核心机制为{局部连接}、{权值共享}、{多卷积核}、{池化}。" },
-  { id:"t19", core:false, tag:"第9章核心", name:"深度学习（DL）", body:"源于{多隐层人工神经网络}，实质是通过构建{多隐层机器学习模型}和{海量训练数据}，自动学习更有用的{高层特征}以提升分类/预测准确性（核心精髓：{深度模型是手段}，{特征学习是目的}）。" },
-  { id:"t20", core:false, tag:"第9章", name:"数据挖掘（DM）与知识发现（KDD）", body:"从{海量数据库}中发现有意义的{隐含模式/知识}的过程；KDD 与 DM 本质含义{相同}（DM 常看作 KDD 核心步骤），标准四阶段：{数据预处理} → {建模} → {模型评估} → {模型应用}。" },
-  { id:"t21", core:false, tag:"第11章", name:"自然语言理解（NLU）", body:"微观上是从{自然语言}到{机器内部表示}的映射；宏观上是使机器执行{问答}、{摘要}、{释义}、{翻译}等功能；分析的四个层次：{词法}、{句法}、{语义}、{语用}。" },
-  { id:"t22", core:false, tag:"第13章", name:"模式、模式类与模式识别", body:"模式是{刻画对象类属特征的信息模型}；模式类是{具有共同特性模式的集合}；模式识别是{判定待识模式所属类别的过程}，三大方法：{统计模式识别}、{结构模式识别}、{神经网络模式识别}。" },
-  { id:"t23", core:false, tag:"第18-19章", name:"智能机器人与智能操作系统", body:"机器人三代：{程序控制} → {自适应} → {智能机器人}；路径规划分{寻空间}与{寻路径}；体系结构三层：{反应层}、{执行层}、{思考层}；智能操作系统三大特点：{并行性}、{分布性}、{智能性}。" },
-  { id:"t24", core:false, tag:"图形学", name:"计算机图形标准与光栅显示参数", body:"图形标准：{CGI}（设备接口）、{CGM}（元文件）、{GKS}（{1977 年} ISO 首个{二维}标准）、{PHIGS}（{三维}标准）；CRT 两种扫描：{随机扫描}与{光栅扫描}；光栅显示参数：{像素}、{分辨率}、{灰度等级}、{帧存储器}。" }
+  { id:"t1", core:true, tag:"🔥 老师点名", name:"机器学习（ML）",
+    body:"研究如何使{计算机}具有类似人的{学习能力}，能从{外界环境}或{历史数据}中{自动获取知识}并不断{改善自身性能}的一门{学科}。",
+    rubric:[
+      { id:"P1", w:25, desc:"核心目标：研究如何使计算机具有类似人的学习能力" },
+      { id:"P2", w:25, desc:"知识来源：能从外界环境或历史数据中获取（仅提其一给 partial，两者皆提或概括环境与历史经验给 full）" },
+      { id:"P3", w:25, desc:"核心动作：自动获取知识（或自主学习知识/规律）" },
+      { id:"P4", w:25, desc:"最终效果：不断改善自身性能（持续改进/自我更新/性能提升）" }
+    ]},
+  { id:"t2", core:true, tag:"🔥 老师点名", name:"机器感知",
+    body:"使计算机具有类似人的{感知能力}，以{机器视觉}与{机器听觉}为主，将{外部刺激信号}转化为以{语言或符号}形式表达的{心理量}的过程。",
+    rubric:[
+      { id:"P1", w:20, desc:"核心定位：使计算机具有类似人的感知能力（承担信息输入功能）" },
+      { id:"P2", w:25, desc:"主要形式：以机器视觉和机器听觉为主（只写其一给 partial，两者都写给 full）" },
+      { id:"P3", w:30, desc:"转化本质：将外部刺激信号转化为心理量" },
+      { id:"P4", w:25, desc:"表达形式：以语言或符号（机器可理解形式）表达（答出语言或符号任一给 partial，兼顾或语义完整给 full）" }
+    ]},
+  { id:"t3", core:true, tag:"🔥 老师点名", name:"专家系统（ES）",
+    body:"一种{智能计算机程序}，运用{知识和推理}来解决只有{人类专家}才能解决的复杂问题（{专家系统 = 知识 + 推理}，{知识库与推理机相分离}，具备{透明性/解释功能}）。",
+    rubric:[
+      { id:"P1", w:20, desc:"系统本质：是一种智能计算机程序（或智能软件系统）" },
+      { id:"P2", w:30, desc:"核心机制：运用知识和推理求解问题（专家系统 = 知识 + 推理）" },
+      { id:"P3", w:25, desc:"能力定位：解决只有人类专家才能解决的复杂专门问题（水平可达甚至超过人类专家）" },
+      { id:"P4", w:25, desc:"结构特征：知识库与推理机相分离（或明确提及透明性/解释功能，写到分离即给 full，仅写解释给 partial）" }
+    ]},
+  { id:"t4", core:true, tag:"🔥 老师点名", name:"计算机图形学（CG）",
+    body:"利用计算机研究图形的{表示}、{生成}、{处理}和{显示}的{原理、方法和技术}的学科，本质是由{数据/参数}到{图形}的映射过程。",
+    rubric:[
+      { id:"P1", w:20, desc:"学科主体：利用计算机研究图形相关原理、方法和技术的学科" },
+      { id:"P2", w:45, desc:"四大核心环节：图形的表示、生成、处理和显示（答全 4 项给 full，答出 2–3 项给 partial，≤1 项给 miss）" },
+      { id:"P3", w:35, desc:"映射本质：由数据或参数（抽象模型）到图形的映射过程" }
+    ]},
+  { id:"t5", core:true, tag:"第1章宏观", name:"人工智能（AI）与人工智能学科",
+    body:"人工智能是用{人工方法}在{计算机}上实现的{智能}；人工智能学科研究如何构造{智能机器}或{智能系统}，使其{模拟}、{延伸}、{扩展}人类智能的学科。",
+    rubric:[
+      { id:"P1", w:35, desc:"人工智能定义：用人工方法在计算机上实现的智能" },
+      { id:"P2", w:35, desc:"AI 学科研究对象：研究如何构造智能机器或智能系统" },
+      { id:"P3", w:30, desc:"核心功能三动词：模拟、延伸、扩展人类智能（答全 3 词或等价覆盖给 full，仅答 1–2 词给 partial）" }
+    ]},
+  { id:"t6", core:true, tag:"第1章宏观", name:"图灵测试",
+    body:"{1950 年}{图灵}提出的机器智能判别方法：询问者{隔室}同时与{人和机器}进行问答对话，若{无法分辨谁是机器}，则认为该机器具有智能。",
+    rubric:[
+      { id:"P1", w:20, desc:"提出者与年份：1950 年由图灵提出（漏年份但写明图灵提出给 partial）" },
+      { id:"P2", w:25, desc:"测试环境：询问者隔室（看不见对方）与被测对象隔离" },
+      { id:"P3", w:25, desc:"测试方式：同时与人和机器进行自然语言问答对话" },
+      { id:"P4", w:30, desc:"判定标准：若询问者分辨不出哪一个是机器，则认为该机器具有智能" }
+    ]},
+  { id:"t7", core:true, tag:"第2章宏观", name:"知识表示",
+    body:"将人类知识{形式化}或{模型化}，使其成为计算机可接受和处理的{数据结构}的过程，主要分为{符号表示法}与{连接机制表示法}两大类。",
+    rubric:[
+      { id:"P1", w:35, desc:"核心手段：将人类知识形式化或模型化" },
+      { id:"P2", w:35, desc:"表示目标：使其成为计算机可接受、存储和处理的内部数据结构" },
+      { id:"P3", w:30, desc:"两大分类：符号表示法与连接机制（神经网络）表示法（答其一给 partial，两者皆答给 full）" }
+    ]},
+  { id:"t8", core:true, tag:"第4章宏观", name:"不确定性推理",
+    body:"从{不确定性的初始证据}出发，通过运用{不确定性的知识}，最终推出具有一定程度不确定性但{合理或近乎合理结论}的思维过程。",
+    rubric:[
+      { id:"P1", w:35, desc:"推理起点：从不确定性的初始证据（事实）出发" },
+      { id:"P2", w:30, desc:"推理依据：运用不确定性的领域知识（规则）" },
+      { id:"P3", w:35, desc:"推理结果：推出具有一定程度不确定性、但合理或近乎合理结论的思维/推理过程" }
+    ]},
+  { id:"t9", core:false, tag:"第2章宏观", name:"产生式系统",
+    body:"以产生式（{IF P THEN Q}）作为基本知识表示单元的智能系统，由{规则库}、{综合数据库（事实库/黑板）}和{控制系统（推理机）}三部分组成。",
+    rubric:[
+      { id:"P1", w:30, desc:"基本表示形式：以产生式规则（IF P THEN Q / 条件-结论）表示领域知识" },
+      { id:"P2", w:25, desc:"组成①：规则库（存放产生式规则集合）" },
+      { id:"P3", w:25, desc:"组成②：综合数据库（事实库/黑板，存放事实与中间结果）" },
+      { id:"P4", w:20, desc:"组成③：控制系统（推理机，负责匹配、冲突消解与执行）" }
+    ]},
+  { id:"t10", core:false, tag:"第9章宏观", name:"深度学习（DL）",
+    body:"源于{多隐层人工神经网络}，实质是通过构建{多隐层机器学习模型}和{海量训练数据}，自动学习更有用的{高层特征}以提升性能（{深度模型是手段}，{特征学习是目的}）。",
+    rubric:[
+      { id:"P1", w:25, desc:"起源：源于多隐层人工神经网络" },
+      { id:"P2", w:25, desc:"核心依托：多隐层机器学习模型 + 海量训练数据（只提其一给 partial）" },
+      { id:"P3", w:25, desc:"核心功能：自动学习更有用的高层特征以提升分类/预测性能" },
+      { id:"P4", w:25, desc:"核心精髓：深度模型是手段，特征学习是目的" }
+    ]},
+  { id:"t11", core:false, tag:"第11章宏观", name:"自然语言理解（NLU）",
+    body:"微观上是从{自然语言}到{机器内部表示}的映射；宏观上是使机器执行{问答}、{摘要}、{释义}、{翻译}等功能（含{词法}、{句法}、{语义}、{语用}四层次）。",
+    rubric:[
+      { id:"P1", w:35, desc:"微观定义：从自然语言到计算机/机器内部表示的映射" },
+      { id:"P2", w:35, desc:"宏观功能：使机器执行问答、摘要、释义、翻译等功能（答出 3–4 项给 full，1–2 项给 partial）" },
+      { id:"P3", w:30, desc:"四个分析层次：词法、句法、语义、语用（4 项全对给 full，2–3 项给 partial）" }
+    ]},
+  { id:"t12", core:false, tag:"第13章宏观", name:"模式识别",
+    body:"判定{待识模式所属类别}的过程；其中，模式是{刻画对象类属特征的信息模型}，模式类是{具有共同特性模式的集合}。",
+    rubric:[
+      { id:"P1", w:40, desc:"模式识别定义：判定待识模式所属类别的过程" },
+      { id:"P2", w:30, desc:"模式定义：刻画对象类属特征的信息模型" },
+      { id:"P3", w:30, desc:"模式类定义：具有共同特性模式的集合" }
+    ]}
 ];
 
-// ================= 12 SHORT QA (HIGH-DENSITY CLOZE) =================
+// ================= 12 SHORT QA (HIGH-DENSITY CLOZE + STRICT 100-PT RUBRICS) =================
 const QA_DATA = [
   { id:"q1", badge:"red", tag:"🔥 老师点名必考", title:"1. 图形（Graphics）与图像（Image）的区别（四维对比）",
     body:`<ul>
@@ -1102,7 +1271,13 @@ const QA_DATA = [
       <li><b>② {处理方法}：</b>图形涉及{几何变换}、{裁剪}、{隐藏线消除（消隐）}、{纹理生成与渲染}；图像涉及{图像变换（小波）}、{增强}、{滤波去噪}、{分割}、{理解与识别}。</li>
       <li><b>③ {理论基础}：</b>图形基于{仿射与透视变换}、{计算几何}、{解析/样条几何}；图像基于{信号与图像处理}、{概率统计}。</li>
       <li><b>④ {主要用途}：</b>图形用于{CAD}、{动画/游戏}、{艺术/VR}；图像用于{遥感}、{医学}、{工业检测}、{航空航天/军事防御}。</li>
-    </ul>`, tip:"口诀：来、方、理、用（每维图形 vs 图像逐项对答）。" },
+    </ul>`, tip:"口诀：来、方、理、用（每维图形 vs 图像逐项对答）。",
+    rubric:[
+      { id:"P1", w:25, desc:"① 数据来源对比：图形源于主观/虚拟世界（计算机构造），图像源于客观真实世界（采集设备获取）（只答一边给 partial）" },
+      { id:"P2", w:25, desc:"② 处理方法对比：图形为几何变换/裁剪/消隐/纹理渲染，图像为变换(小波)/增强/滤波去噪/分割/识别（只答一边或各仅 1 词给 partial）" },
+      { id:"P3", w:25, desc:"③ 理论基础对比：图形基于仿射透视变换/计算几何/解析几何，图像基于信号与图像处理/概率统计（只答一边给 partial）" },
+      { id:"P4", w:25, desc:"④ 主要用途对比：图形用于 CAD/动画/游戏/艺术/VR，图像用于遥感/医学/工业检测/航空航天（只答一边给 partial）" }
+    ]},
   { id:"q2", badge:"red", tag:"🔥 老师点名必考", title:"2. 计算机图形学、计算机视觉、图像处理、模式识别四者关系",
     body:`<ul>
       <li><b>计算机图形学（CG）：</b>{数据/抽象语义} → {图形}（从参数模型生成画面）。</li>
@@ -1110,66 +1285,135 @@ const QA_DATA = [
       <li><b>图像处理（IP）：</b>{图像} → {图像}（只改善{视觉效果}，与{语义理解}无关）。</li>
       <li><b>模式识别（PR）：</b>图形学的{逆操作}，从图像提取{数据、模型或特征}并判定{所属类别}。</li>
       <li><b>发展趋势：</b>四者结合日益紧密、{相互渗透}。</li>
-    </ul>`, tip:"图形学造出来，视觉/模式识别认出来，图像处理修图。" },
+    </ul>`, tip:"图形学造出来，视觉/模式识别认出来，图像处理修图。",
+    rubric:[
+      { id:"P1", w:20, desc:"计算机图形学（CG）：从数据/参数/抽象语义 → 图形的生成映射" },
+      { id:"P2", w:30, desc:"计算机视觉（CV）：从图像 → 数字/符号/语义理解，指出与图形学方向相反（及三学科综合）" },
+      { id:"P3", w:20, desc:"图像处理（IP）：从图像 → 图像（仅做增强/去噪改善视觉效果，不涉及语义理解）" },
+      { id:"P4", w:20, desc:"模式识别（PR）：图形学的逆操作，从图像/模式提取特征并判定类别" },
+      { id:"P5", w:10, desc:"总体联系：四学科结合日益紧密、相互渗透" }
+    ]},
   { id:"q3", badge:"red", tag:"第2章重中之重", title:"3. 比较四大知识表示法（谓词、产生式、框架、语义网络）的优缺点",
     body:`<ul>
       <li><b>一阶谓词逻辑：</b>优 = {自然}、{精确}、{严密}、{易实现}；缺 = {不能表不确定知识}、{组合爆炸}、{效率低}。</li>
       <li><b>产生式（{1943 Post}）：</b>优 = {自然}、{模块性}、{有效}、{清晰}；缺 = {效率不高}、{不能表达结构性知识}。</li>
       <li><b>框架（{1975 明斯基}）：</b>优 = {结构性}、{继承性}、{自然性}；缺 = {缺乏严密形式推理体系}。</li>
       <li><b>语义网络（{1968 Quillian}）：</b>优 = {结构性}、{联想性}、{自然性}；缺 = {非严格性}、{处理复杂}。</li>
-    </ul>`, tip:"重点死记各自的“致命缺点”与提出人/年份！" },
+    </ul>`, tip:"重点死记各自的“致命缺点”与提出人/年份！",
+    rubric:[
+      { id:"P1", w:25, desc:"一阶谓词优缺点：优(自然/精确/严密/易实现)，缺(不能表不确定知识、组合爆炸、效率低)（缺优或缺缺给 partial）" },
+      { id:"P2", w:25, desc:"产生式优缺点：优(自然/模块性/有效/清晰)，缺(效率不高、不能表达结构性知识)（漏“不能表结构性知识”最高给 partial）" },
+      { id:"P3", w:25, desc:"框架优缺点：优(结构性/继承性/自然性)，缺(缺乏严密形式推理体系)（缺优或缺缺给 partial）" },
+      { id:"P4", w:25, desc:"语义网络优缺点：优(结构性/联想性/自然性)，缺(非严格性、处理复杂)（缺优或缺缺给 partial）" }
+    ]},
   { id:"q4", badge:"red", tag:"第2章重中之重", title:"4. 产生式与谓词逻辑“蕴含式”的两点核心区别",
     body:`<ul>
       <li><b>① {语义范围不同}：</b>蕴含式只表{逻辑因果}；产生式右部除逻辑结论外，还可包含{操作}、{规则}、{变换}、{算子}（如“炉温超限则关闭风门”）。</li>
       <li><b>② {精确度与匹配不同}：</b>蕴含式只能表{精确知识}且要求{精确匹配}；产生式还可表{不精确知识}并支持{不精确（模糊）匹配}。</li>
-    </ul>`, tip:"一句话锚点：产生式 ≠ 逻辑蕴含式（语义更广 + 可不精确匹配）。" },
+    </ul>`, tip:"一句话锚点：产生式 ≠ 逻辑蕴含式（语义更广 + 可不精确匹配）。",
+    rubric:[
+      { id:"P1", w:25, desc:"语义范围（蕴含式侧）：明确蕴含式仅表达严格的逻辑蕴含/因果结论" },
+      { id:"P2", w:25, desc:"语义范围（产生式侧）：产生式右部除结论外还可表示操作、动作、规则、变换或算子" },
+      { id:"P3", w:25, desc:"知识精确度区别：蕴含式只能表示精确知识，产生式还可表示不确定/不精确知识" },
+      { id:"P4", w:25, desc:"匹配方式区别：蕴含式只支持精确匹配，产生式支持不精确（模糊）匹配" }
+    ]},
   { id:"q5", badge:"red", tag:"第3章重中之重", title:"5. 正向、逆向、混合与双向推理的特点及优缺点",
     body:`<ul>
       <li><b>正向推理（{事实驱动}）：</b>从{已知事实} → {结论}；优 = {简单易实现}，缺 = {目的性不强}、{效率低}。</li>
       <li><b>逆向推理（{目标驱动}）：</b>从{假设目标} → {找证据}；优 = {目的性强}、{利于向用户解释}，缺 = {起始目标选择盲目}、{实现比正向更复杂}。</li>
       <li><b>混合推理：</b>正反向{先后交替}（{先正后逆} 或 {先逆后正}）。</li>
       <li><b>双向推理：</b>正逆向{同时进行}并在中间某步“{碰头}”。</li>
-    </ul>`, tip:"混合是先后交替，双向是同时碰头；逆向更复杂！" },
+    </ul>`, tip:"混合是先后交替，双向是同时碰头；逆向更复杂！",
+    rubric:[
+      { id:"P1", w:25, desc:"正向推理：事实驱动（已知事实→结论）；优(简单易实现)，缺(目的性不强/效率低)" },
+      { id:"P2", w:30, desc:"逆向推理：目标驱动（假设目标→找证据）；优(目的性强/利于解释)，缺(起始目标盲目/实现比正向更复杂)" },
+      { id:"P3", w:20, desc:"混合推理：正向与逆向先后交替进行（先正后逆或先逆后正）" },
+      { id:"P4", w:25, desc:"双向推理：正向与逆向同时进行，直到在中间某步“碰头”" }
+    ]},
   { id:"q6", badge:"red", tag:"第3章重中之重", title:"6. 归结原理中定理 3.3、推论 1 与推论 2 的区别，以及归结证明与求解的异同",
     body:`<ul>
       <li><b>定理 3.3：</b>归结式 C12 是亲本 C1、C2 的{逻辑结论}。</li>
       <li><b>推论 1（{代替}）vs 推论 2（{加入}）：</b>代替仅{单向充分}（{S1 不可满足 ⇒ S 不可满足}）；加入是{充要等价}（{S1 不可满足 ⇔ S 不可满足}），故归结式必须{并入子句集}、{不能删除亲本}。</li>
       <li><b>证明定理 vs 求解问题：</b>证明将 {¬Q} 并入子句集，归结推出{空子句 NIL}；求解将 {¬Q ∨ ANSWER} 并入子句集，归结推出仅含 {ANSWER(答案)} 的子句。</li>
-    </ul>`, tip:"第 3 章理论必背！推论 1 单向，推论 2 双向充要。" },
+    </ul>`, tip:"第 3 章理论必背！推论 1 单向，推论 2 双向充要。",
+    rubric:[
+      { id:"P1", w:20, desc:"定理 3.3：归结式 C12 是亲本子句 C1、C2 的逻辑结论" },
+      { id:"P2", w:20, desc:"推论 1（代替）：用归结式代替亲本仅是单向充分条件（S1 不可满足 ⇒ S 不可满足）" },
+      { id:"P3", w:20, desc:"推论 2（加入）：将归结式并入子句集是充要等价（S1 不可满足 ⇔ S 不可满足），因此必须并入不能删亲本" },
+      { id:"P4", w:20, desc:"归结证明定理：将结论否定 ¬Q 并入子句集，最终归结推出空子句 NIL" },
+      { id:"P5", w:20, desc:"归结求解问题：将 ¬Q ∨ ANSWER 并入子句集，最终归结推出仅含 ANSWER(答案) 的子句" }
+    ]},
   { id:"q7", badge:"red", tag:"第4章重中之重", title:"7. 不确定性推理需要解决的 5 大基本问题 & 不确定性量度的 4 项要求",
     body:`<ul>
       <li><b>5 大基本问题：</b>① {不确定性的表示与量度}（知识{静态强度}、证据{动态强度}）；② {不确定性匹配算法及阈值选择}；③ {组合证据不确定性算法}；④ {不确定性的传递算法}；⑤ {结论不确定性的合成}。</li>
       <li><b>量度 4 要求：</b>① {能充分表达不确定性的程度}；② {取值范围便于领域专家估计}；③ {便于传递计算且不越界}；④ {具有直观语义和理论依据}。</li>
-    </ul>`, tip:"第 4 章 4.1 节总纲，5 问题 + 4 要求缺一不可。" },
+    </ul>`, tip:"第 4 章 4.1 节总纲，5 问题 + 4 要求缺一不可。",
+    rubric:[
+      { id:"P1", w:18, desc:"问题①：不确定性的表示与量度（含知识静态强度与证据动态强度）" },
+      { id:"P2", w:14, desc:"问题②：不确定性匹配算法及阈值选择" },
+      { id:"P3", w:14, desc:"问题③：组合证据不确定性的计算（算法）" },
+      { id:"P4", w:14, desc:"问题④：不确定性的传递算法" },
+      { id:"P5", w:15, desc:"问题⑤：结论不确定性的合成算法" },
+      { id:"P6", w:25, desc:"量度 4 项要求：充分表达程度、便于专家估计、便于传递不越界、具直观语义与理论依据（答 3–4 项 full，1–2 项 partial）" }
+    ]},
   { id:"q8", badge:"red", tag:"第4章重中之重", title:"8. 比较 C-F 可信度模型、D-S 证据理论与模糊推理的核心机制",
     body:`<ul>
       <li><b>C-F 模型（{1975 肖特里菲}，{MYCIN}）：</b>静态 CF(H,E) 与动态 CF(E) ∈ {[-1, 1]}；AND 取 {min}、OR 取 {max}；传递 {CF(H)=CF(H,E)·max(0,CF(E))}；结论合成区分{同非负}、{同负（中间加号）}、{异号}。</li>
       <li><b>D-S 证据理论（{Dempster-Shafer}）：</b>用样本空间子集的基本概率分配函数 {M(A)} 导出信任区间 {[Bel(A), Pl(A)]}（下限 {Bel} 为真、上限 {Pl=1-Bel(¬A)} 非假），用{正交和}组合证据（{K=1} 矛盾无解）。</li>
       <li><b>模糊推理（{1965 扎德}，{1974 Mamdani}）：</b>用隶属度 {[0, 1]} 刻画模糊概念，多规则取{并集 max}，经{最大-最小合成}得模糊向量，再经{最大隶属度/加权平均/中位数法}清晰化。</li>
-    </ul>`, tip:"一题贯通第 4 章非概率三大核心模型！" },
+    </ul>`, tip:"一题贯通第 4 章非概率三大核心模型！",
+    rubric:[
+      { id:"P1", w:18, desc:"C-F 模型表示与组合：[-1, 1] 范围，AND 取 min、OR 取 max（1975 肖特里菲 / MYCIN）" },
+      { id:"P2", w:17, desc:"C-F 传递与合成：传递 CF(H)=CF(H,E)·max(0,CF(E))，结论合成区分同非负/同负(加号)/异号" },
+      { id:"P3", w:18, desc:"D-S 信任区间：由子集基本概率分配 M(A) 导出信任函数 Bel(A)（下限为真）与似然函数 Pl(A)=1-Bel(¬A)（上限非假）" },
+      { id:"P4", w:17, desc:"D-S 组合机制：用正交和组合多源证据，冲突系数 K=1 时矛盾无解" },
+      { id:"P5", w:15, desc:"模糊推理表示与合成：隶属度 [0,1]，多规则取并 max，经最大-最小合成得模糊向量" },
+      { id:"P6", w:15, desc:"模糊清晰化（解模糊）：通过最大隶属度法、加权平均判决法或中位数法转为确定值" }
+    ]},
   { id:"q9", badge:"blue", tag:"第1章高频", title:"9. 比较逻辑思维、形象思维与顿悟思维的特点",
     body:`<ul>
       <li><b>逻辑思维（{抽象思维}）：</b>依靠{逻辑推理}、处理方式为{串行}、{容易形式化}、{严密可靠}。</li>
       <li><b>形象思维（{直感思维}）：</b>依据{直觉/形象}、处理方式为{并行协同式}、{形式化困难}、{信息变形或缺少仍可得较满意结果}。</li>
       <li><b>顿悟思维（{灵感思维}）：</b>{不定期突发}、{非线性独创与模糊}、穿插于前两者之间。</li>
-    </ul>`, tip:"第 1 章极高频对比，串行 vs 并行协同 vs 突发非线性。" },
+    </ul>`, tip:"第 1 章极高频对比，串行 vs 并行协同 vs 突发非线性。",
+    rubric:[
+      { id:"P1", w:30, desc:"逻辑思维（抽象思维）：依靠逻辑、串行处理、容易形式化、严密可靠（答出 3 项及以上 full，1–2 项 partial）" },
+      { id:"P2", w:40, desc:"形象思维（直感思维）：依据直觉、并行协同式、形式化困难、信息变形/残缺仍可得较满意结果（答出 3–4 项 full，1–2 项 partial）" },
+      { id:"P3", w:30, desc:"顿悟思维（灵感思维）：不定期突发、非线性独创、模糊性，穿插于前两者之间（答出 2 项以上 full，1 项 partial）" }
+    ]},
   { id:"q10", badge:"blue", tag:"第1章经典", title:"10. 图灵测试与塞尔“中文屋思考实验”的核心辨析",
     body:`<ul>
       <li><b>图灵测试（{1950 年}）：</b>询问者{隔室对话}，从{外部问答行为}判断机器是否具备智能（{无法分辨谁是机器}即认为有智能）。</li>
       <li><b>中文屋实验（{1980 年} {约翰·塞尔}）：</b>不懂汉字的人仅按{英文规则手册}匹配传出汉字卡片，{外表似懂实则不懂}。</li>
       <li><b>核心结论：</b>证明{即使通过图灵测试，也不能说明计算机真正理解或能思维}（纯符号匹配 ≠ 语义理解）。</li>
-    </ul>`, tip:"单选/判断/简答通吃。" },
+    </ul>`, tip:"单选/判断/简答通吃。",
+    rubric:[
+      { id:"P1", w:30, desc:"图灵测试（1950 图灵）：询问者隔室与人和机器对话，从外部问答行为判断（分辨不出即具智能）" },
+      { id:"P2", w:30, desc:"中文屋实验（1980 塞尔）：不懂中文的人仅按规则手册机械匹配输出汉字，外表像懂实则不懂" },
+      { id:"P3", w:40, desc:"辩证结论：证明即使通过图灵测试，也不能说明机器真正理解语义或能够思维" }
+    ]},
   { id:"q11", badge:"blue", tag:"第5章高频", title:"11. 简述启发式搜索估价函数 f(n)=g(n)+h(n) 及 A* 算法的三大特性",
     body:`<ul>
       <li><b>估价函数：</b>g(n) 为{初始节点到 n 的实际代价}，h(n) 为{n 到目标的启发估计代价}；{g 比重越大越趋向宽度优先}，{h 比重越大启发性能越强}。</li>
       <li><b>A* 三大特性：</b>① {可采纳性}（{h(n) ≤ h*(n)}，保证找到{最优解}）；② {单调性}（{局部可采纳性}）；③ {信息性}（{h2 > h1} 则 h2 信息性更强、扩展节点更少）。</li>
-    </ul>`, tip:"第 5 章核心简答。" },
+    </ul>`, tip:"第 5 章核心简答。",
+    rubric:[
+      { id:"P1", w:25, desc:"估价函数含义：f(n)=g(n)+h(n)，g(n) 为初始到 n 实际代价，h(n) 为 n 到目标估计代价" },
+      { id:"P2", w:25, desc:"g 与 h 比重影响：g 比重越大越趋向宽度优先搜索，h 比重越大启发性能越强（只答其一给 partial）" },
+      { id:"P3", w:25, desc:"可采纳性：h(n) ≤ h*(n)，保证 A* 算法必能找到最优解" },
+      { id:"P4", w:25, desc:"单调性与信息性：单调性（局部可采纳性）与信息性（h2 > h1 则信息性更强、扩展节点更少）（只答其一给 partial）" }
+    ]},
   { id:"q12", badge:"blue", tag:"第10章高频", title:"12. 专家系统与传统程序的本质区别",
     body:`<ul>
       <li><b>编程思想：</b>传统程序 = {数据结构 + 算法}；专家系统 = {知识 + 推理}。</li>
       <li><b>体系结构：</b>传统程序知识隐含在代码中；专家系统{知识单独组成知识库，与推理机相分离}。</li>
       <li><b>处理与解释：</b>传统偏{数值计算}、无解释；专家系统偏{符号处理}，具备{透明性（解释功能）}，水平{可以达到甚至超过人类专家}。</li>
-    </ul>`, tip:"第 10 章必考对比。" }
+    </ul>`, tip:"第 10 章必考对比。",
+    rubric:[
+      { id:"P1", w:30, desc:"编程思想对比：传统程序 = 数据结构 + 算法；专家系统 = 知识 + 推理" },
+      { id:"P2", w:35, desc:"体系结构对比：传统程序知识隐含在程序中；专家系统知识单独组成知识库，与推理机相分离" },
+      { id:"P3", w:35, desc:"处理对象与解释能力：传统偏数值计算无解释；专家系统偏符号处理、具备透明性（解释功能），水平可达甚至超过人类专家" }
+    ]}
 ];
 
 // ================= STATE & STORAGE =================
@@ -1200,15 +1444,13 @@ const AI_PRESETS = {
 const DEFAULT_AI_CFG = {
   preset: "agnes",
   url: AI_PRESETS.agnes.url,
-  key: "sk-tGUWKw0izNfZw3dX4rzgiyEafJfjM9rbdMvN8ODnppNimExX",
+  key: "",
   model: AI_PRESETS.agnes.model,
   strict: "exam"
 };
 
 let savedAiCfg = JSON.parse(localStorage.getItem(LLM_CFG_KEY) || "null");
-let aiCfg = (savedAiCfg && (savedAiCfg.key || savedAiCfg.preset === "ollama"))
-  ? savedAiCfg
-  : { ...DEFAULT_AI_CFG };
+let aiCfg = savedAiCfg ? { ...DEFAULT_AI_CFG, ...savedAiCfg } : { ...DEFAULT_AI_CFG };
 let aiLoading = {};
 
 function isAiReady() {
@@ -1266,6 +1508,7 @@ function saveAiCfg() {
   aiCfg = readAiForm();
   localStorage.setItem(LLM_CFG_KEY, JSON.stringify(aiCfg));
   updateAiDot();
+  renderCurrentTab();
   const fb = document.getElementById("aiTestFb");
   fb.className = "feedback show ok";
   fb.textContent = `✅ 已保存本地配置（模型：${aiCfg.model || "未填"}）！可以直接去名词解释/简答/大题默写点击「🤖 AI 语义批改」。`;
@@ -1292,7 +1535,7 @@ async function callLlmRaw(cfg, systemPrompt, userPrompt) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.2 }
+        generationConfig: { temperature: 0, topP: 1 }
       })
     });
     const data = await resp.json().catch(() => ({}));
@@ -1307,7 +1550,8 @@ async function callLlmRaw(cfg, systemPrompt, userPrompt) {
     headers,
     body: JSON.stringify({
       model: cfg.model,
-      temperature: 0.2,
+      temperature: 0,
+      top_p: 1,
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -1351,25 +1595,90 @@ function escHtml(s) {
 function stripHtmlAndBraces(html) {
   return String(html || "").replace(/[{}]/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
-function parseAiJson(raw) {
+function buildRubricPreviewHtml(rubric) {
+  if (!Array.isArray(rubric) || !rubric.length) return "";
+  const isStrict = aiCfg.strict === "strict";
+  const partPct = isStrict ? "40%" : "60%";
+  const majPen = isStrict ? 20 : 15;
+  const minPen = isStrict ? 8 : 5;
+  return `<div style="margin-bottom:4px;"><b>📋 本题 100 分原子评分标准</b> <span class="muted">（满分=100%权重｜部分命中=${partPct}权重｜概念硬伤 -${majPen} 分｜小偏差 -${minPen} 分）</span></div>
+  <table class="rtbl">
+    <thead><tr><th class="c" style="width:46px;">编号</th><th class="c" style="width:54px;">分值</th><th>采分点判定标准（同义改写均视作命中）</th></tr></thead>
+    <tbody>${rubric.map(r => `<tr><td class="c"><b>${escHtml(r.id)}</b></td><td class="c">${r.w} 分</td><td>${escHtml(r.desc)}</td></tr>`).join("")}</tbody>
+  </table>`;
+}
+
+function parseAndComputeRubric(raw, rubric, strictMode) {
   let clean = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
   const fenced = clean.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenced) clean = fenced[1].trim();
   const s = clean.indexOf("{"), e = clean.lastIndexOf("}");
-  if (s !== -1 && e > s) {
-    try {
-      const obj = JSON.parse(clean.slice(s, e + 1));
-      if (typeof obj.score === "number" || typeof obj.score === "string") {
-        obj.score = Math.max(0, Math.min(100, Math.round(Number(obj.score) || 0)));
-        return obj;
-      }
-    } catch (_) {}
+  if (s === -1 || e <= s) return { rawFallback: clean };
+
+  let obj;
+  try { obj = JSON.parse(clean.slice(s, e + 1)); }
+  catch (_) { return { rawFallback: clean }; }
+
+  if (!Array.isArray(obj.items) || !Array.isArray(rubric) || !rubric.length) {
+    return { rawFallback: clean };
   }
-  return { rawFallback: clean };
+
+  const isStrict = strictMode === "strict";
+  const partRatio = isStrict ? 0.4 : 0.6;
+  const majPen = isStrict ? 20 : 15;
+  const minPen = isStrict ? 8 : 5;
+
+  const byId = {};
+  obj.items.forEach(it => {
+    if (it && it.id) byId[String(it.id).trim().toUpperCase()] = it;
+  });
+
+  let rawScore = 0;
+  const breakdown = rubric.map(r => {
+    const judged = byId[r.id.toUpperCase()] || {};
+    const stRaw = String(judged.status || "miss").toLowerCase().trim();
+    const status = (stRaw === "full" || stRaw === "partial" || stRaw === "miss") ? stRaw : "miss";
+    const earned = status === "full" ? r.w : (status === "partial" ? Math.round(r.w * partRatio) : 0);
+    rawScore += earned;
+    return {
+      id: r.id,
+      w: r.w,
+      desc: r.desc,
+      status,
+      earned,
+      evidence: String(judged.evidence || "").trim()
+    };
+  });
+
+  const errors = (Array.isArray(obj.errors) ? obj.errors : [])
+    .filter(er => er && (er.msg || typeof er === "string"))
+    .map(er => {
+      if (typeof er === "string") return { severity: "minor", penalty: minPen, msg: er };
+      const sev = String(er.severity || "minor").toLowerCase() === "major" ? "major" : "minor";
+      return { severity: sev, penalty: sev === "major" ? majPen : minPen, msg: String(er.msg || "").trim() };
+    });
+
+  const deduction = errors.reduce((sum, er) => sum + er.penalty, 0);
+  const score = Math.max(0, Math.min(100, rawScore - deduction));
+  const verdict = score >= 90 ? "优秀" : score >= 75 ? "良好" : score >= 60 ? "及格" : "待加强";
+
+  return {
+    v: 2,
+    strictMode: isStrict ? "strict" : "exam",
+    score,
+    rawScore,
+    deduction,
+    verdict,
+    breakdown,
+    errors,
+    improved_answer: String(obj.improved_answer || "").trim(),
+    comment: String(obj.comment || "").trim()
+  };
 }
+
 function renderAiResultHtml(itemId, rec) {
   if (aiLoading[itemId]) {
-    return `<div class="ai-result"><span class="muted">🤖 大模型阅卷老师正在按语义逐点批改中，请稍候...</span></div>`;
+    return `<div class="ai-result"><span class="muted">🤖 标准化阅卷引擎正在逐项核对 100 分采分表（temperature=0）...</span></div>`;
   }
   if (!rec) return "";
   if (rec.error) {
@@ -1382,6 +1691,44 @@ function renderAiResultHtml(itemId, rec) {
   const cls = sc >= 85 ? "hi" : sc >= 60 ? "mid" : "lo";
   const boxCls = sc >= 85 ? "score-hi" : sc >= 60 ? "score-mid" : "score-lo";
   const recMaster = sc >= 85 ? "good" : sc >= 60 ? "mid" : "bad";
+
+  // V2 Deterministic Rubric Table
+  if (rec.v === 2 && Array.isArray(rec.breakdown)) {
+    const stLabel = { full: "✅ 满分", partial: "◐ 部分", miss: "❌ 未命中" };
+    const rows = rec.breakdown.map(b => `<tr>
+      <td class="c"><b>${escHtml(b.id)}</b></td>
+      <td class="c"><span class="st-tag st-${b.status}">${stLabel[b.status]}</span></td>
+      <td class="c"><b>${b.earned}</b> / ${b.w}</td>
+      <td><div>${escHtml(b.desc)}</div>${b.evidence ? `<div class="muted">依据：${escHtml(b.evidence)}</div>` : ""}</td>
+    </tr>`).join("");
+    const errHtml = rec.errors && rec.errors.length
+      ? `<div class="ai-sec"><b style="color:var(--danger);">⚠️ 硬伤扣分明细（共 -${rec.deduction} 分）：</b><ul>${rec.errors.map(er => `<li><span class="badge ${er.severity==='major'?'red':'yellow'}">${er.severity==='major'?'硬伤':'偏差'} -${er.penalty}分</span>${escHtml(er.msg)}</li>`).join("")}</ul></div>`
+      : "";
+    const sumExpr = rec.breakdown.map(b => b.earned).join(" + ");
+    return `<div class="ai-result ${boxCls}">
+      <div class="ai-res-head">
+        <div>
+          <span class="ai-score-pill ${cls}">🤖 ${sc} 分 · ${escHtml(rec.verdict)}</span>
+          <span class="badge gray">${rec.strictMode==='strict'?'严师模式':'期末语义模式'}</span>
+          <span class="muted" style="margin-left:4px;">${escHtml(rec.comment || "")}</span>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn sm ${recMaster==='good'?'ok':''}" onclick="setMaster('${itemId}','good')">✓ 标为熟练</button>
+          <button class="btn sm ${recMaster==='mid'?'warn':''}" onclick="setMaster('${itemId}','mid')">⚠ 标为模糊</button>
+          <button class="btn sm ${recMaster==='bad'?'err':''}" onclick="setMaster('${itemId}','bad')">✗ 进错题本</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="rtbl">
+        <thead><tr><th class="c" style="width:42px;">点</th><th class="c" style="width:66px;">判定</th><th class="c" style="width:64px;">得分</th><th>采分标准与判分依据</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${errHtml}
+      <div class="formula-bar">精确计分：(${sumExpr}) = ${rec.rawScore} 分${rec.deduction ? ` − 扣分 ${rec.deduction} 分` : ""} ⇒ <b>${sc} / 100 分</b></div>
+      ${rec.improved_answer ? `<div class="ai-improved"><b>💡 考场高分精简范文：</b>${escHtml(rec.improved_answer)}</div>` : ""}
+    </div>`;
+  }
+
+  // Legacy V1 record compatibility
   const listHtml = (arr) => Array.isArray(arr) && arr.length
     ? `<ul>${arr.map(x => `<li>${escHtml(x)}</li>`).join("")}</ul>` : "";
   return `<div class="ai-result ${boxCls}">
@@ -1396,9 +1743,9 @@ function renderAiResultHtml(itemId, rec) {
         <button class="btn sm ${recMaster==='bad'?'err':''}" onclick="setMaster('${itemId}','bad')">✗ 进错题本</button>
       </div>
     </div>
-    ${listHtml(rec.hit_points) ? `<div class="ai-sec"><b style="color:var(--ok);">✅ 已命中采分点（含同义改写）：</b>${listHtml(rec.hit_points)}</div>` : ""}
+    ${listHtml(rec.hit_points) ? `<div class="ai-sec"><b style="color:var(--ok);">✅ 已命中采分点：</b>${listHtml(rec.hit_points)}</div>` : ""}
     ${listHtml(rec.missing_points) ? `<div class="ai-sec"><b style="color:var(--warn);">📌 遗漏采分点：</b>${listHtml(rec.missing_points)}</div>` : ""}
-    ${listHtml(rec.errors) ? `<div class="ai-sec"><b style="color:var(--danger);">⚠️ 概念硬伤 / 易混纠错：</b>${listHtml(rec.errors)}</div>` : ""}
+    ${listHtml(rec.errors) ? `<div class="ai-sec"><b style="color:var(--danger);">⚠️ 概念硬伤：</b>${listHtml(rec.errors)}</div>` : ""}
     ${rec.improved_answer ? `<div class="ai-improved"><b>💡 考场高分精简范文：</b>${escHtml(rec.improved_answer)}</div>` : ""}
   </div>`;
 }
@@ -1427,7 +1774,7 @@ async function gradeSubjective(kind, id) {
     openAiModal();
     const fb = document.getElementById("aiTestFb");
     fb.className = "feedback show err";
-    fb.textContent = "⚠️ 请先填入任意大模型 API Key 并保存（或选择本地 Ollama），即可开启语义批改！";
+    fb.textContent = "⚠️ 请先填入你的大模型 API Key 并保存（存在本机浏览器，不上传服务器），即可开启语义批改！";
     return;
   }
   const ta = kind === "app" ? document.getElementById("appAiInput") : document.getElementById("draft-" + id);
@@ -1440,47 +1787,56 @@ async function gradeSubjective(kind, id) {
   store.drafts[id] = ansText;
   saveStore();
 
-  let qTitle = "", refAns = "", typeLabel = "";
+  let qTitle = "", refAns = "", rubric = [], typeLabel = "";
   if (kind === "term") {
     const t = TERMS_DATA.find(x => x.id === id);
-    qTitle = t.name; refAns = stripHtmlAndBraces(t.body); typeLabel = "名词解释";
+    qTitle = t.name; refAns = stripHtmlAndBraces(t.body); rubric = t.rubric; typeLabel = "名词解释";
   } else if (kind === "qa") {
     const q = QA_DATA.find(x => x.id === id);
-    qTitle = q.title; refAns = stripHtmlAndBraces(q.body) + "（提示：" + q.tip + "）"; typeLabel = "简答与概念对比";
+    qTitle = q.title; refAns = stripHtmlAndBraces(q.body); rubric = q.rubric; typeLabel = "简答与概念对比";
   } else if (kind === "app") {
     const r = APP_RUBRICS[ui.appSub];
-    qTitle = r.title; refAns = r.ref; typeLabel = "计算/综合大题";
+    qTitle = r.title; refAns = r.ref; rubric = r.rubric; typeLabel = "计算/综合大题";
   }
 
   aiLoading[id] = true;
   updateAiResultDom(id);
 
-  const strictRule = aiCfg.strict === "strict"
-    ? "本次为【严师高分冲刺模式】：仍接受合理同义表达，但要求专业术语准确、核心采分点齐全，遗漏次要要点也要扣 5–10 分并提醒。"
-    : "本次为【期末宽容语义阅卷模式】：只要学生表达与参考答案语义等价，同义字、近义词、语序调换、口语化合理缩写（如‘改善性能’写‘自我更新/不断改进’、‘外界环境’写‘外部环境’、‘不可驳斥函数’写‘上限函数’）均视作完全命中，绝不死抠字眼扣分！";
+  const strictMode = aiCfg.strict === "strict" ? "strict" : "exam";
+  const modeRule = strictMode === "strict"
+    ? "【当前档位：严师高分冲刺模式】仍承认同义表述，但只有当该采分点内所有限定条件与核心专业术语都明确答出时才判 full；缺次要限定词或表述偏口语笼统时判 partial。"
+    : "【当前档位：期末宽容语义阅卷模式】只要学生表述与采分点语义等价（同义字、近义词、换语序、合理口语化缩写，如‘改善自身性能’写‘自我更新/不断改进’、‘外界环境’写‘外部环境’、‘不可驳斥函数’写‘上限函数’），均判 full，绝不死抠字眼！仅在采分点明示的多要素中明显缺失一半时判 partial。";
 
-  const systemPrompt = `你是高校《人工智能及其应用》（王万良教材 + 计算机图形学绪论）期末考试资深阅卷老师。
-${strictRule}
-严守科学红线：若学生出现明显概念混淆或写反（如把知识与智力说反、ISA 与 AKO 混淆、归结式写成替换亲本、C-F 同负公式加减号写错、Bel 与 Pl 大小颠倒、Skolem 化漏变元、图形与图像特点说反等），必须在 errors 中严厉指出并扣分。
-请严格只返回一个纯 JSON 对象（不要加多余前后缀），字段如下：
+  const systemPrompt = `你是高校《人工智能及其应用》（王万良教材 + 计算机图形学绪论）期末考试标准化阅卷引擎。
+你必须严格按照给定的【100分原子采分点清单】对每一条 P1..Pk 独立判定，严禁自由估分、严禁随意改变尺度！
+${modeRule}
+【硬性判分铁律】
+1. 必须按顺序输出清单中每一个编号（P1..Pk）的判定，status 只能是以下三值之一：
+   - "full"：语义完全覆盖该采分点要求。
+   - "partial"：仅命中该采分点内约一半子要素（例如要求答 A 和 B 只答了 A；或 4 项只答 2 项），或意思相关但缺少关键限定。
+   - "miss"：完全未提及、答偏或与原意相反。
+2. 硬伤扣分数组 errors（仅记录明确的事实/概念/公式/逻辑错误；无错误必须返回空数组 []）：
+   - "major"：核心概念写反或混淆（如知识与智力颠倒、ISA/AKO混淆、归结式替换亲本、C-F同负加减号写错、Bel>Pl、Skolem化漏变元、图形与图像特点颠倒、计算公式错）。
+   - "minor"：非核心年份/人名拼写或轻微数值四舍五入偏差。
+   ★ 严禁双重扣分：仅仅“漏答某个采分点”已在 items 的 partial/miss 中扣分，绝不要再写进 errors！
+3. 你不需要自己计算总分，程序会严格按固定权重公式求和以确保 100% 一致性。
+4. 严格只输出一个纯 JSON 对象（不含任何多余说明）：
 {
-  "score": 0到100的整数,
-  "verdict": "优秀"或"良好"或"及格"或"待加强",
-  "hit_points": ["已命中的采分点（若学生用了同义改写，明确予以肯定）"],
-  "missing_points": ["遗漏的关键采分点（没有则为空数组）"],
-  "errors": ["概念硬伤或计算错误（没有则为空数组）"],
-  "improved_answer": "一段最适合考场直接拿满分的精简高分表述",
-  "comment": "25字以内的一句话点评与鼓励"
+  "items": [{"id":"P1","status":"full"|"partial"|"miss","evidence":"不超过22字，引用学生原话说明为何判此档"}],
+  "errors": [{"severity":"major"|"minor","msg":"具体硬伤及正确结论"}],
+  "improved_answer": "一段最适合考场直接拿满分的精简范文",
+  "comment": "20字以内一句话总评"
 }`;
 
-  const userPrompt = `【题型】${typeLabel}\n【题目】${qTitle}\n【教材参考采分点】${refAns}\n【学生作答】${ansText}`;
+  const rubricText = rubric.map(r => `${r.id}（${r.w}分）：${r.desc}`).join("\n");
+  const userPrompt = `【题型】${typeLabel}\n【题目】${qTitle}\n【完整参考文本】${refAns}\n【100分原子采分点清单（逐项判定）】\n${rubricText}\n【学生作答】\n${ansText}`;
 
   try {
     const raw = await callLlmRaw(aiCfg, systemPrompt, userPrompt);
-    store.aiGrades[id] = parseAiJson(raw);
+    store.aiGrades[id] = parseAndComputeRubric(raw, rubric, strictMode);
   } catch (err) {
     const corsTip = /Failed to fetch|NetworkError|Load failed/i.test(String(err))
-      ? "（可能是浏览器 file:// 跨域拦截：建议换 DeepSeek/智谱/硅基流动/通义千问，或本地起 python3 -m http.server 访问）"
+      ? "（若遇浏览器跨域拦截，可换 Agnes/DeepSeek/智谱/硅基流动/通义千问，或本地起 python3 -m http.server 访问）"
       : "";
     store.aiGrades[id] = { error: (err.message || String(err)) + " " + corsTip };
   } finally {
@@ -1502,52 +1858,114 @@ const APP_RUBRICS = {
   steps9: {
     title: "自然语言翻译铁律 + 9 步化子句集 + 二元归结/H 域",
     placeholder: "在这里默写：全称/存在翻译铁律、9 步化子句集完整顺序、Skolem 化规则、或 H 域构造规则...",
-    ref: "全称命题用蕴含(∀x)(A(x)→B(x))，存在命题用合取(∃x)(A(x)∧B(x))，量词次序不能换。9步：①消→和↔ ②否定¬内移(¬∀变∃¬,¬∃变∀¬,∧∨互换) ③变量标准化 ④Skolem化消∃(全称外用新常量,全称内用Skolem函数) ⑤前束形 ⑥化CNF(分配律) ⑦略∀ ⑧拆合取写子句集 ⑨子句变量再标准化(不同子句不同名变元)。H域无常量补α(绝非空集)，无函数有限、有函数无穷。"
+    ref: "全称命题用蕴含(∀x)(A(x)→B(x))，存在命题用合取(∃x)(A(x)∧B(x))，量词次序不能换。9步：①消→和↔ ②否定¬内移(¬∀变∃¬,¬∃变∀¬,∧∨互换) ③变量标准化 ④Skolem化消∃(全称外用新常量,全称内用Skolem函数) ⑤前束形 ⑥化CNF(分配律) ⑦略∀ ⑧拆合取写子句集 ⑨子句变量再标准化(不同子句不同名变元)。H域无常量补α(绝非空集)，无函数有限、有函数无穷。",
+    rubric: [
+      { id:"P1", w:25, desc:"翻译铁律：全称用蕴含(→)、存在用合取(∧)，且量词次序不可随意交换" },
+      { id:"P2", w:30, desc:"9 步化子句集完整顺序：①消蕴等→②否定内移→③变量标准化→④Skolem消∃→⑤前束形→⑥化CNF→⑦略∀→⑧拆合取→⑨子句再标元（答出 7–9 步 full，4–6 步 partial）" },
+      { id:"P3", w:25, desc:"Skolem 化与否定内移规则：否定内移量词反转且∧∨互换；Skolem 辖域外新常量、辖域内 Skolem 函数" },
+      { id:"P4", w:20, desc:"子句再标元与 H 域要点：不同子句无同名变元；H 域无常量补 α（绝非空集），无函数有限、有函数无穷" }
+    ]
   },
   ex2: {
     title: "第3章 例 2 & 例 3 谓词公式化子句集",
     placeholder: "把你手推的例 2 或例 3 每一步公式和最终子句集打在这里，让 AI 逐行核对哪里漏了 Skolem 或变量标准化...",
-    ref: "例2：(∀x)((∀y)P(x,y)→¬(∀y)(Q(x,y)→R(x,y))) 最终子句集 {¬P(x,f(x))∨Q(x,g(x)), ¬P(y,f(y))∨¬R(y,g(y))}（核心：否定内移得∃y与∃z，Skolem得f(x)与g(x)，分配律拆合取，最后子句变量再标准化x→y）。例3：提取公因式Q(x)化CNF，最终子句集 {Q(x), P(y)∨S(y,f(y)), P(w)∨B(w)}。"
+    ref: "例2：(∀x)((∀y)P(x,y)→¬(∀y)(Q(x,y)→R(x,y))) 最终子句集 {¬P(x,f(x))∨Q(x,g(x)), ¬P(y,f(y))∨¬R(y,g(y))}（核心：否定内移得∃y与∃z，Skolem得f(x)与g(x)，分配律拆合取，最后子句变量再标准化x→y）。例3：提取公因式Q(x)化CNF，最终子句集 {Q(x), P(y)∨S(y,f(y)), P(w)∨B(w)}。",
+    rubric: [
+      { id:"P1", w:20, desc:"第 1–2 步正确：正确消去蕴含符号 → 并将否定符号 ¬ 内移（含德·摩根律与量词反转）" },
+      { id:"P2", w:20, desc:"第 3 步变量标准化：不同量词辖域的同名约束变元正确改名（如例 2 第二个 y→z 或例 3 后半 x→w）" },
+      { id:"P3", w:20, desc:"第 4 步 Skolem 化正确：正确引入依赖外层全称变量的 Skolem 函数（如例 2 的 f(x), g(x) 或例 3 的 f(x)）" },
+      { id:"P4", w:20, desc:"第 5–6 步化前束形与 CNF：正确使用分配律（或例 3 提取公因式 Q(x)）化为合取范式" },
+      { id:"P5", w:20, desc:"第 7–9 步最终子句集完全正确：略去全称量词、拆合取且不同子句变元已标准化互不重名" }
+    ]
   },
   ex4: {
     title: "第3章 例 4 蕴含前件含全称量词的 Skolem 化",
     placeholder: "写出 (∃x)(∀y)((∀z)(P(z)∧¬Q(x,z))→R(x,y,f(a))) 的化简过程与子句集...",
-    ref: "步骤：1.消最外层(∃x)用新常量b(避开已有a)；2.消蕴含且否定内移，前件(∀z)取非变为(∃z)，得(∀y)((∃z)(¬P(z)∨Q(b,z))∨R(b,y,f(a)))；3.消(∃z)在(∀y)内且避开f，用g(y)；4.略∀y得子句集 {¬P(g(y))∨Q(b,g(y))∨R(b,y,f(a))}。"
+    ref: "步骤：1.消最外层(∃x)用新常量b(避开已有a)；2.消蕴含且否定内移，前件(∀z)取非变为(∃z)，得(∀y)((∃z)(¬P(z)∨Q(b,z))∨R(b,y,f(a)))；3.消(∃z)在(∀y)内且避开f，用g(y)；4.略∀y得子句集 {¬P(g(y))∨Q(b,g(y))∨R(b,y,f(a))}。",
+    rubric: [
+      { id:"P1", w:25, desc:"消去最外层 (∃x)：正确用不与已有常量 a 冲突的新常量（如 b）替换 x" },
+      { id:"P2", w:30, desc:"核心陷阱（前件否定内移）：消去 → 后将 ¬ 内移，前件 (∀z)(P(z)∧¬Q(b,z)) 正确变为 (∃z)(¬P(z)∨Q(b,z))" },
+      { id:"P3", w:25, desc:"消去新产生的 (∃z)：识别其位于 (∀y) 辖域内且避开已有函数 f，用新 Skolem 函数 g(y) 替换 z" },
+      { id:"P4", w:20, desc:"写出最终前束形/子句集：{ ¬P(g(y)) ∨ Q(b, g(y)) ∨ R(b, y, f(a)) }（允许用其它不冲突的新常量/函数字母）" }
+    ]
   },
   ex13: {
     title: "第3章 例 12（招聘）& 例 13（亲属关系）归结反演",
     placeholder: "写出你的子句集（别忘结论取反！）和逐步归结 + 置换 σ，让 AI 逐行挑错...",
-    ref: "例12招聘：(1)P(A)∨P(B)∨P(C),(2)¬P(A)∨P(B)∨P(C),(3)¬P(B)∨P(C),(4)¬P(C) → (1)+(2)=P(B)∨P(C) → +(3)=P(C) → +(4)=NIL。例13亲属：C1=¬brother(x1,y1)∨¬woman(x1), C2=¬sister(x2,y2)∨woman(x2), C3=sister(Mary,Bill), C4(结论取反)=brother(Mary,Tom)；C2+C3{Mary/x2,Bill/y2}=woman(Mary)，+C1{Mary/x1}=¬brother(Mary,y1)，+C4{Tom/y1}=NIL。"
+    ref: "例12招聘：(1)P(A)∨P(B)∨P(C),(2)¬P(A)∨P(B)∨P(C),(3)¬P(B)∨P(C),(4)¬P(C) → (1)+(2)=P(B)∨P(C) → +(3)=P(C) → +(4)=NIL。例13亲属：C1=¬brother(x1,y1)∨¬woman(x1), C2=¬sister(x2,y2)∨woman(x2), C3=sister(Mary,Bill), C4(结论取反)=brother(Mary,Tom)；C2+C3{Mary/x2,Bill/y2}=woman(Mary)，+C1{Mary/x1}=¬brother(Mary,y1)，+C4{Tom/y1}=NIL。",
+    rubric: [
+      { id:"P1", w:25, desc:"前提谓词翻译与子句化：正确写出所有前提子句，且不同子句变元已标准化（无同名冲突）" },
+      { id:"P2", w:25, desc:"结论取反并入子句集：严格采用反证法将求证结论否定（如例 12 加 ¬P(C)，例 13 对 ¬brother 取反得 brother(Mary,Tom)）" },
+      { id:"P3", w:30, desc:"逐步归结与合一置换：每步亲本选择合法、合一置换 σ 书写准确、归结式推导无误" },
+      { id:"P4", w:20, desc:"推出空子句 NIL 并给出结论：最终正确推出 NIL（□），明确得出原命题成立" }
+    ]
   },
   ex14: {
     title: "第3章 例 14 ANSWER 求解小张的老师",
     placeholder: "写出前提子句、目标 ¬T(u,Zhang)∨ANSWER(u)、每步置换 σ 和最终 ANSWER 结论...",
-    ref: "前提：(1)T(Wang,Li),(2)C(Li,Zhang),(3)¬C(x,y)∨¬T(z,x)∨T(z,y)；目标取反析取ANSWER：(4)¬T(u,Zhang)∨ANSWER(u)。归结：(5)=(1)+(3){Wang/z,Li/x}=¬C(Li,y)∨T(Wang,y)；(6)=(4)+(5){Wang/u,Zhang/y}=¬C(Li,Zhang)∨ANSWER(Wang)；(7)=(2)+(6)=ANSWER(Wang)，故小张的老师是王先生。"
+    ref: "前提：(1)T(Wang,Li),(2)C(Li,Zhang),(3)¬C(x,y)∨¬T(z,x)∨T(z,y)；目标取反析取ANSWER：(4)¬T(u,Zhang)∨ANSWER(u)。归结：(5)=(1)+(3){Wang/z,Li/x}=¬C(Li,y)∨T(Wang,y)；(6)=(4)+(5){Wang/u,Zhang/y}=¬C(Li,Zhang)∨ANSWER(Wang)；(7)=(2)+(6)=ANSWER(Wang)，故小张的老师是王先生。",
+    rubric: [
+      { id:"P1", w:20, desc:"前提子句集：(1) T(Wang,Li)、(2) C(Li,Zhang)、(3) ¬C(x,y)∨¬T(z,x)∨T(z,y) 全部正确" },
+      { id:"P2", w:25, desc:"目标构造：正确对目标取反并析取 ANSWER 谓词，写出 (4) ¬T(u,Zhang) ∨ ANSWER(u)" },
+      { id:"P3", w:20, desc:"第一步归结 (5)=(1)+(3)：置换 {Wang/z, Li/x} 得 ¬C(Li,y) ∨ T(Wang,y)（或其他合法归结顺序等价正确）" },
+      { id:"P4", w:20, desc:"第二步归结 (6)=(4)+(5)：置换 {Wang/u, Zhang/y} 得 ¬C(Li,Zhang) ∨ ANSWER(Wang)" },
+      { id:"P5", w:15, desc:"最终求解：(7)=(2)+(6) 得 ANSWER(Wang)，明确回答“小张的老师是王先生”" }
+    ]
   },
   cf: {
     title: "第4章 C-F 可信度模型公式与三合一计算",
     placeholder: "默写 C-F 模型公式，或写出三合一例题的计算步骤与结果，让 AI 核对符号与算式...",
-    ref: "CF∈[-1,1]；AND取min、OR取max；传递CF(H)=CF(H,E)*max(0,CF(E))，CF(E)≤0时CF(H)=0；合成：同非负CF1+CF2-CF1*CF2，同负CF1+CF2+CF1*CF2（中间为加号！），异号(CF1+CF2)/(1-min{|CF1|,|CF2|})。例题：CF1=0.8*min(0.6,0.9)=0.48，CF2=-0.20，CF3=-0.30，同负CF23=-0.44，异号CF123=0.04/0.56≈0.071。"
+    ref: "CF∈[-1,1]；AND取min、OR取max；传递CF(H)=CF(H,E)*max(0,CF(E))，CF(E)≤0时CF(H)=0；合成：同非负CF1+CF2-CF1*CF2，同负CF1+CF2+CF1*CF2（中间为加号！），异号(CF1+CF2)/(1-min{|CF1|,|CF2|})。例题：CF1=0.8*min(0.6,0.9)=0.48，CF2=-0.20，CF3=-0.30，同负CF23=-0.44，异号CF123=0.04/0.56≈0.071。",
+    rubric: [
+      { id:"P1", w:20, desc:"范围与组合证据：CF ∈ [-1, 1]，AND 取 min、OR 取 max（或例题正确算出 min(0.6,0.9)=0.6）" },
+      { id:"P2", w:25, desc:"传递算法：CF(H) = CF(H,E)·max(0, CF(E))（CF(E)≤0 为 0）；若做例题正确算出 CF1=0.48, CF2=-0.20, CF3=-0.30" },
+      { id:"P3", w:25, desc:"同正与同负合成公式：同非负 CF1+CF2-CF1·CF2，同负 CF1+CF2+CF1·CF2（加号！）；若做例题正确算出 CF23=-0.44" },
+      { id:"P4", w:30, desc:"异号合成公式：CF12=(CF1+CF2)/(1-min{|CF1|,|CF2|})；若做例题正确算出 CF123=0.04/0.56≈0.071" }
+    ]
   },
   ds: {
     title: "第4章 D-S 证据理论 Bel/Pl 与正交和计算",
     placeholder: "默写 Bel/Pl/正交和公式，或写出 D={红,黄,蓝} 或 D={黑,白} 演练步骤与答案...",
-    ref: "D有n个互斥元素则2^n个子集；M(∅)=0且总和为1(单元素之和可<1)；Bel(A)=∑_{B⊆A}M(B)(下限为真)，Pl(A)=1-Bel(¬A)(上限/不可驳斥/非假)，Bel(A)≤Pl(A)；正交和K=∑_{X∩Y=∅}M1(X)M2(Y)，K=1矛盾无正交和。演练1：Bel=0.5,Bel(¬A)=0.1,Pl=0.9,区间[0.5,0.9]。演练2(D={黑,白})：K=0.28,1-K=0.72,M(黑)=0.52/0.72≈0.722,M(白)=0.16/0.72≈0.222,M(D)=0.04/0.72≈0.056。"
+    ref: "D有n个互斥元素则2^n个子集；M(∅)=0且总和为1(单元素之和可<1)；Bel(A)=∑_{B⊆A}M(B)(下限为真)，Pl(A)=1-Bel(¬A)(上限/不可驳斥/非假)，Bel(A)≤Pl(A)；正交和K=∑_{X∩Y=∅}M1(X)M2(Y)，K=1矛盾无正交和。演练1：Bel=0.5,Bel(¬A)=0.1,Pl=0.9,区间[0.5,0.9]。演练2(D={黑,白})：K=0.28,1-K=0.72,M(黑)=0.52/0.72≈0.722,M(白)=0.16/0.72≈0.222,M(D)=0.04/0.72≈0.056。",
+    rubric: [
+      { id:"P1", w:20, desc:"基本概率分配 M：n 个元素 2^n 子集，M(∅)=0 且所有子集 M 之和为 1（单元素之和可 < 1）" },
+      { id:"P2", w:25, desc:"信任函数 Bel 与似然函数 Pl：Bel(A)=∑_{B⊆A}M(B)（下限），Pl(A)=1-Bel(¬A)（上限/不可驳斥），Bel≤Pl；若做演练 1 得 [0.5, 0.9]" },
+      { id:"P3", w:25, desc:"正交和冲突系数 K：K=∑_{X∩Y=∅}M1(X)M2(Y)（K=1 矛盾无解）；若做演练 2 正确算出 K=0.28、1-K=0.72" },
+      { id:"P4", w:30, desc:"正交和归一化公式与结果：M(A)=[1/(1-K)]∑_{X∩Y=A}M1(X)M2(Y)；若做演练 2 正确算出 M(黑)≈0.722, M(白)≈0.222, M(D)≈0.056" }
+    ]
   },
   fuzzy: {
     title: "第4章 模糊推理、最大-最小合成与解模糊",
     placeholder: "默写模糊运算公式、最大-最小合成、三大解模糊方法，或写例 12 计算过程...",
-    ref: "1965扎德、1974 Mamdani；交min、并max、补1-μ、代数积ab、代数和a+b-ab、有界和min(1,a+b)、有界积max(0,a+b-1)；多规则总关系取并max；合成用最大-最小合成；解模糊三大法：最大隶属度法、加权平均判决法、中位数法（3准则：有效性、简便性、鲁棒性）。例12：B'=(0,0,0.3,0.6,0.8)，最大隶属度得5，加权平均=7.3/1.7≈4.29(取整4)。"
+    ref: "1965扎德、1974 Mamdani；交min、并max、补1-μ、代数积ab、代数和a+b-ab、有界和min(1,a+b)、有界积max(0,a+b-1)；多规则总关系取并max；合成用最大-最小合成；解模糊三大法：最大隶属度法、加权平均判决法、中位数法（3准则：有效性、简便性、鲁棒性）。例12：B'=(0,0,0.3,0.6,0.8)，最大隶属度得5，加权平均=7.3/1.7≈4.29(取整4)。",
+    rubric: [
+      { id:"P1", w:25, desc:"模糊集合基本运算：交 min、并 max、补 1-μ，及代数积/和、有界积/和（答全基本运算且提代数/有界给 full）" },
+      { id:"P2", w:25, desc:"模糊关系与合成：单规则 R=A^T×B、多规则总关系取并(max)；推理采用最大-最小合成 B'=A'∘R" },
+      { id:"P3", w:25, desc:"三大解模糊方法与准则：最大隶属度法、加权平均判决法、中位数法（及有效性/简便性/鲁棒性）" },
+      { id:"P4", w:25, desc:"例 12 计算或模糊控制应用：算出 B'=(0,0,0.3,0.6,0.8)、最大隶属度=5、加权平均≈4.29（或答出模糊控制 7 档词集与查表法）" }
+    ]
   },
   frame: {
     title: "第2章 框架建模与语义网络规范",
     placeholder: "试着用框架写一个〈学生-1〉或〈教师-1〉，或用文字描述语义网络弧关系，让 AI 按规范批改...",
-    ref: "框架3要素：①框架名〈...〉；②继承槽ISA/AKO〈父框架〉；③逐行槽名:槽值(含子槽/侧面)。语义网络：ISA(实例→类)、AKO(子类→父类)、part-of(部分→整体)；属性继承沿ISA/AKO向上查找；蕴含用ANTE/CONSE，存在量词用ISA弧，全称量词用分块方法(GS/G/FORM/∀)。"
+    ref: "框架3要素：①框架名〈...〉；②继承槽ISA/AKO〈父框架〉；③逐行槽名:槽值(含子槽/侧面)。语义网络：ISA(实例→类)、AKO(子类→父类)、part-of(部分→整体)；属性继承沿ISA/AKO向上查找；蕴含用ANTE/CONSE，存在量词用ISA弧，全称量词用分块方法(GS/G/FORM/∀)。",
+    rubric: [
+      { id:"P1", w:30, desc:"框架规范 3 要素：包含框架名〈...〉、继承槽（ISA/AKO）以及若干“槽名：槽值（含侧面/子槽）”" },
+      { id:"P2", w:25, desc:"语义网络三大核心弧：准确区分 ISA（实例→类）、AKO（子类→父类）、part-of（部分→整体）" },
+      { id:"P3", w:25, desc:"属性继承机制：能正确说明沿 ISA/AKO 有向弧向上查找父结点继承默认属性" },
+      { id:"P4", w:20, desc:"逻辑连接与量词表示：蕴含用 ANTE/CONSE，存在量词用 ISA 弧，全称量词用分块方法（GS/G/FORM/∀）" }
+    ]
   },
   material: {
     title: "文字材料应用分析题（自动驾驶 / 智慧医疗 / 任意场景）",
     placeholder: "试着自己按 4 步模板写一段自动驾驶或智慧医疗的 AI 材料分析，让 AI 模拟期末阅卷打分并帮你拔高措辞！",
-    ref: "高分4步模板：①提取AI核心技术模块并精准映射课程术语（机器感知/视觉、模式识别、NLU、机器学习/深度学习CNN、知识表示/确定与不确定性推理/专家系统+透明性、启发式搜索A*/智能控制/模糊控制、计算机图形学/智能仿真）；②剖析输入→处理→输出运行机制；③总结应用价值（提质增效、降本减误、突破人类极限）；④指出局限与展望（数据质量依赖、黑箱可解释性、复杂环境鲁棒性、隐私安全伦理）。"
+    ref: "高分4步模板：①提取AI核心技术模块并精准映射课程术语（机器感知/视觉、模式识别、NLU、机器学习/深度学习CNN、知识表示/确定与不确定性推理/专家系统+透明性、启发式搜索A*/智能控制/模糊控制、计算机图形学/智能仿真）；②剖析输入→处理→输出运行机制；③总结应用价值（提质增效、降本减误、突破人类极限）；④指出局限与展望（数据质量依赖、黑箱可解释性、复杂环境鲁棒性、隐私安全伦理）。",
+    rubric: [
+      { id:"P1", w:30, desc:"① 技术模块精准提取：结合具体场景准确映射至少 3 类课程核心术语（机器感知/视觉、模式识别、NLU、深度学习CNN、专家系统/知识推理、启发式搜索/智能控制、图形学仿真等）" },
+      { id:"P2", w:25, desc:"② 运行机制剖析：清晰说明“输入（传感器/文本/图像数据）→ 处理（特征提取/推理规划）→ 输出（决策/控制/诊断）”完整闭环" },
+      { id:"P3", w:20, desc:"③ 应用价值总结：结合场景提炼提质增效、降本减误、突破人类极限等实际意义" },
+      { id:"P4", w:25, desc:"④ 局限与展望（高分拔高）：客观指出至少 2 项局限/风险（数据质量依赖、黑箱可解释性、极端场景鲁棒性、隐私安全与伦理责任）" }
+    ]
   }
 };
 
@@ -1557,9 +1975,11 @@ function renderAppAiBox() {
   const r = APP_RUBRICS[key];
   if (!r) return;
   const tEl = document.getElementById("appAiTitle");
+  const prev = document.getElementById("appRubricPreview");
   const inp = document.getElementById("appAiInput");
   const res = document.getElementById("appAiResult");
   if (tEl) tEl.textContent = `✍️ 模拟作答 & 🤖 AI 语义阅卷：${r.title}`;
+  if (prev) prev.innerHTML = buildRubricPreviewHtml(r.rubric);
   if (inp) {
     inp.placeholder = r.placeholder;
     inp.value = store.drafts[id] || "";
@@ -1603,6 +2023,7 @@ function toggleDark() {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
   document.getElementById("btnDark").textContent = isDark ? "☀️ 浅色" : "🌙 深色";
+  if (typeof mmRender === "function" && ui.tab === "mindmap") mmRender(false);
 }
 function toggleEl(id) {
   const el = document.getElementById(id);
@@ -1643,8 +2064,9 @@ function masterButtonsHtml(id) {
 function switchTab(t) {
   ui.tab = t;
   document.querySelectorAll("#mainTabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-  ["overview","mcq","terms","qa","apps","review"].forEach(k => {
-    document.getElementById("tab-" + k).style.display = k === t ? "" : "none";
+  ["overview","mcq","terms","qa","apps","mindmap","review"].forEach(k => {
+    const el = document.getElementById("tab-" + k);
+    if (el) el.style.display = k === t ? "" : "none";
   });
   renderCurrentTab();
 }
@@ -1654,6 +2076,7 @@ function renderCurrentTab() {
   else if (ui.tab === "terms") renderTerms();
   else if (ui.tab === "qa") renderQa();
   else if (ui.tab === "apps") { renderAppMasters(); renderAppAiBox(); }
+  else if (ui.tab === "mindmap") { if (typeof mmEnsureInit === "function") mmEnsureInit(); }
   else if (ui.tab === "review") renderWrongBook();
 }
 
@@ -1701,8 +2124,8 @@ function generatePaper(ver) {
   const sPick = [...pick(sCh14, 11, ver==="A"?0:3, 5), ...pick(sOther, 4, ver==="A"?0:2, 4)];
   const mPick = pick(multis, 6, ver==="A"?0:2, 3);
   const tPick = ver === "A"
-    ? [TERMS_DATA[0], TERMS_DATA[1], TERMS_DATA[2], TERMS_DATA[3], TERMS_DATA[12]]
-    : [TERMS_DATA[5], TERMS_DATA[7], TERMS_DATA[13], TERMS_DATA[14], TERMS_DATA[18]];
+    ? [TERMS_DATA[0], TERMS_DATA[1], TERMS_DATA[2], TERMS_DATA[3], TERMS_DATA[6]]
+    : [TERMS_DATA[4], TERMS_DATA[5], TERMS_DATA[7], TERMS_DATA[9], TERMS_DATA[10]];
   const qPick = ver === "A"
     ? [QA_DATA[0], QA_DATA[2], QA_DATA[6]]
     : [QA_DATA[1], QA_DATA[5], QA_DATA[7]];
@@ -1890,12 +2313,14 @@ function renderTerms() {
       <div class="q-body" onclick="toggleBlindBody(this, event)">${parseCloze(t.body)}</div>
       <textarea class="write-box" id="draft-${t.id}" placeholder="考前闭眼默写「${t.name}」（写完按 Ctrl/Cmd+Enter 或点右下角 AI 语义批改，同义词不扣分）..." oninput="saveDraft('${t.id}', this.value)" onkeydown="handleDraftKey(event,'term','${t.id}')">${escHtml(store.drafts[t.id] || "")}</textarea>
       <div class="write-actions">
-        <span class="muted">支持口语化/同义改写，AI 按采分点语义给分</span>
-        <div style="display:flex;gap:6px;">
+        <span class="muted">100 分原子采分表 · 同义改写稳拿满分</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="toggleEl('rub-${t.id}')">📋 评分细则</button>
           <button class="btn sm" onclick="clearDraft('${t.id}','terms')">清空</button>
           <button class="btn sm primary" onclick="gradeSubjective('term','${t.id}')">🤖 AI 语义批改</button>
         </div>
       </div>
+      <div id="rub-${t.id}" class="rubric-box" style="display:none;">${buildRubricPreviewHtml(t.rubric)}</div>
       <div id="aires-${t.id}">${renderAiResultHtml(t.id, store.aiGrades[t.id])}</div>
     </div>`;
   }).join("");
@@ -1928,12 +2353,14 @@ function renderQa() {
       <div class="q-tip">💡 记忆提示：${q.tip}</div>
       <textarea class="write-box" id="draft-${q.id}" style="min-height:66px;" placeholder="在这里默写本题要点（分条或简述均可，Ctrl/Cmd+Enter 提交 AI 语义批改）..." oninput="saveDraft('${q.id}', this.value)" onkeydown="handleDraftKey(event,'qa','${q.id}')">${escHtml(store.drafts[q.id] || "")}</textarea>
       <div class="write-actions">
-        <span class="muted">支持口语化/同义改写，AI 帮你挑遗漏点与硬伤</span>
-        <div style="display:flex;gap:6px;">
+        <span class="muted">100 分原子采分表 · 确定性精准计分</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="toggleEl('rub-${q.id}')">📋 评分细则</button>
           <button class="btn sm" onclick="clearDraft('${q.id}','qa')">清空</button>
           <button class="btn sm primary" onclick="gradeSubjective('qa','${q.id}')">🤖 AI 语义批改</button>
         </div>
       </div>
+      <div id="rub-${q.id}" class="rubric-box" style="display:none;">${buildRubricPreviewHtml(q.rubric)}</div>
       <div id="aires-${q.id}">${renderAiResultHtml(q.id, store.aiGrades[q.id])}</div>
     </div>`;
   }).join("");
@@ -2041,6 +2468,373 @@ function resetAllProgress() {
   saveStore();
   renderCurrentTab();
   renderDashStats();
+}
+
+
+// ================= TAB 4.5: EMBEDDED CH 1-4 MIND MAPS (SINGLE-FILE GITHUB PAGES READY) =================
+const MM_RAW = {"ch1": {"title": "第 1 章 人工智能绪论 · 详尽思维导图", "filename": "思维导图_第1章_人工智能绪论.html", "root": {"t": "第 1 章\n人工智能绪论", "c": [{"t": "1.1 人工智能的基本概念", "c": [{"t": "1.1.1 智能的概念", "c": [{"t": "自然界四大奥秘：物质本质、宇宙起源、生命本质、智能发生"}, {"t": "智能 = 知识 + 智力", "tag": "hot", "c": [{"t": "知识：是一切智能行为的基础", "tag": "hot"}, {"t": "智力：获取并应用知识求解问题的能力", "tag": "hot"}]}, {"t": "智能三大流派", "tag": "hot", "c": [{"t": "思维理论：智能的核心是思维"}, {"t": "知识阈值理论：智能取决于知识的数量及一般化程度"}, {"t": "进化理论：用控制取代知识的表示"}]}]}, {"t": "1.1.2 智能的特征", "c": [{"t": "四大核心特征：感知、记忆与思维、学习、行为表达", "tag": "hot"}, {"t": "感知（信息输入）：人类外部信息 >80% 来自视觉、10% 来自听觉", "tag": "warn"}, {"t": "三种思维方式对比", "tag": "hot", "c": [{"t": "逻辑思维（抽象）：依靠逻辑、串行、易形式化、严密可靠", "tag": "hot"}, {"t": "形象思维（直感）：依据直觉、并行协同、形式化困难、信息残缺仍可得满意结果", "tag": "hot"}, {"t": "顿悟思维（灵感）：不定期突发、非线性独创与模糊、穿插前两者间", "tag": "hot"}]}, {"t": "学习能力：可有意识/无意识、有教师指导/自主实践"}]}, {"t": "1.1.3 人工智能与图灵测试", "c": [{"t": "20 世纪三大科技成就：空间技术、原子能技术、人工智能"}, {"t": "人工智能定义：用人工方法在计算机上实现的智能", "tag": "hot"}, {"t": "AI 学科定义：研究构造智能机器或智能系统，模拟、延伸、扩展人类智能", "tag": "hot"}, {"t": "图灵测试（1950 图灵）：隔室与人、机对话，分不出谁是机器即具智能", "tag": "hot"}, {"t": "中文屋实验（1980 塞尔）：纯符号匹配 ≠ 理解，通过图灵测试不能说明机器能思维", "tag": "warn"}]}]}, {"t": "1.2 人工智能的发展简史", "c": [{"t": "1.2.1 孕育期（1956 之前）", "c": [{"t": "逻辑先驱：亚里士多德（三段论）、培根（归纳法）"}, {"t": "数理基础：莱布尼茨（万能符号/推理计算）、布尔（符号推理法则）"}, {"t": "计算与神经模型：1936 图灵（图灵机）；1943 麦克洛奇 & 匹兹（M-P 模型）", "tag": "hot"}, {"t": "第一台电子计算机：1937–1941 ABC（阿塔纳索夫-贝瑞），非 1946 ENIAC！", "tag": "warn"}]}, {"t": "1.2.2 诞生与发展（1956 后）", "c": [{"t": "学科诞生：1956 夏达特茅斯会议，经麦卡锡提议正式采用 AI", "tag": "hot"}, {"t": "四位发起人：麦卡锡、明斯基、洛切斯特、香农（图灵 1954 已逝未参会！）", "tag": "warn"}, {"t": "人物称号：麦卡锡 = AI 之父；图灵 = AI 先驱", "tag": "warn"}, {"t": "会后三大研究组：Carnegie RAND（纽厄尔/西蒙）、MIT（明斯基/麦卡锡）、IBM（塞缪尔）"}, {"t": "重要节点：1969 成立 IJCAI；1977 费根鲍姆提出“知识工程”；1981 日本第五代机（1991 PSI-3）", "tag": "hot"}]}, {"t": "1.2.3 中国 AI 里程碑", "c": [{"t": "1978 年：“智能模拟”列入国家科技发展规划", "tag": "hot"}, {"t": "1981 年：成立中国人工智能学会", "tag": "hot"}, {"t": "吴文俊院士：“吴方法”（将几何代数化用于机器定理证明）", "tag": "hot"}]}]}, {"t": "1.3 AI 研究的五大基本内容", "tag": "hot", "c": [{"t": "① 知识表示：将人类知识形式化或模型化", "tag": "hot", "c": [{"t": "符号表示法：一阶谓词逻辑、产生式、框架、语义网络", "tag": "hot"}, {"t": "连接机制表示法：人工神经网络（隐式分布表示）", "tag": "hot"}]}, {"t": "② 机器感知：以机器视觉与机器听觉为主（外部刺激 → 语言/符号心理量，信息输入）", "tag": "hot"}, {"t": "③ 机器思维：对感知外部信息与内部工作信息进行有目的处理"}, {"t": "④ 机器学习：使计算机具类似人学习能力，自动获取知识并改善性能（1957 感知机）", "tag": "hot"}, {"t": "⑤ 机器行为：计算机的“说、写、画”等表达能力（信息输出）", "tag": "warn"}]}, {"t": "1.4 AI 的主要研究领域", "c": [{"t": "定理证明与博弈", "c": [{"t": "自动定理证明", "c": [{"t": "实质：证明由前提 P 得到结论 Q 的永真性", "tag": "warn"}, {"t": "1958 王浩：证明命题演算全部 220 条、谓词演算 150 条的 85%"}, {"t": "1965 鲁宾逊：归结原理；吴文俊：“吴方法”几何代数化", "tag": "hot"}]}, {"t": "博弈与智能游戏", "c": [{"t": "1956 塞缪尔跳棋；1991 Deep Thought 2（1:1 约翰森）"}, {"t": "IBM 深蓝 vs 卡斯帕罗夫：1996 负（2:4），1997 胜（3.5:2.5）", "tag": "warn"}, {"t": "围棋 AlphaGo：2016.2（5:0 樊麾），2016.3（4:1 李世石）", "tag": "hot"}]}]}, {"t": "感知与语言理解", "c": [{"t": "模式识别：对象描述与分类（文字/车牌、人脸、物体识别）"}, {"t": "机器视觉 / 计算机视觉：代替人眼测量与判断（工业检测/装配/识别）"}, {"t": "自然语言理解（NLU）：问答、摘要、翻译（1957 俄译英误译笑话；1966 资助中断；2012 微软同声传译）"}]}, {"t": "专家系统、学习与挖掘", "c": [{"t": "六大经典专家系统（水平可达甚至超过人类专家）", "tag": "hot", "c": [{"t": "1965 DENDRAL（首个，费根鲍姆）：化合物分子结构分析", "tag": "hot"}, {"t": "1971 MYCSYMA：数学求解；CASNET：青光眼诊断治疗"}, {"t": "1972 MYCIN（肖特里菲）：感染性疾病诊断治疗", "tag": "hot"}, {"t": "1976 PROSPECTOR：探矿（1980 发现钼矿，主观 Bayes）", "tag": "hot"}, {"t": "1981 AM：数论概念与定理发现"}]}, {"t": "深度学习与神经网络", "c": [{"t": "ANN 三特点：广泛连接、并行分布存储与处理、自适应学习（强容错）", "tag": "hot"}, {"t": "2012 吴恩达 Google Brain：16000 CPU 10 亿连接自动识猫；2013 MIT 十大技术之首"}]}, {"t": "数据挖掘与检索", "c": [{"t": "数据挖掘四步：数据预处理 → 建模 → 模型评估 → 模型应用", "tag": "hot"}, {"t": "智能信息检索三功能：理解自然语言、具推理能力、有常识知识"}]}]}, {"t": "机器人、优化与分布式 AI", "c": [{"t": "机器人三代演进：程序控制（1代）→ 自适应（2代）→ 智能机器人（现代）（早期：尤尼梅特/沃莎特兰）", "tag": "hot"}, {"t": "自动驾驶：2009–2012 谷歌研发测试、内华达州首个上路许可"}, {"t": "组合优化与 NP 完全问题：TSP/调度；求解时间随规模呈指数增长", "tag": "warn"}, {"t": "自动程序设计：程序综合（只告“做什么”不告“怎么做”）+ 正确性验证；2014 Sketch", "tag": "warn"}, {"t": "分布式 AI 与 MAS：鲁棒性为质量标准、具互操作性；含分布式问题求解 + 多智能体协调", "tag": "hot"}]}, {"t": "智能控制、辅助与系统", "c": [{"t": "智能控制（1965 傅京孙）", "c": [{"t": "两特点：非数学广义模型+传统数学模型混合；核心在高层决策规划"}, {"t": "三类型：专家智能控制、模糊控制、神经网络控制", "tag": "hot"}]}, {"t": "ICAD（4 方面）：设计自动化、智能交互、智能图形学、自动数据采集"}, {"t": "ICAI（4 组成）：专门知识、教导策略、学生模型、自然语言接口（具 8 智能特征）"}, {"t": "智能仿真 / 智能管理与决策（传统 DSS + 智能部件）/ 智能多媒体"}, {"t": "智能操作系统三大特点：并行性、分布性、智能性", "tag": "hot"}, {"t": "智能计算机系统 / 智能通信 / 智能网络 / 人工生命"}]}]}]}}, "ch2": {"title": "第 2 章 知识表示方法 · 详尽思维导图", "filename": "思维导图_第2章_知识表示方法.html", "root": {"t": "第 2 章\n知识表示方法", "c": [{"t": "2.1 知识与知识表示概念", "c": [{"t": "2.1.1 知识的概念", "c": [{"t": "数据 → 信息 → 知识：对客观世界的认识与经验"}, {"t": "结构观：把有关信息关联在一起形成的信息结构"}]}, {"t": "2.1.2 知识的三大特性", "tag": "hot", "c": [{"t": "① 相对正确性：特定条件与环境下正确（十进制 1+1=2 vs 二进制 1+1=10）", "tag": "hot"}, {"t": "② 不确定性（四来源）：随机性、模糊性、经验性、不完全性", "tag": "hot"}, {"t": "③ 可表示性与可利用性：可用适当形式表示并被计算机利用"}]}, {"t": "2.1.3 知识的四大分类", "c": [{"t": "按作用范围：常识性知识 vs 领域性知识"}, {"t": "按作用效果：事实性知识、过程性知识、控制性知识", "tag": "hot"}, {"t": "按结构与形式：逻辑性知识 vs 形象性知识"}, {"t": "按确定性：确定性知识 vs 不确定性知识"}]}, {"t": "2.1.4 知识表示与四原则", "c": [{"t": "定义：将人类知识形式化或模型化为计算机可接受的数据结构", "tag": "hot"}, {"t": "选择四原则：充分表示领域知识、利于知识利用、便于组织维护管理、便于理解与实现", "tag": "hot"}, {"t": "两大表示法：符号表示法 vs 连接机制表示法"}]}]}, {"t": "2.2 一阶谓词逻辑表示法", "tag": "hot", "c": [{"t": "2.2.1 命题与逻辑分类", "c": [{"t": "逻辑分类：经典二值逻辑（命题逻辑、谓词逻辑）vs 非经典逻辑（三值/多值/模糊逻辑）"}, {"t": "命题：具有真假意义（T 或 F）的陈述句"}, {"t": "命题逻辑局限：无法表达命题内部结构、无法反映不同命题间的个体关系", "tag": "warn"}]}, {"t": "2.2.2 谓词与个体", "c": [{"t": "一般形式：P(x1, x2, ..., xn)，P 为谓词名，xi 为个体"}, {"t": "一阶 vs 高阶：个体只能是常量、变元、函数；个体若为谓词则属二阶/高阶谓词！", "tag": "warn"}]}, {"t": "2.2.3 谓词公式", "c": [{"t": "五大连接词与优先级：¬ > ∧ > ∨ > → > ↔", "tag": "warn"}, {"t": "两大翻译铁律", "tag": "hot", "c": [{"t": "全称量词 ∀（所有/凡是）→ 必配蕴含 → ：(∀x)(A(x) → B(x))", "tag": "hot"}, {"t": "存在量词 ∃（有些/存在）→ 必配合取 ∧ ：(∃x)(A(x) ∧ B(x))", "tag": "hot"}]}, {"t": "变元与辖域：紧跟量词的辖域内变元为约束变元，否则为自由变元"}, {"t": "量词次序不可随意交换：(∀x)(∃y) ≠ (∃y)(∀x)", "tag": "warn"}]}, {"t": "2.2.4 谓词公式的性质", "c": [{"t": "真值分类与核心陷阱", "tag": "hot", "c": [{"t": "永真（重言式）：所有解释下均为 T"}, {"t": "永假（矛盾式）：所有解释下均为 F"}, {"t": "可满足：至少存在一个解释为 T（注意：可满足不一定永真！）", "tag": "warn"}, {"t": "不可满足：等价于永假（无任何解释为 T）", "tag": "warn"}]}, {"t": "核心等价式：消蕴含 P→Q ⇔ ¬P∨Q；德·摩根律；分配律；量词转换律"}, {"t": "四大推理规则：P 规则（前提引入）、T 规则（结论引入）、CP 规则（附加前提）、反证法", "tag": "hot"}]}, {"t": "2.2.5 表示方法与示例", "c": [{"t": "表示步骤：定义谓词 → 确定个体/变元 → 连接词与量词组合"}, {"t": "机器人移箱规划 STRIPS（Fikes）：由前提表、删除表、添加表描述动作前后状态变化", "tag": "hot"}]}, {"t": "2.2.6 优缺点总结", "c": [{"t": "优点：自然性、精确性、严密性、容易实现", "tag": "hot"}, {"t": "缺点：不能表示不确定性知识、组合爆炸、效率低", "tag": "warn"}]}]}, {"t": "2.3 产生式表示法", "tag": "hot", "c": [{"t": "2.3.1 产生式与核心辨析", "c": [{"t": "起源与形式：1943 年 Post 提出；写作 IF P THEN Q（或 P → Q）"}, {"t": "事实表示：确定性事实用三元组 (对象, 属性, 值)；不确定性事实用四元组（加可信度）", "tag": "warn"}, {"t": "产生式 ≠ 逻辑蕴含式（两大核心区别）", "tag": "hot", "c": [{"t": "① 语义范围不同：产生式右部除逻辑结论外，还可含操作、动作、变换、算子", "tag": "hot"}, {"t": "② 精确度与匹配不同：蕴含式仅精确知识+精确匹配；产生式可表不精确知识+模糊匹配", "tag": "hot"}]}]}, {"t": "2.3.2 产生式系统三大组成", "tag": "hot", "c": [{"t": "① 规则库：存放领域产生式规则集合", "tag": "hot"}, {"t": "② 综合数据库（事实库 / 黑板）：存放初始事实、中间结论与最终结论", "tag": "hot"}, {"t": "③ 控制系统（推理机）：执行“匹配 → 冲突消解 → 执行规则”循环", "tag": "hot"}]}, {"t": "2.3.3 示例：动物识别系统", "c": [{"t": "15 条产生式规则识别 7 种动物：虎、金钱豹、斑马、长颈鹿、鸵鸟、企鹅、信天翁"}, {"t": "演示正向推理如何不断将新事实写入综合数据库"}]}, {"t": "2.3.4 优缺点与适用范围", "c": [{"t": "优点：自然性、模块性、有效性、清晰性", "tag": "hot"}, {"t": "缺点：效率不高、不能表达结构性知识（最大短板！）", "tag": "warn"}, {"t": "适用三类知识：无严格数学模型的经验性知识、模块化独立知识、过程与数据分离领域"}]}]}, {"t": "2.4 框架表示法（1975 Minsky）", "c": [{"t": "2.4.1 框架的一般结构", "c": [{"t": "四级组成：框架名 〈...〉 → 槽（Slot）→ 侧面（Facet）→ 侧面值", "tag": "hot"}, {"t": "框架类型：类框架 vs 事例框架（具体实例）"}, {"t": "继承与过程：继承槽 ISA / AKO；默认值（Default）；触发过程（IF-NEEDED / IF-ADDED）", "tag": "hot"}]}, {"t": "2.4.2 经典示例（必会书写规范）", "c": [{"t": "〈教师〉与〈教师-1〉（夏冰）：演示继承槽、基本属性槽与嵌套子框架 〈adr-1〉〈sal-1〉"}, {"t": "〈地震〉框架：演示自然灾害继承与波速比、水氡含量、地形改变等多级子槽"}]}, {"t": "2.4.3 优缺点总结", "c": [{"t": "优点：结构性、继承性、自然性", "tag": "hot"}, {"t": "缺点：缺乏严密的形式推理体系", "tag": "warn"}]}]}, {"t": "2.5 语义网络表示法（1968 Quillian）", "c": [{"t": "2.5.1 基本概念：带标识的有向图（结点表概念/实体/属性，有向弧表语义联系）", "tag": "hot"}, {"t": "2.5.2 基本命题与核心弧", "tag": "hot", "c": [{"t": "ISA 弧：实例 → 类（如：我的饭桌 —ISA→ 桌子）", "tag": "warn"}, {"t": "AKO 弧：子类 → 父类（如：桌子 —AKO→ 家具）", "tag": "warn"}, {"t": "part-of 弧：部分 → 整体（如：桌腿 —part-of→ 我的饭桌）", "tag": "warn"}, {"t": "多元关系：引入情况/事件结点（如“给予”事件连施事、受事、客体）"}]}, {"t": "2.5.3 连接词表示", "c": [{"t": "合取：多条弧共享结点；析取：标注 DIS；否定：标注 ¬"}, {"t": "蕴含：采用 ANTE（前件）与 CONSE（后件）弧表示", "tag": "warn"}]}, {"t": "2.5.4 变元与量词表示", "c": [{"t": "存在量词 ∃：用 ISA 弧直接指向所属类结点", "tag": "hot"}, {"t": "全称量词 ∀：采用分块方法（GS 全局空间、G 命题结点、FORM 形成弧、∀ 空间）", "tag": "warn"}]}, {"t": "2.5.5 推理过程与示例", "c": [{"t": "继承推理示例：小贝贝 —ISA→ 大象 —color→ 灰色（沿 ISA 向上继承）", "tag": "hot"}, {"t": "匹配推理：把待解问题网络与知识库语义网络做子图匹配"}]}, {"t": "2.5.6 优缺点总结", "c": [{"t": "优点：结构性、联想性、自然性", "tag": "hot"}, {"t": "缺点：非严格性、处理复杂", "tag": "warn"}]}]}]}}, "ch3": {"title": "第 3 章 确定性推理方法 · 详尽思维导图", "filename": "思维导图_第3章_确定性推理方法.html", "root": {"t": "第 3 章\n确定性推理方法\n（≥30分核心）", "c": [{"t": "3.1 推理的基本概念", "c": [{"t": "3.1.1 推理定义：从已知事实（证据）出发，运用领域知识推出新结论的思维过程"}, {"t": "3.1.2 推理方式及其分类", "c": [{"t": "按逻辑基础", "c": [{"t": "演绎推理：一般 → 个别（三段论，保真）", "tag": "hot"}, {"t": "归纳推理：个别 → 一般（分完全归纳与不完全归纳）"}, {"t": "默认推理（缺省推理）：知识不完全时做假设，属于非单调推理！", "tag": "warn"}]}, {"t": "按知识确定性：确定性推理 vs 不确定性推理"}, {"t": "按单调性：单调推理（新结论不推翻旧结论）vs 非单调推理"}, {"t": "经典逻辑推理三大类：自然演绎推理、归结演绎推理、与/或形演绎推理", "tag": "hot"}]}, {"t": "3.1.3 推理的方向（四大方向）", "tag": "hot", "c": [{"t": "正向推理（事实驱动）", "c": [{"t": "流程：已知事实 → 匹配规则 → 推出结论"}, {"t": "优缺点：简单易实现；缺点目的性不强、效率低", "tag": "hot"}, {"t": "需解决 3 问题：如何选规则、如何匹配、如何冲突消解"}]}, {"t": "逆向推理（目标驱动）", "c": [{"t": "流程：假设目标 → 反向找规则与子目标 → 找证据验证"}, {"t": "优缺点：目的性强、利于向用户解释；缺点起始目标选择盲目、实现比正向更复杂！", "tag": "warn"}]}, {"t": "混合推理：正反向先后交替进行（先正后逆 / 先逆后正）", "tag": "hot"}, {"t": "双向推理：正逆向同时进行，直到在中间某步“碰头”", "tag": "hot"}]}, {"t": "3.1.4 冲突消解策略（7 种）", "c": [{"t": "① 专一性/针对性排序：条件越具体越优先（如 r2:A1∧A2∧A3∧A4 优于 r1:A1∧A2）", "tag": "hot"}, {"t": "② 新近性排序（优先用刚生成的新事实）；③ 上下文限制"}, {"t": "④ 优先级排序；⑤ 规模排序；⑥ 就近/随机；⑦ 不重复使用"}]}]}, {"t": "3.2 自然演绎推理", "c": [{"t": "合法核心规则", "c": [{"t": "假言推理（肯定前件）：P, P→Q ⇒ Q", "tag": "hot"}, {"t": "拒取式（否定后件）：¬Q, P→Q ⇒ ¬P", "tag": "hot"}, {"t": "假言三段论 / 全称消去(US) / 存在消去(ES) / 存在引入(EG)"}]}, {"t": "两大常见逻辑谬误（必排雷！）", "tag": "warn", "c": [{"t": "否定前件谬误：¬P, P→Q ⇏ ¬Q", "tag": "warn"}, {"t": "肯定后件谬误：Q, P→Q ⇏ P", "tag": "warn"}]}, {"t": "优缺点：自然易懂、表达力强；主要缺点是易产生组合爆炸！", "tag": "warn"}]}, {"t": "3.3 谓词公式化为子句集（必考！）", "tag": "hot", "c": [{"t": "基本概念（必考名解/判断）", "tag": "hot", "c": [{"t": "原子：不能再分解的命题；文字：原子及其否定"}, {"t": "子句：文字的析取式（注意：单个文字本身也是子句！）", "tag": "warn"}, {"t": "空子句 NIL：不含任何文字的子句，它是永假的、不可满足的！", "tag": "warn"}, {"t": "子句集：子句构成的集合（子句之间是合取关系 ∧）"}]}, {"t": "9 步标准化口诀与细则", "tag": "hot", "c": [{"t": "① 消去 → 和 ↔（P→Q ⇔ ¬P∨Q；P↔Q ⇔ (¬P∨Q)∧(P∨¬Q)）", "tag": "hot"}, {"t": "② 否定 ¬ 内移：¬(∀x)P⇔(∃x)¬P、¬(∃x)P⇔(∀x)¬P，且 ∧ 与 ∨ 互换！", "tag": "warn"}, {"t": "③ 变量标准化：不同量词辖域的同名约束变元改名"}, {"t": "④ Skolem 化消 ∃：全称外→不冲突新常量；在 (∀x1..xk) 内→f(x1..xk)", "tag": "hot"}, {"t": "⑤ 化为前束范式：所有全称量词移至公式最前端"}, {"t": "⑥ 化为合取范式 CNF：利用分配律（或逆分配律提公因式）化为析取的合取", "tag": "hot"}, {"t": "⑦ 略去全称量词 ∀"}, {"t": "⑧ 消去合取词 ∧，拆成子句集 {C1, C2, ...}"}, {"t": "⑨ 子句变量再标准化：不同子句绝不能出现同名变元！", "tag": "warn"}]}, {"t": "三大必练教材原题", "c": [{"t": "例 2（标准 9 步）：(∀x)((∀y)P→¬(∀y)(Q→R)) → {¬P(x,f(x))∨Q(x,g(x)), ¬P(y,f(y))∨¬R(y,g(y))}", "tag": "hot"}, {"t": "例 3（逆分配律）：提取公因式 Q(x) → {Q(x), P(y)∨S(y,f(y)), P(w)∨B(w)}", "tag": "hot"}, {"t": "例 4（前件含 ∀z 陷阱）：(∃x)→b，前件 ∀z 取非变 ∃z，避开 f 用 g(y)！", "tag": "warn"}]}, {"t": "定理 3.1：原谓词公式与子句集不一定逻辑等价，只在不可满足性上充要等价！", "tag": "warn"}]}, {"t": "3.4 海伯伦（Herbrand）定理", "c": [{"t": "定义 3.1（H 域构造）", "c": [{"t": "H0 = S 中所有个体常量；若无常量则补指定常量 α（H 域绝非空集！）", "tag": "warn"}, {"t": "Hi+1 = Hi ∪ {所有 n 元函数作用于 Hi 元素}；H = H∞"}, {"t": "规模判定：无函数符号 → H 域有限集；有函数符号 → H 域无穷集（例 5–8）", "tag": "hot"}]}, {"t": "基子句与原子集：用 H 域元素替换变元得基子句/基原子"}, {"t": "定理 3.2（海伯伦定理）：子句集不可满足 ⇔ 存在一个有限的不可满足基子句集", "tag": "hot"}]}, {"t": "3.5 鲁宾逊归结原理（1965）", "tag": "hot", "c": [{"t": "基本思想：子句集间为合取，只要归结出空子句 NIL 即证 S 不可满足"}, {"t": "命题归结与三大核心定理/推论", "tag": "hot", "c": [{"t": "定义 3.3：消去 C1、C2 中互补文字 L1、L2，余部析取得归结式 C12"}, {"t": "定理 3.3：归结式 C12 是亲本 C1、C2 的逻辑结论", "tag": "hot"}, {"t": "推论 1（代替）：S1 不可满足 ⇒ S 不可满足（仅单向充分，不能删亲本！）", "tag": "warn"}, {"t": "推论 2（加入）：S1 不可满足 ⇔ S 不可满足（充要等价，归结式必须并入 S！）", "tag": "hot"}]}, {"t": "一阶谓词二元归结（定义 3.4）", "c": [{"t": "步骤：先保证无同名变元 → 求最一般合一 MGU σ → 消互补文字"}, {"t": "例 10（先换名再合一）：C2 换名 ¬P(b)∨R(y)，取 {b/x} 得 Q(a)∨R(y)", "tag": "hot"}, {"t": "例 11（同子句因子合并）：先对 C1 内部取 {f(a)/x} 合并，再与 C2 归结！", "tag": "warn"}]}, {"t": "半可判定性陷阱：未归结出 NIL 时，既不能说不可满足，也不能说可满足！", "tag": "warn"}]}, {"t": "3.6 归结反演（证明定理）", "tag": "hot", "c": [{"t": "标准 4 步流程", "tag": "hot", "c": [{"t": "① 已知前提表示为谓词公式 F"}, {"t": "② 待证结论 Q 取反得 ¬Q"}, {"t": "③ {F, ¬Q} 化为子句集 S"}, {"t": "④ 反复归结并将归结式并入 S，推出 NIL 证得 Q 为真", "tag": "hot"}]}, {"t": "教材经典原题", "c": [{"t": "例 12（招聘 A/B/C）：加 ¬P(C) 经 3 步归结推出 NIL 证必录 C", "tag": "hot"}, {"t": "例 13（亲属关系）：原结论 ¬brother(Mary,Tom) 取反得 brother(Mary,Tom) → 3 步推 NIL", "tag": "hot"}]}]}, {"t": "3.7 归结反演求解问题（ANSWER 法）", "tag": "hot", "c": [{"t": "标准 5 步流程", "tag": "hot", "c": [{"t": "① 前提 F 化为子句集 S"}, {"t": "② 问题 Q 取反并与 ANSWER 析取：¬Q ∨ ANSWER", "tag": "hot"}, {"t": "③ 并入子句集得 S'"}, {"t": "④ 反复应用归结原理"}, {"t": "⑤ 推出仅含 ANSWER(答案) 的子句即为所求！", "tag": "hot"}]}, {"t": "例 14（小张的老师是谁）：加 ¬T(u,Zhang)∨ANSWER(u) → 归结树推出 ANSWER(Wang) = 王先生", "tag": "hot"}]}]}}, "ch4": {"title": "第 4 章 不确定性推理方法 · 详尽思维导图", "filename": "思维导图_第4章_不确定性推理方法.html", "root": {"t": "第 4 章\n不确定性推理方法\n（非概率全重点）", "c": [{"t": "4.1 不确定性推理基本概念", "tag": "hot", "c": [{"t": "定义：从不确定初始证据出发，运用不确定知识，推出合理或近乎合理不确定结论的思维过程", "tag": "hot"}, {"t": "必须解决的 5 大基本问题", "tag": "hot", "c": [{"t": "① 不确定性表示与量度：知识的静态强度 vs 证据的动态强度", "tag": "hot"}, {"t": "② 不确定性匹配算法（算相似程度）与阈值选择（相似限度）", "tag": "hot"}, {"t": "③ 组合证据不确定性的计算算法"}, {"t": "④ 不确定性的传递算法"}, {"t": "⑤ 结论不确定性的合成算法"}]}, {"t": "不确定性量度的 4 项要求", "c": [{"t": "能充分表达不确定性程度；取值范围便于专家估计"}, {"t": "便于传递计算且不越界；具有直观语义与理论依据"}]}]}, {"t": "4.2–4.3 概率 & 主观 Bayes（✂️ 老师明确不考概率计算）", "tag": "skip", "collapsed": true, "c": [{"t": "4.2 经典概率 & 逆概率（Bayes 公式）：仅了解概念，不考计算", "tag": "skip"}, {"t": "4.3 主观 Bayes（Duda & Hart）：只需记住用于 PROSPECTOR 探矿专家系统（LS/LN 不考计算）", "tag": "skip"}]}, {"t": "4.4 可信度方法（C-F 模型）", "tag": "hot", "c": [{"t": "4.4.1 可信度概念", "c": [{"t": "起源：1975 肖特里菲（Shortliffe）提出，用于 MYCIN 医疗专家系统", "tag": "hot"}, {"t": "含义：根据经验对某事物/现象为真的相信程度"}, {"t": "取值范围：静态 CF(H,E) 与动态 CF(E) 均 ∈ [-1, 1]（>0 为真，<0 为假，=0 无关/未知）", "tag": "hot"}]}, {"t": "4.4.2 C-F 模型三大核心算法", "c": [{"t": "① 组合证据算法：AND（合取）取 min；OR（析取）取 max", "tag": "hot"}, {"t": "② 不确定性传递算法：CF(H) = CF(H,E) × max{0, CF(E)}", "tag": "hot", "c": [{"t": "必防陷阱：当 CF(E) ≤ 0 时，CF(H) = 0（不传递负证据！）", "tag": "warn"}]}, {"t": "③ 结论不确定性合成（多条规则同推 H）", "tag": "hot", "c": [{"t": "同非负（CF1≥0, CF2≥0）：CF12 = CF1 + CF2 − CF1·CF2", "tag": "hot"}, {"t": "同负数（CF1<0, CF2<0）：CF12 = CF1 + CF2 + CF1·CF2（⚠️ 中间是加号！）", "tag": "warn"}, {"t": "异号（CF1·CF2 < 0）：CF12 = (CF1 + CF2) / (1 − min{|CF1|, |CF2|})", "tag": "hot"}]}]}]}, {"t": "4.5 证据理论（D-S 理论）", "tag": "hot", "c": [{"t": "4.5.1 概率分配函数 M(A)", "c": [{"t": "样本空间 D 含 n 个互斥元素 → 共有 2^n 个子集（幂集 2^D）", "tag": "warn"}, {"t": "两条公理：M(∅) = 0 且 ∑_{A⊆D} M(A) = 1", "tag": "hot"}, {"t": "区别于经典概率：单元素子集的 M 之和可以小于 1（剩余分配给多元素子集或全集 D）！", "tag": "warn"}]}, {"t": "4.5.2 信任函数 Bel(A)（下限）", "c": [{"t": "定义：Bel(A) = ∑_{B⊆A} M(B)，表示对 A 为真的总信任度", "tag": "hot"}]}, {"t": "4.5.3 似然函数 Pl(A)（上限）", "c": [{"t": "定义：Pl(A) = 1 − Bel(¬A) = ∑_{B∩A≠∅} M(B)，表示对 A 非假的信任度", "tag": "hot"}, {"t": "别称：又称上限函数或“不可驳斥函数”", "tag": "warn"}]}, {"t": "4.5.4 Bel 与 Pl 的关系", "c": [{"t": "恒有 Bel(A) ≤ Pl(A)，构成信任区间 [Bel(A), Pl(A)]", "tag": "hot"}, {"t": "区间宽度 Pl(A) − Bel(A) 反映对 A 的不确定性（无知程度）"}]}, {"t": "4.5.5 正交和（多源证据组合 M = M1 ⊕ M2）", "c": [{"t": "冲突系数：K = ∑_{X∩Y=∅} M1(X)·M2(Y)", "tag": "hot"}, {"t": "K ≠ 1 时：M(A) = [1 / (1 − K)] · ∑_{X∩Y=A} M1(X)·M2(Y)", "tag": "hot"}, {"t": "K = 1 时：两证据完全矛盾，无正交和（不能组合！）", "tag": "warn"}, {"t": "PPT 原题 D={黑,白}：K=0.28, 1−K=0.72 → M(黑)≈0.722, M(白)≈0.222, M(D)≈0.056"}]}, {"t": "4.5.6 D-S 推理 4 步骤：建样本空间与 M → 正交和组合 → 算 Bel 与 Pl → 按信任区间决策", "tag": "hot"}]}, {"t": "4.6 模糊推理方法", "tag": "hot", "c": [{"t": "4.6.1 提出与发展：1965 Zadeh（扎德）提模糊集合；1974 Mamdani 首次用于蒸汽机控制", "tag": "hot"}, {"t": "4.6.2 模糊集合与隶属度", "c": [{"t": "隶属度 μ_A(x) ∈ [0, 1]，全体构成隶属函数", "tag": "hot"}, {"t": "3 种表示法：Zadeh 表示法、序偶表示法、向量表示法"}, {"t": "4 种隶属函数确定法：模糊统计法、专家经验法、二元对比排序法、基本概念扩充法", "tag": "hot"}]}, {"t": "4.6.3 模糊集合运算", "c": [{"t": "基本运算：交 min、并 max、补 1 − μ", "tag": "hot"}, {"t": "扩展运算：代数积 ab、代数和 a+b−ab、有界和 min(1, a+b)、有界积 max(0, a+b−1)", "tag": "warn"}]}, {"t": "4.6.4 模糊关系与合成", "c": [{"t": "模糊关系矩阵：R = A^T × B（r_ij = min(a_i, b_j)）"}, {"t": "模糊合成 B' = A' ∘ R：最大-最小合成（先逐项取 min，再取 max！）", "tag": "hot"}]}, {"t": "4.6.5 模糊推理规则", "c": [{"t": "单规则 IF A THEN B 求模糊关系 R（例 10）"}, {"t": "多规则总模糊关系：R = R1 ∪ R2 ∪ ... ∪ RN（逐元素取并集 max！）", "tag": "warn"}, {"t": "双输入单输出规则合成（例 11）"}]}, {"t": "4.6.6 模糊决策（解模糊 / 清晰化）", "c": [{"t": "三大方法：最大隶属度法、加权平均判决法 ∑(u_i·μ_i)/∑μ_i、中位数法", "tag": "hot"}, {"t": "三项评价准则：有效性、简便性、鲁棒性", "tag": "hot"}]}, {"t": "4.6.7 应用例 12（温度→风门开度）：B'=(0,0,0.3,0.6,0.8) → 最大隶属度=5，加权平均≈4.29(取4)", "tag": "hot"}]}, {"t": "4.7 模糊控制", "c": [{"t": "发展与系统组成", "c": [{"t": "1987 日本日立（Hitachi）地铁模糊控制系统；适用于难建精确数学模型的非线性对象"}, {"t": "四大部件：模糊化接口 + 知识库（数据库/规则库）+ 模糊推理机 + 解模糊接口", "tag": "hot"}]}, {"t": "4.7.1 输入输出与模糊化", "c": [{"t": "别称：模糊控制器又称“模糊语言控制器”", "tag": "warn"}, {"t": "典型变量：误差 e、误差变化率 ec 为输入；控制量增量 Δu 为输出"}, {"t": "7 档语言词集：{NB, NM, NS, O, PS, PM, PB}（负大/中/小、零、正小/中/大）", "tag": "hot"}, {"t": "精确量经量化因子映射论域并查隶属度表完成模糊化"}]}, {"t": "4.7.2 模糊控制规则：源于领域专家与熟练操作员经验（如水温控制规则）"}, {"t": "4.7.3 工程实现对比", "c": [{"t": "大型系统：在线“软件模糊推理法”"}, {"t": "实时单片机系统：离线算好模糊控制表（表 4.6）+ 在线“查表法”", "tag": "hot"}]}, {"t": "4.7.4 全自动洗衣机案例：检测衣物量/质料/水温/浑浊度 → 推理洗涤时间/水流强度/漂洗次数（表 4.7）"}]}]}}};
+const MM_PALETTE = [
+  { stroke: "#2563eb" }, { stroke: "#059669" }, { stroke: "#7c3aed" },
+  { stroke: "#ea580c" }, { stroke: "#0891b2" }, { stroke: "#db2777" }, { stroke: "#4f46e5" }
+];
+const mmTrees = {};
+const mmIndices = {};
+let mmCurKey = "ch1";
+let mmInited = false;
+let mmEventsBound = false;
+const mmState = {
+  scale: 0.9, tx: 24, ty: 20, bounds: { w: 1200, h: 800 },
+  reciteMode: false, focusHot: false, searchKw: "",
+  matches: new Set(), matchAncestors: new Set()
+};
+
+function mmBuildTree(key) {
+  if (mmTrees[key]) return;
+  const root = JSON.parse(JSON.stringify(MM_RAW[key].root));
+  const idx = new Map();
+  let seq = 1;
+  function walk(nd, depth, bIdx, parent) {
+    nd.id = key + "_n" + (seq++);
+    nd.depth = depth;
+    nd.parent = parent;
+    nd.branchIdx = depth === 1 ? bIdx : (parent ? parent.branchIdx : -1);
+    nd.collapsed = Boolean(nd.collapsed);
+    nd.revealed = false;
+    idx.set(nd.id, nd);
+    if (Array.isArray(nd.c)) nd.c.forEach((ch, i) => walk(ch, depth + 1, depth === 0 ? i : nd.branchIdx, nd));
+  }
+  walk(root, 0, -1, null);
+  mmTrees[key] = root;
+  mmIndices[key] = idx;
+}
+
+let mmCanvasCtx = null;
+function mmGetCtx() {
+  if (!mmCanvasCtx) {
+    const c = document.createElement("canvas");
+    mmCanvasCtx = c.getContext("2d");
+  }
+  return mmCanvasCtx;
+}
+function mmWrap(text, fs, fw, maxW) {
+  const ctx = mmGetCtx();
+  ctx.font = `${fw} ${fs}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+  const lines = [];
+  for (const para of String(text).split("\n")) {
+    let cur = "";
+    for (const ch of para) {
+      const test = cur + ch;
+      if (ctx.measureText(test).width > maxW && cur.length > 0) { lines.push(cur); cur = ch; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+  }
+  const actualW = Math.max(...lines.map(l => ctx.measureText(l).width), 40);
+  return { lines, textW: Math.ceil(actualW) };
+}
+function mmMeasure(nd) {
+  const isR = nd.depth === 0, isL1 = nd.depth === 1, isL2 = nd.depth === 2;
+  const fs = isR ? 17 : isL1 ? 14.5 : isL2 ? 13.2 : 12.6;
+  const fw = (isR || isL1) ? "700" : isL2 ? "600" : "500";
+  const maxW = isR ? 190 : isL1 ? 225 : isL2 ? 260 : 320;
+  const padX = isR ? 18 : isL1 ? 14 : 11;
+  const padY = isR ? 13 : isL1 ? 9 : 7;
+  const lineH = Math.round(fs * 1.44);
+  const pre = nd.tag === "hot" ? "🔥 " : nd.tag === "warn" ? "⚠️ " : nd.tag === "skip" ? "✂️ " : "";
+  const { lines, textW } = mmWrap(pre + nd.t, fs, fw, maxW);
+  nd.fs = fs; nd.fw = fw; nd.lineH = lineH; nd.lines = lines; nd.padX = padX; nd.padY = padY;
+  nd.w = textW + padX * 2 + (nd.depth > 0 ? 4 : 0);
+  nd.h = lines.length * lineH + padY * 2;
+}
+function mmCountDesc(nd) {
+  if (!nd.c || !nd.c.length) return 0;
+  return nd.c.reduce((s, ch) => s + 1 + mmCountDesc(ch), 0);
+}
+function mmIsLeaf(nd) { return !nd.c || nd.c.length === 0; }
+function mmSubH(nd) {
+  mmMeasure(nd);
+  if (nd.collapsed || mmIsLeaf(nd)) { nd.subH = nd.h; return nd.subH; }
+  let sum = 0;
+  nd.c.forEach((ch, i) => { sum += mmSubH(ch) + (i > 0 ? 10 : 0); });
+  nd.subH = Math.max(nd.h, sum);
+  return nd.subH;
+}
+function mmAssign(nd, x, topY) {
+  nd.x = x;
+  nd.y = topY + (nd.subH - nd.h) / 2;
+  if (nd.collapsed || mmIsLeaf(nd)) return;
+  const gaps = [56, 46, 38, 32, 28, 26];
+  const childX = x + nd.w + gaps[Math.min(nd.depth, gaps.length - 1)];
+  let cTot = 0;
+  nd.c.forEach((ch, i) => { cTot += ch.subH + (i > 0 ? 10 : 0); });
+  let curY = topY + (nd.subH - cTot) / 2;
+  nd.c.forEach(ch => { mmAssign(ch, childX, curY); curY += ch.subH + 10; });
+}
+function mmHasHot(nd) {
+  if (nd.tag === "hot" || nd.tag === "warn") return true;
+  return nd.c ? nd.c.some(mmHasHot) : false;
+}
+function mmShouldDim(nd) {
+  if (mmState.searchKw) return !mmState.matches.has(nd.id) && !mmState.matchAncestors.has(nd.id);
+  if (mmState.focusHot && nd.depth > 0) return !mmHasHot(nd);
+  return false;
+}
+function mmPal(nd) {
+  if (nd.tag === "skip") return { stroke: "#94a3b8" };
+  return MM_PALETTE[Math.max(0, nd.branchIdx) % MM_PALETTE.length];
+}
+function mmApplyTransform() {
+  const vp = document.getElementById("mmViewport");
+  if (vp) vp.setAttribute("transform", `translate(${mmState.tx},${mmState.ty}) scale(${mmState.scale})`);
+  const st = document.getElementById("mmStat");
+  if (st) st.textContent = st.textContent.replace(/缩放 \d+%/, `缩放 ${Math.round(mmState.scale * 100)}%`);
+}
+function mmFitView() {
+  const stage = document.getElementById("mmStage");
+  if (!stage) return;
+  const sw = stage.clientWidth || 1080, sh = stage.clientHeight || 560;
+  const bw = mmState.bounds.w, bh = mmState.bounds.h;
+  const scale = Math.min(1.05, Math.max(0.24, Math.min((sw - 32) / bw, (sh - 32) / bh)));
+  mmState.scale = scale;
+  mmState.tx = Math.max(14, (sw - bw * scale) / 2);
+  mmState.ty = Math.max(14, (sh - bh * scale) / 2);
+  mmApplyTransform();
+}
+function mmSmartInitView() {
+  const stage = document.getElementById("mmStage");
+  if (!stage) return;
+  const sw = stage.clientWidth || 1080, sh = stage.clientHeight || 560;
+  const bw = mmState.bounds.w, bh = mmState.bounds.h;
+  const fit = Math.min((sw - 32) / bw, (sh - 32) / bh);
+  if (fit >= 0.68) { mmFitView(); }
+  else {
+    mmState.scale = Math.min(0.92, Math.max(0.72, (sw - 40) / bw));
+    mmState.tx = 20; mmState.ty = 18;
+    mmApplyTransform();
+  }
+}
+function mmReset100() { mmState.scale = 1; mmState.tx = 24; mmState.ty = 20; mmApplyTransform(); }
+function mmZoomBy(f, cx, cy) {
+  const stage = document.getElementById("mmStage");
+  if (!stage) return;
+  const rect = stage.getBoundingClientRect();
+  const px = cx !== undefined ? cx - rect.left : rect.width / 2;
+  const py = cy !== undefined ? cy - rect.top : rect.height / 2;
+  const next = Math.min(2.4, Math.max(0.2, mmState.scale * f));
+  const r = next / mmState.scale;
+  mmState.tx = px - (px - mmState.tx) * r;
+  mmState.ty = py - (py - mmState.ty) * r;
+  mmState.scale = next;
+  mmApplyTransform();
+}
+
+function mmRender(fitMode) {
+  mmBuildTree(mmCurKey);
+  const root = mmTrees[mmCurKey];
+  const idx = mmIndices[mmCurKey];
+  const isDark = document.body.classList.contains("dark");
+  mmSubH(root);
+  mmAssign(root, 32, 32);
+
+  const vis = [], edges = [];
+  (function walk(nd) {
+    vis.push(nd);
+    if (!nd.collapsed && nd.c) nd.c.forEach(ch => { edges.push([nd, ch]); walk(ch); });
+  })(root);
+
+  let maxX = 0, maxY = 0;
+  vis.forEach(nd => {
+    if (nd.x + nd.w > maxX) maxX = nd.x + nd.w;
+    if (nd.y + nd.h > maxY) maxY = nd.y + nd.h;
+  });
+  mmState.bounds = { w: maxX + 56, h: maxY + 56 };
+
+  const edgeSvg = edges.map(([p, c]) => {
+    const pal = mmPal(c);
+    const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = c.x, y2 = c.y + c.h / 2, mx = (x1 + x2) / 2;
+    const dash = c.tag === "skip" ? ' stroke-dasharray="5,4"' : "";
+    const dim = mmShouldDim(c) ? ' opacity="0.2"' : "";
+    const sw = p.depth === 0 ? 2.6 : p.depth === 1 ? 2.0 : 1.5;
+    return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${pal.stroke}" stroke-width="${sw}"${dash}${dim}/>`;
+  }).join("");
+
+  const nodeSvg = vis.map(nd => {
+    const pal = mmPal(nd);
+    const isR = nd.depth === 0, isL1 = nd.depth === 1, leaf = mmIsLeaf(nd);
+    const hiddenLeaf = mmState.reciteMode && leaf && !nd.revealed && nd.tag !== "skip";
+    let bg, stroke, sw, tc, dash = "";
+    if (isR) { bg = isDark ? "#1e3a8a" : "#0f172a"; stroke = isDark ? "#60a5fa" : "#1d4ed8"; sw = 2.5; tc = "#ffffff"; }
+    else if (nd.tag === "skip") { bg = isDark ? "#1e293b" : "#f1f5f9"; stroke = "#94a3b8"; sw = 1.2; tc = isDark ? "#94a3b8" : "#64748b"; dash = ' stroke-dasharray="4,3"'; }
+    else if (isL1) { bg = pal.stroke; stroke = pal.stroke; sw = 1.5; tc = "#ffffff"; }
+    else if (nd.tag === "hot") { bg = isDark ? "#33161a" : "#fff5f5"; stroke = isDark ? "#f87171" : "#dc2626"; sw = 1.6; tc = isDark ? "#fecaca" : "#7f1d1d"; }
+    else if (nd.tag === "warn") { bg = isDark ? "#31230a" : "#fffbeb"; stroke = isDark ? "#fbbf24" : "#d97706"; sw = 1.6; tc = isDark ? "#fde68a" : "#78350f"; }
+    else { bg = isDark ? "#151d2e" : "#ffffff"; stroke = isDark ? "#334155" : "#cbd5e1"; sw = 1.2; tc = isDark ? "#e2e8f0" : "#1e293b"; }
+    if (hiddenLeaf) { bg = isDark ? "#334155" : "#e2e8f0"; stroke = isDark ? "#60a5fa" : "#2563eb"; dash = ' stroke-dasharray="4,3"'; }
+
+    const r = isR ? 14 : isL1 ? 10 : 7;
+    const cls = ["mm-node"];
+    if (mmShouldDim(nd)) cls.push("mm-dim");
+    if (mmState.matches.has(nd.id)) cls.push("mm-match");
+    const leftBar = (!isR && !isL1 && !hiddenLeaf)
+      ? `<rect x="${nd.x}" y="${nd.y}" width="4" height="${nd.h}" rx="2" fill="${nd.tag==='hot'?'#dc2626':nd.tag==='warn'?'#d97706':pal.stroke}"/>` : "";
+    const textX = nd.x + nd.padX + (!isR && !isL1 ? 3 : 0);
+    const startY = nd.y + nd.padY + nd.fs * 0.88;
+    const textSvg = hiddenLeaf
+      ? `<text x="${nd.x + nd.w / 2}" y="${nd.y + nd.h / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${isDark ? '#93c5fd' : '#1d4ed8'}">🙈 点击核对背诵</text>`
+      : nd.lines.map((ln, i) => `<text x="${isR ? nd.x + nd.w / 2 : textX}" y="${startY + i * nd.lineH}" ${isR ? 'text-anchor="middle"' : ''} font-size="${nd.fs}" font-weight="${nd.fw}" fill="${tc}">${escHtml(ln)}</text>`).join("");
+    let pill = "";
+    if (!leaf && !isR) {
+      const cnt = mmCountDesc(nd), px = nd.x + nd.w, py = nd.y + nd.h / 2;
+      const pTxt = nd.collapsed ? `+${cnt}` : "−", pR = nd.collapsed ? 11 : 8;
+      pill = `<g class="mm-pill" onclick="event.stopPropagation(); mmToggleNode('${nd.id}')"><circle cx="${px}" cy="${py}" r="${pR}" fill="${nd.collapsed ? pal.stroke : (isDark ? '#1e293b' : '#ffffff')}" stroke="${pal.stroke}" stroke-width="1.5"/><text x="${px}" y="${py + 3.5}" text-anchor="middle" font-size="${nd.collapsed ? 9.5 : 11}" font-weight="800" fill="${nd.collapsed ? '#ffffff' : pal.stroke}">${pTxt}</text></g>`;
+    }
+    return `<g class="${cls.join(' ')}" onclick="mmClickNode('${nd.id}')"><rect class="mm-box" x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nd.h}" rx="${r}" fill="${bg}" stroke="${stroke}" stroke-width="${sw}"${dash}/>${leftBar}${textSvg}${pill}</g>`;
+  }).join("");
+
+  const vp = document.getElementById("mmViewport");
+  if (vp) vp.innerHTML = edgeSvg + nodeSvg;
+  let hot = 0, warn = 0;
+  idx.forEach(nd => { if (nd.tag === "hot") hot++; if (nd.tag === "warn") warn++; });
+  const stEl = document.getElementById("mmStat");
+  if (stEl) stEl.textContent = `${MM_RAW[mmCurKey].title} ｜ 总节点 ${idx.size} ｜ 已展开 ${vis.length} ｜ 🔥核心 ${hot} ｜ ⚠️易错 ${warn} ｜ 缩放 ${Math.round(mmState.scale * 100)}%`;
+
+  if (fitMode === "fit") mmFitView();
+  else if (fitMode === "smart") mmSmartInitView();
+  else mmApplyTransform();
+}
+
+function mmSwitch(key) {
+  mmCurKey = key;
+  document.querySelectorAll("#mmChTabs button").forEach(b => b.classList.toggle("active", b.dataset.mm === key));
+  mmState.searchKw = ""; mmState.matches.clear(); mmState.matchAncestors.clear();
+  const sb = document.getElementById("mmSearch"); if (sb) sb.value = "";
+  const sc = document.getElementById("mmSearchCnt"); if (sc) sc.textContent = "";
+  mmRender("smart");
+}
+function mmToggleNode(id) {
+  const nd = mmIndices[mmCurKey]?.get(id);
+  if (!nd || mmIsLeaf(nd)) return;
+  nd.collapsed = !nd.collapsed;
+  mmRender(false);
+}
+function mmClickNode(id) {
+  const nd = mmIndices[mmCurKey]?.get(id);
+  if (!nd) return;
+  if (mmState.reciteMode && mmIsLeaf(nd)) { nd.revealed = !nd.revealed; mmRender(false); return; }
+  if (!mmIsLeaf(nd) && nd.depth > 0) { nd.collapsed = !nd.collapsed; mmRender(false); }
+}
+function mmExpandTo(lvl) {
+  mmBuildTree(mmCurKey);
+  mmIndices[mmCurKey].forEach(nd => {
+    if (nd.depth === 0) { nd.collapsed = false; return; }
+    if (nd.tag === "skip" && lvl < 99) { nd.collapsed = true; return; }
+    nd.collapsed = nd.depth >= lvl;
+  });
+  mmRender(lvl <= 2 ? "fit" : "smart");
+}
+function mmToggleRecite() {
+  mmState.reciteMode = !mmState.reciteMode;
+  mmBuildTree(mmCurKey);
+  mmIndices[mmCurKey].forEach(nd => { nd.revealed = false; });
+  const btn = document.getElementById("mmBtnRecite");
+  if (btn) { btn.classList.toggle("recite-on", mmState.reciteMode); btn.textContent = mmState.reciteMode ? "👀 退出遮挡" : "🙈 遮挡叶子"; }
+  mmRender(false);
+}
+function mmToggleHot() {
+  mmState.focusHot = !mmState.focusHot;
+  const btn = document.getElementById("mmBtnHot");
+  if (btn) btn.classList.toggle("hot-on", mmState.focusHot);
+  mmRender(false);
+}
+function mmToggleFull() {
+  const card = document.getElementById("mmCard");
+  const btn = document.getElementById("mmBtnFull");
+  if (!card) return;
+  const full = card.classList.toggle("mm-full");
+  if (btn) btn.textContent = full ? "✕ 退出全屏" : "⛶ 全屏查看";
+  mmSmartInitView();
+}
+function mmOnSearch() {
+  mmBuildTree(mmCurKey);
+  const kw = (document.getElementById("mmSearch")?.value || "").trim().toLowerCase();
+  mmState.searchKw = kw; mmState.matches.clear(); mmState.matchAncestors.clear();
+  const cntEl = document.getElementById("mmSearchCnt");
+  if (!kw) { if (cntEl) cntEl.textContent = ""; mmRender(false); return; }
+  let first = null;
+  mmIndices[mmCurKey].forEach(nd => {
+    if (nd.t.toLowerCase().includes(kw)) {
+      mmState.matches.add(nd.id);
+      if (!first) first = nd;
+      let p = nd.parent;
+      while (p) { p.collapsed = false; mmState.matchAncestors.add(p.id); p = p.parent; }
+    }
+  });
+  if (cntEl) cntEl.textContent = `命中 ${mmState.matches.size} 处`;
+  mmRender(false);
+  if (first) {
+    const st = document.getElementById("mmStage");
+    if (st) {
+      mmState.scale = Math.max(mmState.scale, 0.85);
+      mmState.tx = (st.clientWidth || 1000) / 2 - (first.x + first.w / 2) * mmState.scale;
+      mmState.ty = (st.clientHeight || 560) / 2 - (first.y + first.h / 2) * mmState.scale;
+      mmApplyTransform();
+    }
+  }
+}
+function mmExportSvg() {
+  const isDark = document.body.classList.contains("dark");
+  const bw = Math.ceil(mmState.bounds.w), bh = Math.ceil(mmState.bounds.h);
+  const inner = document.getElementById("mmViewport")?.innerHTML || "";
+  const doc = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif"><rect width="100%" height="100%" fill="${isDark?'#0f1115':'#f6f7f9'}"/>${inner}</svg>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([doc], { type: "image/svg+xml;charset=utf-8" }));
+  a.download = MM_RAW[mmCurKey].filename.replace(".html", ".svg");
+  a.click();
+}
+function mmExportMd() {
+  mmBuildTree(mmCurKey);
+  const lines = [];
+  (function dump(nd) {
+    const pre = nd.tag === "hot" ? "🔥 " : nd.tag === "warn" ? "⚠️ " : nd.tag === "skip" ? "✂️ " : "";
+    const txt = pre + nd.t.replace(/\n/g, " ");
+    if (nd.depth === 0) lines.push("# " + txt);
+    else if (nd.depth === 1) lines.push("\n## " + txt);
+    else if (nd.depth === 2) lines.push("### " + txt);
+    else lines.push("  ".repeat(nd.depth - 3) + "- " + txt);
+    if (nd.c) nd.c.forEach(dump);
+  })(mmTrees[mmCurKey]);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
+  a.download = MM_RAW[mmCurKey].filename.replace(".html", ".md");
+  a.click();
+}
+function mmEnsureInit() {
+  if (!mmEventsBound) {
+    mmEventsBound = true;
+    const st = document.getElementById("mmStage");
+    if (st) {
+      let drag = false, sx = 0, sy = 0, stx = 0, sty = 0;
+      st.addEventListener("mousedown", e => {
+        if (e.target.closest(".mm-node") || e.target.closest(".mm-pill")) return;
+        drag = true; sx = e.clientX; sy = e.clientY; stx = mmState.tx; sty = mmState.ty;
+        st.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", e => {
+        if (!drag) return;
+        mmState.tx = stx + (e.clientX - sx);
+        mmState.ty = sty + (e.clientY - sy);
+        mmApplyTransform();
+      });
+      window.addEventListener("mouseup", () => { drag = false; st.classList.remove("dragging"); });
+      st.addEventListener("wheel", e => {
+        e.preventDefault();
+        if (e.ctrlKey || e.metaKey) mmZoomBy(e.deltaY < 0 ? 1.09 : 0.92, e.clientX, e.clientY);
+        else { mmState.tx -= e.deltaX; mmState.ty -= e.deltaY; mmApplyTransform(); }
+      }, { passive: false });
+    }
+  }
+  mmRender(mmInited ? false : "smart");
+  mmInited = true;
 }
 
 initSteps9Quiz();
