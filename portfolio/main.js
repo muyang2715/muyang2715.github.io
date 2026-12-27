@@ -169,8 +169,60 @@ for(let j=0;j<32;j++){
  const t=2*Math.PI*j/32
  box(Math.cos(t)*17,.015,Math.sin(t)*17,.12,.018,1.3,cream).rotation.y=-t
 }
-const water=new T.MeshStandardMaterial({color:0x288695,roughness:.32})
+const water=new T.MeshStandardMaterial({color:0x278e96,roughness:.32})
 box(0,-1.24,0,190,.1,190,water)
+// Shoreline, arrival plaza and field plots
+for(let z=-24;z<=24;z+=2){
+ for(const d of [-1,1]){
+  const x=d*26.35
+  box(x,.037,z,.74,.18,1.965,0xe3d9ba,.035)
+  if(Math.abs(z)>2){
+   box(x,.43,z,.14,.83,.14,ink)
+   box(x,.864,z,.18,.08,.18,cream)
+   if(z!==-4&&z<24)for(const y of [.41,.74])box(x,y,z+1,.06,.055,2,ink)
+  }
+  const r=.46+random()*.66
+  orb(x+d*(.6+random()*.7),-1.09,z+r,r,.55*r,1.5*r,0x537d77)
+ }
+}
+const waveGroup=group(scene)
+for(let j=0;j<260;j++){
+ const w=new T.Mesh(unit,mat(j%3?0x5baea9:0xb4e2c9))
+ w.position.set((j%2?1:-1)*(27+random()*17),-1.169,random()*55-27)
+ w.scale.set(.28+random()*1.36,.018,.044+random()*.075)
+ waveGroup.add(w)
+}
+const ripples=group(scene)
+batch(waveGroup,ripples)
+tree(-24.98,-5.68,1.24,true)
+tree(-21.7,-6.3,.96,false)
+light(-24.93,-2.95,1.45)
+for(const [x,z] of [[-20.99,-3.27],[-24.4,3.2],[-14.2,-3.0],[-8,3.28],[8,3.28],[19.7,3.24]]){
+ box(x,.2,z,1.85,.42,.68,0xac6947,.05)
+ box(x,.43,z,1.91,.08,.74,0xdf9d65,.03)
+ box(x,.47,z,1.79,.035,.63,0x714336)
+ for(let j=0;j<16;j++){
+  const u=x+random()*1.61-.8,v=z+random()*.46-.23,y=.65+random()*.25
+  rod([u,.45,v],[u,y,v],.016,0x396237)
+  orb(u,.61,v,.125,.18,.14,j%2?0x8fb642:0x438655)
+  const c=[0xfff6cd,0xffb124,0xff693c][j%3]
+  for(let k=0;k<5;k++)orb(u+.078*Math.cos(k*1.257),y,v+.078*Math.sin(k*1.257),.066,.05,.066,c)
+  orb(u,y+.04,v,.051,.04,.051,0xffac12)
+ }
+}
+for(const x of [-25.4,23.1])for(let n=0;n<3;n++){
+ const z=2.86+n*.48
+ box(x,.052,z,.38,.1,.38,ink,.02)
+ cylinder(x,.32,z,.17,.5,0xf56a24,.046)
+ cylinder(x,.33,z,.12,.095,cream,.098)
+}
+for(let j=0;j<12;j++){
+ const x=-25+j*.5,y=3.45-.5*Math.sin(j/11*Math.PI)
+ if(j)rod([x-.5,3.45-.5*Math.sin((j-1)/11*Math.PI),-4.1],[x,y,-4.1],.014,ink)
+ orb(x,y-.09,-4.1,.066,.1,.066,lightMat);glow(scene,x,y-.09,-4.1,.58)
+}
+for(const x of [-25,-19.5])cylinder(x,1.73,-4.1,.047,3.5,ink)
+
 batch(staticGroup,scene)
 
 
@@ -182,23 +234,6 @@ const particles=new T.BufferGeometry(),dust=new Float32Array(210*3)
 for(let i=0;i<dust.length;i+=3){dust[i]=random()*43-21;dust[i+1]=random()*3+.25;dust[i+2]=random()*43-21}
 particles.setAttribute('position',new T.BufferAttribute(dust,3))
 const fireflies=new T.Points(particles,new T.PointsMaterial({map:star,color:0xffbc61,size:.21,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(fireflies)
-// The stage is revealed with a radial screen-space fade in the camera plane.
-const veil=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,
- uniforms:{radius:{value:0},ratio:{value:1},time:{value:0}},
- vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`varying vec2 v;uniform float ratio,radius,time;
- void main(){
- vec2 p=vec2(v.x*ratio,v.y);vec2 q=abs(p)-vec2(radius*1.24,radius*mix(1.22,.72,smoothstep(.43,.95,ratio)))+radius*.10;
- float d=length(max(q,0.))+min(max(q.x,q.y),0.)+radius*.90;
- float m=smoothstep(radius-.003,radius+.003,d);
- float ring=1.-smoothstep(.001,.004,abs(d-radius-.014));
- vec2 uv=abs(fract(p*6.+.5)-.5);
- float grid=1.-smoothstep(.0,max(.012,fwidth(p.y)*5.8),min(uv.x,uv.y));
- float crosshair=grid*(1.-smoothstep(.045,.06,max(uv.x,uv.y)));
- vec3 a=mix(vec3(.025,.099,.11),vec3(.066,.215,.22),v.y*.5+.5);
- a+=vec3(.32,.63,.52)*(.059*grid+.21*crosshair);
- gl_FragColor=vec4(a+vec3(.31,.53,.34)*ring,m);}`})
-const mask=new T.Mesh(new T.PlaneGeometry(2,2),veil);mask.frustumCulled=false;mask.renderOrder=200;scene.add(mask)
 // Dither only foreground vegetation that overlaps the rover.
 const eyeFocus={value:new T.Vector3()}
 for(const c of [0x12635d,0x27836e,0x54985a,0x95bf69,0x24685c,0x598935,0x9bb939,0xe7be3d,0x744333,0x568446]){
@@ -223,7 +258,7 @@ const keys={w:'up',s:'down',a:'left',d:'right',arrowup:'up',arrowdown:'down',arr
 const info=$('dialog'),hud=$('#hud')
 function start(){
  if(active)return
- active=true;$('#begin').hidden=true;hud.hidden=false
+ active=true;document.body.classList.add('driving');document.body.append($('#directory'));$('#begin').hidden=true;hud.hidden=false
 }
 function restart(){examine(false);menu.forEach(el=>el.classList.remove('here'));near=null;extra=null;state=spawn();held.clear();remaining=0;look.set(-23,.86,0);zoom=22}
 function toggle(){level=level>.8?.05:level<.2?.58:1;$('#sun').textContent=level>.8?'☼':level<.2?'◒':'☾'}
@@ -262,19 +297,33 @@ function interact(){
  else if(extra)location.hash='trail-'+extra.id
  else if(state.x>22)restart()
 }
-let inspect=false
+let inspect=false,spin=0,dragX=null
+canvas.onpointerdown=e=>{if(inspect){dragX=e.clientX;canvas.setPointerCapture(e.pointerId)}}
+canvas.onpointermove=e=>{if(inspect&&dragX!==null){spin=T.MathUtils.clamp(spin+(dragX-e.clientX)*.007,-1.12,1.12);dragX=e.clientX}}
+canvas.onlostpointercapture=()=>dragX=null
 function examine(on){
- inspect=!!(on&&near)
+ spin=0;dragX=null;inspect=!!(on&&near)
  document.body.classList.toggle('inspect',inspect)
  if(inspect){held.clear();state.vel=state.side=state.omega=0}
  for(const part of carParts)part.visible=!inspect
+}
+function stepStop(dir){
+ const i=(stops.indexOf(near)+dir+stops.length)%stops.length
+ window.arriveAt(i);near=stops[i];examine(true)
+}
+$('#previous').onclick=()=>stepStop(-1)
+$('#following').onclick=()=>stepStop(1)
+$('#home').onclick=()=>{
+ restart();active=false;enter=0;hud.hidden=true;$('#begin').hidden=false
+ document.body.classList.remove('driving')
+ $('#dock').append($('#directory'));$('#directory').open=!matchMedia('(max-width:980px),(max-height:625px)').matches
 }
 pin.onclick=()=>examine(!inspect)
 function signage(s,mix){const narrow=camera.aspect<1;
  const [x,y]=chart(s.x,s.z)
  marker.setAttribute('transform','translate('+x+' '+(Math.abs(s.z)<2.6?y+15:y)+') rotate('+(-s.yaw*180/Math.PI)+')')
  const next=stops.find(([,,x,z,a,b])=>Math.abs(x-s.x)<=3.48&&s.z>=-7.1&&s.z<=2.55)
- if(near!==next)menu.forEach((el,i)=>el.classList.toggle('here',next===stops[i]))
+ if(near!==next||inspect)menu.forEach((el,i)=>el.classList.toggle('here',next===stops[i]))
  near=next
  extra=window.trails.find(t=>Math.hypot(s.x-t.x,s.z-t.z)<4.8)
  if(!near&&mix>.8&&(extra||s.x>22&&Math.abs(s.z)<3)){
@@ -297,8 +346,8 @@ function signage(s,mix){const narrow=camera.aspect<1;
  }
 }
 
-$('#begin button').onclick=start;$('#reset').onclick=restart;$('#sun').onclick=toggle
-$('#help').onclick=()=>dialog('驾驶说明','↑ / W 前进，↓ / S 倒车，← → / A D 转向。行驶中按住反方向键，刹停后自动换向。空格刹车，Shift 加速，R 复位，L 换光照。用滚轮调整镜头。一直按住 ↑ 或 W，依次经过六站。小地图 A 到 D 是四处支线手记。靠近站点按 F 近看模型，按 E 查看项目，M 打开项目索引。小地图上的数字也可直接点击。触屏可同时按住方向和油门。')
+$('#begin button').onclick=start;$('#begin button').disabled=false;$('#begin button').textContent='开始驾驶　→';$('#reset').onclick=restart;$('#sun').onclick=toggle
+$('#help').onclick=()=>dialog('驾驶说明','↑ / W 前进，↓ / S 倒车，← → / A D 转向。行驶中按住反方向键，刹停后自动换向。空格刹车，Shift 加速，R 复位，L 换光照。用滚轮调整镜头。一直按住 ↑ 或 W，依次经过六站。小地图 A 到 D 是四处支线手记。靠近站点按 F 近看模型，按 E 查看项目。近看时可左右拖动，用中括号键切换站点，M 打开项目索引。小地图上的数字也可直接点击。触屏可同时按住方向和油门。')
 $('#hint').onclick=interact;$('#close').onclick=()=>info.close()
 window.addEventListener('keydown',e=>{
  if(paused||info.open||e.ctrlKey||e.metaKey||e.altKey)return
@@ -307,6 +356,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.closest('a,button,summary'))return
  if(!active&&(keys[k]||k==='enter')){start();e.preventDefault()}
  if(!active)return
+ if(inspect&&!e.repeat&&(k==='['||k===']')){stepStop(k==='['?-1:1);return}
  if(k==='f'&&!e.repeat)examine(!inspect)
  if(inspect&&(k==='escape'||keys[k]))examine(false)
  if(keys[k]){held.add(keys[k]);e.preventDefault()}
@@ -330,7 +380,7 @@ for(const b of document.querySelectorAll('[data-k]')){
 }
 function resize(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();r.setSize(innerWidth,innerHeight,false)
- veil.uniforms.ratio.value=camera.aspect
+
 }
 resize();window.addEventListener('resize',resize)
 const groundNight=new T.Color(0x41635e),mistDay=new T.Color(0xc1dcdb),mistNight=new T.Color(0x164251)
@@ -339,7 +389,7 @@ function update(t){
  requestAnimationFrame(update)
  const dt=Math.min(.1,(t-last)/1000);last=t
  if(paused||info.open||document.hidden)return
- time+=dt;for(const f of exhibitsHere.motion)f(reduced?0:time)
+ time+=dt;if(!reduced){ripples.position.x=Math.sin(time*.42)*.32;ripples.position.z=Math.cos(time*.6)*.28};for(const f of exhibitsHere.motion)f(reduced?0:time)
  if(active){
   enter=reduced?1:Math.min(1,enter+dt/1.65)
   remaining+=dt
@@ -368,13 +418,15 @@ function update(t){
 
  look.lerp(target,1-Math.exp(-6.7*dt))
  dist=T.MathUtils.damp(dist,zoom+(reduced?0:speed*.31),2.4,dt)
- const radius=T.MathUtils.lerp(narrow?Math.max(22,14/camera.aspect):21,dist+(narrow?Math.min(20,8.2/camera.aspect-6):0)+avenue*5,mix)
+ const radius=T.MathUtils.lerp(narrow?Math.max(18,9.6/camera.aspect):18.2,dist+(narrow?Math.min(20,8.2/camera.aspect-6):0)+avenue*5,mix)
  const phi=Math.PI*(.318-.008*mix)
- offset.setFromSphericalCoords(radius,phi,Math.PI*.25*(1-mix))
- camera.position.copy(look).add(offset);camera.lookAt(look)
+ offset.setFromSphericalCoords(radius,phi,(.82+(reduced?0:.065*Math.sin(time*.36)))*(1-mix))
+ const bias=(!matchMedia('(max-width:980px),(max-height:625px)').matches?Math.min(3.35,camera.aspect*1.46):0)*(1-mix)
+ const frameCenter=focus.copy(look);frameCenter.x-=bias*.69;frameCenter.z+=bias*.73
+ camera.position.copy(frameCenter).add(offset);camera.lookAt(frameCenter)
  if(inspect){
   const n=stops.indexOf(near),yaw=0
-  const angle=yaw+[.44,.54,.36,.36,.36,-.19][n]
+  const angle=spin+yaw+[.44,.54,.36,.36,.36,-.19][n]
   const distance=Math.max(13.4,12.8/camera.aspect)
   offset.setFromSphericalCoords(distance,n===4?.88:1.12,angle)
   const aim=target.set(near[4],1.41,near[5])
@@ -382,9 +434,6 @@ function update(t){
   camera.position.copy(aim).add(offset);camera.lookAt(aim)
  }
  camera.updateMatrixWorld();eyeFocus.value.set(s.x,.8,s.z).applyMatrix4(camera.matrixWorldInverse)
- mask.visible=enter<1
- veil.uniforms.time.value=time
- veil.uniforms.radius.value=(narrow?Math.min(.68,camera.aspect*.735):.68)*T.MathUtils.smoothstep(time,0,.9)+mix*(camera.aspect+1.5)
  $('#status b').textContent=Math.round(speed*3.6)
  $('#status i').textContent=s.braking?'B':s.vel<-.01?'R':held.has('boost')?'S':'D'
  signage(s,mix)
@@ -392,7 +441,7 @@ function update(t){
 }
 requestAnimationFrame(update)
 }
-try{setup()}catch(err){console.error(err);$('#begin button').textContent='浏览六个项目';$('#begin button').onclick=()=>location.hash='work';$('.enter-note').textContent='当前浏览器未启用 WebGL 2'}
+try{setup()}catch(err){console.error(err);$('#begin button').disabled=false;$('#begin button').textContent='浏览六个项目';$('#begin button').onclick=()=>location.hash='work';$('.enter-note').textContent='当前浏览器未启用 WebGL 2'}
 
 
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>许穆杨 · 机器人实验室园区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#0a292d;color:#fff8e9;font:15px/1.6 'HarmonyOS Sans SC','Microsoft YaHei',sans-serif;touch-action:none;user-select:none}
+canvas,#shade{position:fixed;inset:0;width:100%;height:100%}#shade{background:radial-gradient(ellipse at 50% 50%,transparent 47%,#041f2340 87%,#041f2385 120%);pointer-events:none}
+button{background:#0a292dc9;backdrop-filter:blur(9px);border:1px solid #ffffff47;border-radius:12px;color:inherit;padding:9px 15px;font:inherit;cursor:pointer;touch-action:none}
+button:hover,button:focus-visible{background:#215253}button:active,.pressed{background:#e69c58;color:#10282a}
+#begin{position:fixed;bottom:13%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#begin button{padding:13px 31px;border-radius:40px;background:#c8f286;border:0;color:#10282a;font-weight:700;letter-spacing:2px;box-shadow:0 5px 35px #78c59a3b}
+#begin p{margin:14px 0 0;font-size:13px;color:#abd4cd}
+#begin button:hover{background:white}
+nav{position:fixed;right:20px;top:20px;display:flex;gap:8px}nav button{width:45px;height:45px;padding:0;font-size:22px}
+#status{position:fixed;left:24px;top:22px;display:flex;align-items:baseline;gap:8px;text-shadow:0 2px 6px #0a292d;font:700 15px Consolas,monospace}
+#status b{font:700 32px/1.1 Consolas,monospace}#status i{font-size:12px;border:1px solid #ffffff80;border-radius:5px;padding:1px 6px;background:#0a292d96}
+#keys,#hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a292dae;backdrop-filter:blur(8px);padding:10px 22px;border-radius:28px;font-size:13px;white-space:nowrap}
+#hint{bottom:92px;background:#c8f286;color:#10282a;font-weight:bold}
+kbd{font-weight:bold;color:#bde986}#touch{display:none}
+dialog{margin:auto;max-width:min(410px,92%);background:#10282a;color:#fff4d7;padding:25px;border:1px solid #ffffff33;border-radius:20px}
+dialog::backdrop{background:#041f2382;backdrop-filter:blur(6px)}
+dialog h2{margin:0}dialog p{color:#e0f1ed}#close{width:100%}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:730px){#keys{display:none}#touch{position:fixed;display:flex;gap:7px;bottom:24px;left:12px;right:12px}#touch button{padding:0;border-radius:50%;width:min(14vw,58px);height:min(14vw,58px);font-size:21px}#touch button:nth-child(3){margin-left:auto;font-size:13px}#touch button:nth-child(4){font-size:13px}#status{left:12px;top:20px}#status b{font-size:24px}nav{top:12px;right:12px}nav button{height:38px;width:38px}#begin{bottom:13%}#begin p{font-size:12px}}
+</style>
+<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="identity.css"><link rel="stylesheet" href="drive.css">
+<canvas aria-label="许穆杨的六站工程作品集"></canvas><div id="shade"></div>
+<details id="directory" open><summary>项目目录</summary><div></div></details>
+<a id="exit" href="index.html">← 图文作品集</a><div id="begin"><aside class="serial" aria-hidden="true"><b>MX–01</b>　 /　 FIELD ROVER</aside><div><small>MUYANG　/　ROBOTICS LAB</small><h1>许穆杨<span>Muyang Xu</span></h1><p>机器人感知与控制　·　脑机接口　·　三维交互</p></div>
+<section id="dock"></section><div><div class="byline"><button disabled>正在加载园区…</button><a href="#work">站点列表 ↗</a></div><p class="enter-note">按住 ↑ 或 W，沿主路依次经过六个实验站</p></div></div>
+<section id="hud" hidden><div id="status"><i>D</i><b>0</b>km/h</div>
+<nav><button id="home" title="返回起点首页" aria-label="返回起点首页">⌂</button><a class="overview" href="#work">项目索引</a><button id="sun" title="切换光照 L" aria-label="切换光照">◒</button><button id="reset" title="复位 R" aria-label="复位">↺</button><button id="help" aria-label="驾驶说明">?</button></nav>
+<div id="locator" aria-label="点击编号查看项目"></div><button id="pin" hidden></button><div id="keys"><kbd>↑ / W</kbd> 直行六站　 <kbd>↓ / S</kbd> 倒车　 <kbd>Space</kbd> 刹车　 <kbd>E</kbd> 查看项目　 <kbd>M</kbd> 索引　 <kbd>R</kbd> 复位</div>
+<div id="walk"><button id="previous">← 上一站</button><span>拖动旋转模型</span><button id="following">下一站 →</button></div><button id="hint" hidden></button>
+<div id="touch"><button data-k="left">←</button><button data-k="right">→</button><button data-k="brake">刹车</button><button data-k="boost">加速</button><button data-k="down" aria-label="倒车">倒车</button><button data-k="up">↑</button></div></section>
+<dialog><h2></h2><p></p><button id="close">继续驾驶</button></dialog><main id="case" hidden></main>
+<section id="catalog" hidden><div class="top"><button>← 返回</button><a href="../blog/index.html" target="_blank" rel="noopener">技术博客 ↗</a><a href="https://muyang2715.github.io/alfolio-zh.html" target="_blank" rel="noopener">学术主页 ↗</a><a href="https://github.com/muyang2715" target="_blank" rel="noopener">GitHub ↗</a></div>
+<h1>许穆杨的机器人实验室</h1><p>我带队做过智能车、配送和授粉机器人，也在探索如何让脑电信号参与手部训练。这里收录了六个项目的技术决策、实拍和演示。</p><div class="cards"></div></section>
+<script src="cases.js"></script><script src="vote.js"></script><section id="field" hidden></section><script src="branches.js"></script><script src="projects.js"></script><script src="tour.js"></script><script src="bundle.js"></script><script>document.querySelector('#dock').append(document.querySelector('#directory'));navigate()</script></html>
+
