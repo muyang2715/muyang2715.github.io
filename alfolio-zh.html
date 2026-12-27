@@ -127,6 +127,13 @@
       .navbar nav a { font-size: .75rem; }
       .lang-switch { padding: 3px 6px; white-space: nowrap; }
     }
+    @media (max-width: 385px) {
+      .navbar-inner { height: auto; flex-wrap: wrap; padding-block: 9px; gap: 6px; }
+      .navbar nav { width: 100%; justify-content: space-between; gap: 4px; }
+      .navbar nav a[href="#news"] { display: inline; }
+      .navbar nav a { white-space: nowrap; }
+      section[id] { scroll-margin-top: 94px; }
+    }
   </style>
 </head>
 <body>
@@ -139,6 +146,8 @@
       <a href="#news">动态</a>
       <a href="#publications">论文</a>
       <a href="#projects">项目</a>
+      <a href="blog/">博客</a>
+      <a href="portfolio/">作品集</a>
       <a class="lang-switch" href="index.html">EN</a>
       <button class="theme-toggle" id="theme-btn" aria-label="切换主题" onclick="toggleTheme()">🌙</button>
     </nav>
