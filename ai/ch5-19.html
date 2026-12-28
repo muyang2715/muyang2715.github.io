@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>非前四章全景思维导图 & 50题极速刷题专站</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;
+  --pri:#2563eb;--pri-lt:#eff6ff;--red:#dc2626;--red-lt:#fef2f2;
+  --ok:#16a34a;--ok-lt:#f0fdf4;--warn:#d97706;--warn-lt:#fffbeb;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4ed8,#2563eb 55%,#0284c7);color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:40;box-shadow:0 4px 16px rgba(37,99,235,.18)}
+header h1{font-size:18px;font-weight:800;letter-spacing:.3px}
+header p{font-size:12px;opacity:.92;margin-top:3px}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tab-btn{flex:1;border:none;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;transition:.15s}
+.tab-btn.active{background:#fff;color:var(--pri);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.panel{display:none;max-width:1120px;margin:0 auto;padding:14px}
+.panel.active{display:block}
+
+/* Mind map */
+.mm-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.mm-bar::-webkit-scrollbar{display:none}
+.mm-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.mm-btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mm-wrap{position:relative;height:74vh;min-height:460px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.06);touch-action:none}
+.mm-wrap.fs{position:fixed;inset:0;width:100vw;height:100dvh;border-radius:0;z-index:999;border:none}
+#mmSvg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:radial-gradient(#e2e8f0 1px,transparent 1px);background-size:22px 22px}
+#mmSvg:active{cursor:grabbing}
+.mm-hud{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:10}
+.mm-hud button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.94);font-size:18px;font-weight:700;color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.12);cursor:pointer}
+.mm-tip{position:absolute;left:12px;bottom:12px;background:rgba(15,23,42,.72);color:#fff;font-size:11px;padding:5px 10px;border-radius:999px;pointer-events:none}
+
+/* Quiz */
+.stats-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.stats-nums{display:flex;gap:14px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.stats-nums span b{color:var(--pri)}
+.stats-nums .ok b{color:var(--ok)}
+.stats-nums .err b{color:var(--red)}
+.filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip.wrong{border-color:#fca5a5;color:var(--red);background:var(--red-lt)}
+.chip.wrong.active{background:var(--red);color:#fff;border-color:var(--red)}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.q-meta{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--pri-lt);color:var(--pri)}
+.badge.multi{background:var(--warn-lt);color:var(--warn)}
+.badge.tf{background:#f3e8ff;color:#7e22ce}
+.badge.hot{background:var(--red-lt);color:var(--red)}
+.q-title{font-size:15px;font-weight:700;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px;cursor:pointer;background:#fff;text-align:left;transition:.12s;display:flex;align-items:center;gap:8px}
+.opt:hover{border-color:#93c5fd;background:#f8fafc}
+.opt.sel{border-color:var(--pri);background:var(--pri-lt);font-weight:600}
+.opt.right{border-color:var(--ok);background:var(--ok-lt);color:#14532d;font-weight:700}
+.opt.wrong{border-color:var(--red);background:var(--red-lt);color:#7f1d1d;font-weight:700}
+.sub-btn{margin-top:10px;border:none;border-radius:10px;background:var(--pri);color:#fff;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
+.exp.show{display:block}
+.exp.ok{background:var(--ok-lt);border:1px solid #bbf7d0;color:#14532d}
+.exp.no{background:var(--red-lt);border:1px solid #fecaca;color:#7f1d1d}
+.ctrl-row{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 非前四章全景思维导图 &amp; 70 题极速刷题（含30分大题心算）</h1>
+  <p>覆盖第 5–19 章全部宏观必考点 + 计算机图形学-绪论（零偏难推导，考前极速提分）</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('mm',this)">🧠 全景思维导图</button>
+    <button class="tab-btn" onclick="switchTab('quiz',this)">⚡ ⚡ 70 题极速刷（含大题心算）</button>
+  </div>
+</header>
+
+<section id="tab-mm" class="panel active">
+  <div class="mm-bar">
+    <button class="mm-btn pri" onclick="mmExpandAll()">展开全部</button>
+    <button class="mm-btn" onclick="mmCollapseTo(2)">看二级主干</button>
+    <button class="mm-btn" onclick="mmCollapseTo(1)">只看各章目录</button>
+    <button class="mm-btn" onclick="mmFit()">🎯 居中适配</button>
+    <button class="mm-btn" onclick="mmToggleFS()">⛶ 全屏查看</button>
+  </div>
+  <div id="mmWrap" class="mm-wrap">
+    <svg id="mmSvg"><g id="mmG"></g></svg>
+    <div class="mm-hud">
+      <button onclick="mmZoom(1.22)" title="放大">＋</button>
+      <button onclick="mmZoom(0.82)" title="缩小">－</button>
+      <button onclick="mmFit()" title="适配">🎯</button>
+      <button onclick="mmToggleFS()" title="全屏">⛶</button>
+    </div>
+    <div class="mm-tip">单指拖拽 · 双指缩放 · 点节点折叠/展开</div>
+  </div>
+</section>
+
+<section id="tab-quiz" class="panel">
+  <div class="stats-card">
+    <div class="stats-nums">
+      <span>已答：<b id="stDone">0</b> / 70</span>
+      <span class="ok">正确：<b id="stOk">0</b></span>
+      <span>正确率：<b id="stRate">0%</b></span>
+      <span class="err">错题本：<b id="stWrong">0</b></span>
+    </div>
+    <div class="ctrl-row">
+      <button class="small-btn" onclick="shuffleQuiz()">🔀 乱序刷</button>
+      <button class="small-btn" onclick="resetQuiz()">🔄 重置记录</button>
+    </div>
+  </div>
+  <div id="filterRow" class="filter-row"></div>
+  <div id="quizList"></div>
+</section>
+
+<script>
+const MM_ROOT = {"text": "非前四章全景考点\n（第5–19章 + 图形学）", "tag": "core", "children": [{"text": "🔥 计算机图形学-绪论", "tag": "core", "children": [{"text": "定义与本质", "children": [{"text": "表示、生成、处理、显示的原理方法技术"}, {"text": "数据/参数 → 图形（主观虚拟世界）"}, {"text": "三大基础：建模、渲染、交互"}]}, {"text": "图形 vs 图像（四维必背）", "tag": "core", "children": [{"text": "数据来源：主观虚拟 vs 客观真实采集"}, {"text": "处理方法：几何/裁剪/消隐/渲染 vs 小波/增强/滤波/分割/识别"}, {"text": "理论基础：仿射透视/计算几何 vs 信号图像处理/概率统计"}, {"text": "主要用途：CAD/动画/游戏/VR vs 遥感/医学/工业/航天"}]}, {"text": "四学科关系（必背）", "tag": "core", "children": [{"text": "CG图形学：数据 → 图形"}, {"text": "CV计算机视觉：图像 → 符号/语义（与CG相反）"}, {"text": "IP图像处理：图像 → 图像（只修图不理解）"}, {"text": "PR模式识别：CG逆操作，提特征判类别"}]}, {"text": "发展里程碑与顶会", "children": [{"text": "50年代：MIT旋风一号显示器、SAGE光笔交互"}, {"text": "60年代：萨瑟兰《Sketchpad》开山之作"}, {"text": "70年代：Gouraud着色、Phong光照、SIGGRAPH(1974)"}, {"text": "80年代：光线跟踪(Ray Tracing)；顶会SIGGRAPH/期刊TOG"}]}]}, {"text": "第5章 搜索求解策略", "tag": "core", "children": [{"text": "状态空间与表结构", "children": [{"text": "三要素：初始状态、算符(操作)、目标状态"}, {"text": "OPEN表：待扩展节点；CLOSED表：已扩展节点"}]}, {"text": "盲目搜索", "children": [{"text": "宽度优先(BFS)：OPEN用队列(FIFO)，必找到最短路径"}, {"text": "深度优先(DFS)：OPEN用栈(LIFO)，不保证最优解"}, {"text": "回溯策略、有界深度优先"}]}, {"text": "启发式搜索与 A* 算法", "tag": "core", "children": [{"text": "估价函数 f(n)=g(n)+h(n)（实际代价+估计代价）"}, {"text": "g越大趋向宽度优先；h越大启发越强"}, {"text": "可采纳性：h(n)≤h*(n) → 必找到最优解"}, {"text": "单调性(局部可采纳) & 信息性(h2>h1扩展更少)"}]}, {"text": "与/或图搜索", "children": [{"text": "问题归约：将复杂问题分解为与/或子问题"}]}]}, {"text": "第6–7章 进化与群智能算法", "children": [{"text": "第6章 进化/遗传算法(GA)", "children": [{"text": "核心思想：模拟达尔文自然选择与生物遗传"}, {"text": "三大基本遗传算子：选择、交叉、变异"}, {"text": "关键步骤：编码→初始种群→适应度评价→选择/交叉/变异"}]}, {"text": "第7章 群智能算法", "children": [{"text": "群体智能：简单个体与环境/个体间互动涌现"}, {"text": "粒子群(PSO)：1995 Kennedy&Eberhart，模拟鸟群觅食"}, {"text": "蚁群算法(ACO)：模拟蚂蚁靠信息素寻最短路径"}]}]}, {"text": "第8章 人工神经网络(ANN)", "children": [{"text": "ANN定义与仿脑三特点", "children": [{"text": "大量简单处理单元广泛连接构成的网络"}, {"text": "特点：广泛连接、并行分布存储处理、自适应学习"}]}, {"text": "经典网络模型", "children": [{"text": "1943 M-P神经元模型；1957 Rosenblatt感知机"}, {"text": "BP网络：前向传播 + 误差反向传播(多层前馈网)"}, {"text": "Hopfield网络：反馈型网络、联想记忆与优化"}, {"text": "CNN卷积网络：局部连接、权值共享、多卷积核、池化"}]}]}, {"text": "第9章 机器学习与深度学习", "tag": "core", "children": [{"text": "机器学习(ML)核心", "tag": "core", "children": [{"text": "模拟人学习行为，自动获取知识技能、改善性能"}, {"text": "主要研究内容：学习机理、学习方法、学习系统"}, {"text": "分类(温斯顿)：机械、示教、类比、归纳学习"}, {"text": "数据挖掘(KDD)：从海量数据中发现隐含知识"}]}, {"text": "深度学习(DL)核心", "tag": "core", "children": [{"text": "源于多隐层人工神经网络（2006 Hinton）"}, {"text": "特征学习方法：自动学习各层抽象特征，非手工设计"}, {"text": "实质：深度模型是手段，特征学习是目的"}, {"text": "2012 Google Brain（吴恩达、Jeff Dean）"}]}]}, {"text": "第10章 专家系统(ES)", "tag": "core", "children": [{"text": "定义与本质（必背）", "tag": "core", "children": [{"text": "费根鲍姆：运用知识和推理解决专家级复杂问题的智能程序"}, {"text": "专家系统 = 知识 + 推理（传统 = 数据结构 + 算法）"}, {"text": "知识单独组成知识库，与推理机相分离"}, {"text": "偏符号处理，具备透明性(解释功能)，水平可达/超专家"}]}, {"text": "经典实例与开发工具", "children": [{"text": "DENDRAL(分子结构)、MYCIN(血液感染)、PROSPECTOR(探矿)"}, {"text": "MYCSYMA(数学)、CASNET(青光眼)、XCON(硬件配置)"}, {"text": "工具：骨架系统EMYCIN/KAS、语言OPS5/LISP(1960麦卡锡)"}]}]}, {"text": "第11章 自然语言理解(NLU)", "children": [{"text": "微观与宏观定义", "children": [{"text": "微观：从自然语言到机器内部表示的映射"}, {"text": "宏观：问答、文摘生成、释义、翻译四大功能"}]}, {"text": "四层次与两学派", "children": [{"text": "四层次：词法、句法、语义、语用"}, {"text": "理性主义(规则语法) vs 经验主义(大规模语料库统计/神经网络)"}]}]}, {"text": "第13章 模式识别", "children": [{"text": "感知与三大核心定义", "tag": "core", "children": [{"text": "感知：外部刺激信号 → 语言形式表达的心理量"}, {"text": "模式：刻画对象类属特征的信息模型"}, {"text": "模式类：具有共同特性模式的集合"}, {"text": "模式识别：判定待识模式所属类别的过程"}]}, {"text": "三大经典方法", "children": [{"text": "统计模式识别（特征向量+贝叶斯决策）"}, {"text": "结构模式识别（字符串/树+形式文法+自动机）"}, {"text": "神经网络模式识别（特征向量+神经网络/深度学习）"}]}]}, {"text": "第18–19章 机器人与智能机", "children": [{"text": "第18章 智能机器人", "children": [{"text": "路径规划：寻空间（无碰撞位置）+ 寻路径（安全路径）"}, {"text": "纵向四层递阶控制：任务规划→路径规划→动力学轨迹→伺服"}, {"text": "三层软件体系：反应层、执行层、思考层"}]}, {"text": "第19章 智能计算机与网络", "children": [{"text": "智能硬件：LISP/PROLOG机、AI专用芯片、类脑芯片"}, {"text": "智能操作系统三特点：并行性、分布性、智能性"}, {"text": "语义Web关键层：RDF(数据层)、本体Ontology(语义层)、逻辑/验证/信任层"}]}]}]};
+const QUIZ_RAW = [{"id": 1, "cat": "图形学", "type": "单选", "q": "计算机图形学（CG）的本质映射过程是？", "opts": ["A. 图像 → 图像", "B. 数据/参数 → 图形", "C. 图像 → 符号/语义", "D. 符号 → 声音"], "ans": ["B"], "exp": "图形学是从数据/参数/抽象模型到图形的映射过程。"}, {"id": 2, "cat": "图形学", "type": "单选", "q": "与计算机图形学正好构成“同一过程两个相反方向”的学科是？", "opts": ["A. 图像处理（IP）", "B. 计算机视觉（CV）", "C. 数据库技术", "D. 操作系统"], "ans": ["B"], "exp": "图形学是“抽象语义/数据 → 图形”，计算机视觉是“图像 → 符号/抽象语义”，方向正好相反。"}, {"id": 3, "cat": "图形学", "type": "单选", "q": "对一幅带噪图像进行小波变换或滤波去噪后输出干净图像，这一过程属于？", "opts": ["A. 计算机图形学", "B. 图像处理", "C. 计算机视觉", "D. 虚拟现实"], "ans": ["B"], "exp": "图像处理是“图像 → 图像”，只改善视觉效果，不涉及语义理解。"}, {"id": 4, "cat": "图形学", "type": "单选", "q": "下列哪一项属于“图像（Image）”而非“图形（Graphics）”的数据来源？", "opts": ["A. CAD 参数建模", "B. 计算机三维渲染场景", "C. 摄像头/扫描仪采集的客观真实世界", "D. 游戏引擎生成的虚拟角色"], "ans": ["C"], "exp": "图形源于主观/虚拟世界，图像源于客观真实世界采集。"}, {"id": 5, "cat": "图形学", "type": "单选", "q": "下列属于“图形”而非“图像”的理论基础的是？", "opts": ["A. 信号与图像处理理论", "B. 概率统计", "C. 仿射与透视变换、计算几何", "D. 傅里叶频谱分析"], "ans": ["C"], "exp": "图形理论基础是仿射/透视变换、计算几何、解析/样条几何；图像是信号图像处理与概率统计。"}, {"id": 6, "cat": "图形学", "type": "单选", "q": "1963 年在博士论文《Sketchpad》中正式提出“计算机图形学”概念的开山学者是？", "opts": ["A. Ivan Sutherland（萨瑟兰）", "B. Henri Gouraud（高洛德）", "C. Bui Tuong Phong（裴祥风）", "D. Pat Hanrahan"], "ans": ["A"], "exp": "60 年代萨瑟兰的《Sketchpad》被誉为计算机图形学开山之作。"}, {"id": 7, "cat": "图形学", "type": "单选", "q": "计算机图形学领域公认最高水平的 CCF-A 类顶级会议与顶级期刊分别是？", "opts": ["A. IJCAI 与 AIJ", "B. ACM SIGGRAPH 与 ACM TOG", "C. CVPR 与 TPAMI", "D. NeurIPS 与 JMLR"], "ans": ["B"], "exp": "SIGGRAPH（1974年首次召开）与 TOG 是图形学公认顶会与顶刊。"}, {"id": 8, "cat": "图形学", "type": "单选", "q": "20 世纪 50 年代末支持使用“光笔”进行简单人机交互的图形系统是？", "opts": ["A. MIT 旋风一号", "B. SAGE 空中防御系统", "C. Sketchpad", "D. Phong 系统"], "ans": ["B"], "exp": "旋风一号只有显示无交互；50 年代末林肯实验室 SAGE 系统首次支持光笔人机交互。"}, {"id": 9, "cat": "图形学", "type": "多选", "q": "计算机图形学的三大核心基础包括？", "opts": ["A. 建模（Modeling）", "B. 渲染（Rendering）", "C. 交互（Interaction）", "D. 语音合成"], "ans": ["A", "B", "C"], "exp": "图形学三大核心基础：建模、渲染、交互。"}, {"id": 10, "cat": "图形学", "type": "多选", "q": "下列属于“图形（Graphics）”典型处理方法的有？", "opts": ["A. 几何变换", "B. 裁剪与消隐（隐藏线/面消除）", "C. 纹理生成与渲染", "D. 图像增强与分割识别"], "ans": ["A", "B", "C"], "exp": "D 属于图像（Image）的处理方法。"}, {"id": 11, "cat": "图形学", "type": "多选", "q": "下列属于“图像（Image）”主要用途的有？", "opts": ["A. 遥感", "B. 医学影像", "C. 工业检测与航空航天", "D. CAD 与游戏动画"], "ans": ["A", "B", "C"], "exp": "CAD、动画、游戏、艺术、VR 是图形（Graphics）的主要用途。"}, {"id": 12, "cat": "图形学", "type": "判断", "q": "模式识别可视为计算机图形学的逆操作，研究从图像中提取数据、模型和特征。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["A"], "exp": "老师录音与图形学 PPT 原话完全一致。"}, {"id": 13, "cat": "第5章搜索", "type": "单选", "q": "在图搜索算法中，用于存放“待扩展节点”和“已扩展节点”的表分别是？", "opts": ["A. CLOSED 表和 OPEN 表", "B. OPEN 表和 CLOSED 表", "C. 堆栈表和哈希表", "D. 规则表和事实表"], "ans": ["B"], "exp": "OPEN 表存放待扩展节点，CLOSED 表存放已扩展节点。"}, {"id": 14, "cat": "第5章搜索", "type": "单选", "q": "深度优先搜索（DFS）和宽度优先搜索（BFS）维护 OPEN 表所采用的数据结构分别是？", "opts": ["A. 队列（FIFO）和栈（LIFO）", "B. 栈（LIFO）和队列（FIFO）", "C. 都是队列", "D. 都是栈"], "ans": ["B"], "exp": "DFS 用栈（先进后出），BFS 用队列（先进先出）。"}, {"id": 15, "cat": "第5章搜索", "type": "单选", "q": "下列盲目搜索策略中，只要问题有解就必然能找到最短路径最优解的是？", "opts": ["A. 深度优先搜索（DFS）", "B. 有界深度优先搜索", "C. 宽度优先搜索（BFS）", "D. 随机搜索"], "ans": ["C"], "exp": "BFS 按层由近及远扩展，必能找到步数最少的解；DFS 不保证最优且可能陷入无限分支。"}, {"id": 16, "cat": "第5章搜索", "type": "单选", "q": "在启发式搜索估价函数 f(n) = g(n) + h(n) 中，g(n) 和 h(n) 分别表示？", "opts": ["A. 估计代价与实际代价", "B. 初始节点到 n 的实际代价 与 n 到目标的启发估计代价", "C. 深度与宽度", "D. 上限与下限"], "ans": ["B"], "exp": "g(n) 是已走实际代价，h(n) 是剩余启发估计代价。"}, {"id": 17, "cat": "第5章搜索", "type": "单选", "q": "A* 搜索算法要满足“可采纳性”（保证必找到最优解），启发函数 h(n) 须满足？", "opts": ["A. h(n) ≥ h*(n)", "B. h(n) ≤ h*(n)", "C. h(n) > g(n)", "D. h(n) = 1"], "ans": ["B"], "exp": "h(n) 不高估到目标的真实最小代价 h*(n) 时，A* 具备可采纳性，保证找到最优解。"}, {"id": 18, "cat": "第5章搜索", "type": "单选", "q": "估价函数 f(n) = g(n) + h(n) 中，若增大 g(n) 的比重，搜索将更趋向于？", "opts": ["A. 深度优先搜索", "B. 宽度优先搜索", "C. 爬山法", "D. 随机游走"], "ans": ["B"], "exp": "g 比重越大越趋向宽度优先；h 比重越大启发性能越强。"}, {"id": 19, "cat": "第5章搜索", "type": "多选", "q": "下列属于 A* 算法三大核心特性的有？", "opts": ["A. 可采纳性", "B. 单调性（局部可采纳性）", "C. 信息性", "D. 随机性"], "ans": ["A", "B", "C"], "exp": "A* 三大特性：可采纳性、单调性、信息性（h2 > h1 则 h2 信息性更强、扩展节点更少）。"}, {"id": 20, "cat": "第5章搜索", "type": "判断", "q": "启发式搜索利用了启发信息，因此无论启发函数如何设计，都一定比盲目搜索更好、一定找到最优解。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["B"], "exp": "错！启发函数设计不好可能误导搜索，且只有满足 h(n)≤h*(n) 的 A* 才保证最优解。"}, {"id": 21, "cat": "第6-7章进化与群智能", "type": "单选", "q": "粒子群优化（PSO）算法由 Kennedy 和 Eberhart 于 1995 年提出，其基本概念源于模拟？", "opts": ["A. 蚂蚁觅食留下信息素", "B. 鸟群觅食行为", "C. 生物染色体遗传", "D. 人脑神经元连接"], "ans": ["B"], "exp": "PSO 模拟鸟群觅食；蚁群算法（ACO）模拟蚂蚁信息素觅食。"}, {"id": 22, "cat": "第6-7章进化与群智能", "type": "单选", "q": "遗传算法（GA）中，用于评价个体优劣、决定其能否被选中繁殖的函数称为？", "opts": ["A. 估价函数", "B. 适应度函数", "C. 隶属函数", "D. 激活函数"], "ans": ["B"], "exp": "适应度函数衡量个体对环境的适应程度（优胜劣汰依据）。"}, {"id": 23, "cat": "第6-7章进化与群智能", "type": "多选", "q": "基本遗传算法（GA）的三大核心遗传算子包括？", "opts": ["A. 选择（Selection）", "B. 交叉（Crossover）", "C. 变异（Mutation）", "D. 归结（Resolution）"], "ans": ["A", "B", "C"], "exp": "遗传算法三大基本算子：选择、交叉、变异。"}, {"id": 24, "cat": "第6-7章进化与群智能", "type": "单选", "q": "蚁群算法（ACO）中，蚂蚁个体之间实现间接通信、协同找到最短路径的关键媒介是？", "opts": ["A. 声音信号", "B. 信息素（Pheromone）", "C. 视觉图像", "D. 染色体编码"], "ans": ["B"], "exp": "蚂蚁在路径上释放并感知信息素，形成正反馈找到最短路径。"}, {"id": 25, "cat": "第6-7章进化与群智能", "type": "判断", "q": "进化算法的基本框架就是遗传算法所描述的框架，它模拟了自然界“物竞天择、适者生存”的进化机制。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["A"], "exp": "第 6 章 PPT 6.1 节原文表述。"}, {"id": 26, "cat": "第6-7章进化与群智能", "type": "判断", "q": "粒子群优化（PSO）算法对复杂多峰优化问题绝对不会陷入局部最优点。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["B"], "exp": "第 7 章 PPT 明确指出：PSO 对复杂问题容易陷入局部最优点。"}, {"id": 27, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "1943 年提出的第一个人工神经元数学模型是？", "opts": ["A. 感知机模型", "B. M-P 神经元模型", "C. BP 网络模型", "D. Hopfield 模型"], "ans": ["B"], "exp": "1943 年 McCulloch 和 Pitts 提出 M-P 模型；1957 年 Rosenblatt 提出感知机。"}, {"id": 28, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "BP 神经网络（Back-Propagation）的核心学习机制是？", "opts": ["A. 仅前向计算不改权值", "B. 信号前向传播 + 误差反向传播调整权值", "C. 遗传交叉变异", "D. 逻辑归结反演"], "ans": ["B"], "exp": "BP 算法通过误差反向传播逐层修正连接权值与阈值。"}, {"id": 29, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "以下哪种神经网络属于典型的“反馈型网络”，常用于联想记忆与组合优化？", "opts": ["A. 感知机", "B. BP 神经网络", "C. Hopfield 神经网络", "D. 决策树"], "ans": ["C"], "exp": "BP 是前馈网络，Hopfield 是反馈型网络。"}, {"id": 30, "cat": "第8-9章神经网络与ML/DL", "type": "多选", "q": "人工神经网络（ANN）模拟人脑神经系统的三大显著特点是？", "opts": ["A. 处理单元的广泛连接", "B. 并行分布式信息存储与处理", "C. 自适应学习能力", "D. 严格串行符号逻辑演绎"], "ans": ["A", "B", "C"], "exp": "第 8 章 PPT 原话：广泛连接、并行分布存储处理、自适应学习。"}, {"id": 31, "cat": "第8-9章神经网络与ML/DL", "type": "多选", "q": "卷积神经网络（CNN）适合处理图像等高维数据的核心结构特征包括？", "opts": ["A. 局部连接（局部感受野）", "B. 权值共享", "C. 多卷积核特征提取", "D. 池化（降采样）"], "ans": ["A", "B", "C", "D"], "exp": "CNN 四大核心特征：局部连接、权值共享、多卷积核、池化。"}, {"id": 32, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "第 9 章 PPT 中概括深度学习（DL）的实质是？", "opts": ["A. 手工设计特征提取器是目的", "B. “深度模型”是手段，“特征学习”是目的", "C. 只能使用有标签数据", "D. 与人工神经网络无关"], "ans": ["B"], "exp": "第 9 章 9.4.1 PPT 原话：“深度模型”是手段，“特征学习”是目的，且可利用海量无标签数据。"}, {"id": 33, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "2006 年在《Science》发表论文掀起深度学习浪潮的教授是？", "opts": ["A. Geoffrey Hinton（辛顿）", "B. John McCarthy（麦卡锡）", "C. Marvin Minsky（明斯基）", "D. Edward Feigenbaum（费根鲍姆）"], "ans": ["A"], "exp": "2006 年 Hinton 及其学生在 Science 发文掀起深度学习浪潮。"}, {"id": 34, "cat": "第8-9章神经网络与ML/DL", "type": "单选", "q": "2012 年用 16000 个 CPU Core 训练深度神经网络的 Google Brain 项目负责人之一是？", "opts": ["A. 吴恩达（Andrew Ng）", "B. 鲁宾逊", "C. 图灵", "D. 吴文俊"], "ans": ["A"], "exp": "第 9 章 9.4.1 PPT：吴恩达与 Jeff Dean 负责 Google Brain。"}, {"id": 35, "cat": "第8-9章神经网络与ML/DL", "type": "多选", "q": "第 9 章 9.1.2 指出，机器学习的主要研究内容包括？", "opts": ["A. 学习机理", "B. 学习方法", "C. 学习系统", "D. 芯片光刻工艺"], "ans": ["A", "B", "C"], "exp": "9.1.2 原文三项：学习机理、学习方法、学习系统。"}, {"id": 36, "cat": "第8-9章神经网络与ML/DL", "type": "判断", "q": "深度学习的可解释性非常强，可以轻松对算法在具体问题上的决策给出精确逻辑解释。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["B"], "exp": "第 9 章 PPT“深度学习的局限性”明确指出：深度学习的可解释性不强。"}, {"id": 37, "cat": "第10章专家系统", "type": "单选", "q": "专家系统与传统程序在编程思想上的根本区别是？", "opts": ["A. 传统程序=知识+推理；专家系统=数据结构+算法", "B. 传统程序=数据结构+算法；专家系统=知识+推理", "C. 二者编程思想完全相同", "D. 专家系统不需要推理机"], "ans": ["B"], "exp": "第 10 章 10.2.2 必考对比：传统=数据结构+算法，ES=知识+推理。"}, {"id": 38, "cat": "第10章专家系统", "type": "单选", "q": "下列经典专家系统与其应用领域对应错误的是？", "opts": ["A. DENDRAL —— 推断化学分子结构", "B. MYCIN —— 血液感染病诊断", "C. PROSPECTOR —— 地质探矿", "D. XCON —— 青光眼诊断"], "ans": ["D"], "exp": "XCON 是为 VAX 计算机制定硬件配置方案；青光眼诊断是 CASNET。"}, {"id": 39, "cat": "第10章专家系统", "type": "单选", "q": "在专家系统的特点中，“系统自身及其行为能被用户所理解（提供解释功能）”称为？", "opts": ["A. 启发性", "B. 透明性", "C. 灵活性", "D. 实时性"], "ans": ["B"], "exp": "第 10 章 10.2.2 原文：透明性指系统自身及其行为能被用户所理解。"}, {"id": 40, "cat": "第10章专家系统", "type": "单选", "q": "1960 年由麦卡锡研制、许多早期专家系统（如 MYCIN、PROSPECTOR）采用的经典表处理 AI 语言是？", "opts": ["A. C++", "B. LISP", "C. Java", "D. SQL"], "ans": ["B"], "exp": "第 10 章 10.7.4：LISP（1960 麦卡锡）是经典表处理语言。"}, {"id": 41, "cat": "第10章专家系统", "type": "多选", "q": "关于专家系统与传统程序的比较，下列正确的有？", "opts": ["A. 专家系统知识单独组成知识库，与推理机分离", "B. 传统程序的求解知识隐含于程序代码中", "C. 专家系统主要处理符号，传统程序偏重数值计算与数据处理", "D. 专家系统水平永远无法达到人类专家"], "ans": ["A", "B", "C"], "exp": "专家系统水平可以达到甚至超过人类专家，故 D 错。"}, {"id": 42, "cat": "第10章专家系统", "type": "判断", "q": "专家系统骨架系统（如 EMYCIN、KAS）是从已有专家系统中抽去原有领域知识后形成的通用开发工具。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["A"], "exp": "如 KAS 由 PROSPECTOR 抽去地质勘探知识形成，EMYCIN 由 MYCIN 抽去医学知识形成。"}, {"id": 43, "cat": "第11-19章综合", "type": "单选", "q": "从微观角度看，自然语言理解（NLU）是指？", "opts": ["A. 仅统计词频", "B. 从自然语言到机器内部表示的一个映射", "C. 图像到文字的转换", "D. 硬件电路设计"], "ans": ["B"], "exp": "第 11 章 11.1.1：微观=自然语言到机器内部的映射；宏观=执行问答/摘要/释义/翻译功能。"}, {"id": 44, "cat": "第11-19章综合", "type": "多选", "q": "自然语言处理过程通常包含哪四个分析层次？", "opts": ["A. 词法分析", "B. 句法分析", "C. 语义分析", "D. 语用分析"], "ans": ["A", "B", "C", "D"], "exp": "第 11 章 11.2 节四层次：词法、句法、语义、语用。"}, {"id": 45, "cat": "第11-19章综合", "type": "单选", "q": "在模式识别中，“能够表征或刻画对象类属特征的信息模型”称为？", "opts": ["A. 模式（Pattern）", "B. 模式类", "C. 规则库", "D. 心理量"], "ans": ["A"], "exp": "第 13 章定义 13-1：模式是刻画对象类属特征的信息模型；模式类是具有共同特性模式的集合。"}, {"id": 46, "cat": "第11-19章综合", "type": "多选", "q": "第 13 章 13.1.4 将模式识别方法主要分为哪三大类？", "opts": ["A. 统计模式识别", "B. 结构模式识别", "C. 神经网络模式识别", "D. 硬件模式识别"], "ans": ["A", "B", "C"], "exp": "三大经典方法：统计（特征向量+贝叶斯）、结构（形式文法+自动机）、神经网络模式识别。"}, {"id": 47, "cat": "第11-19章综合", "type": "单选", "q": "智能机器人的路径规划一般分解为哪两个子问题？", "opts": ["A. 寻空间与寻路径", "B. 编码与解码", "C. 词法与句法", "D. 裁剪与消隐"], "ans": ["A"], "exp": "第 18 章 18.3：寻空间（确定安全无碰撞位置）和寻路径（从初始到目标的无碰撞路径）。"}, {"id": 48, "cat": "第11-19章综合", "type": "多选", "q": "智能机器人经典的三层软件体系结构由哪三层组成？", "opts": ["A. 反应层", "B. 执行层", "C. 思考层", "D. 渲染层"], "ans": ["A", "B", "C"], "exp": "第 18 章 PPT 原文：反应层、执行层、思考层。"}, {"id": 49, "cat": "第11-19章综合", "type": "多选", "q": "第 19 章指出，智能操作系统（支撑智能应用的下一代操作系统）主要有哪三大特点？", "opts": ["A. 并行性", "B. 分布性", "C. 智能性", "D. 串行封闭性"], "ans": ["A", "B", "C"], "exp": "第 19 章 19.1.1 原文：并行性、分布性、智能性。"}, {"id": 50, "cat": "第11-19章综合", "type": "单选", "q": "在语义 Web 体系结构中，RDF（资源描述框架）与本体词汇（Ontology）分别位于？", "opts": ["A. 数据层与语义层", "B. 硬件层与物理层", "C. 逻辑层与信任层", "D. 传输层与表现层"], "ans": ["A"], "exp": "第 19 章 19.2.2：第 3 层数据层为 RDF/RDFS，第 4 层语义层为本体（Ontology），第 5–7 层为逻辑/验证/信任层。"}, {"id": 51, "cat": "🔥30分大题心算", "type": "单选", "q": "【谓词翻译心算】“所有的机器人都是灰色的”规范的一阶谓词公式是？", "opts": ["A. (∀x)(ROBOT(x) ∧ COLOR(x, GRAY))", "B. (∀x)(ROBOT(x) → COLOR(x, GRAY))", "C. (∃x)(ROBOT(x) → COLOR(x, GRAY))", "D. (∃x)(ROBOT(x) ∧ COLOR(x, GRAY))"], "ans": ["B"], "exp": "铁律：全称量词(∀x)必须配蕴含 →！写成 ∧ 就变成“世界上万物都是灰色机器人”了。"}, {"id": 52, "cat": "🔥30分大题心算", "type": "单选", "q": "【谓词翻译心算】“有些学生喜欢编程”规范的一阶谓词公式是？", "opts": ["A. (∃x)(Student(x) → Like(x, coding))", "B. (∃x)(Student(x) ∧ Like(x, coding))", "C. (∀x)(Student(x) ∧ Like(x, coding))", "D. (∀x)(Student(x) → Like(x, coding))"], "ans": ["B"], "exp": "铁律：存在量词(∃x)必须配合取 ∧！"}, {"id": 53, "cat": "🔥30分大题心算", "type": "单选", "q": "【量词顺序心算】公式 (∃y)(∀x)(Employee(x) → Manager(y, x)) 的准确含义是？", "opts": ["A. 每个雇员都有各自的经理", "B. 存在同一个人是所有雇员的经理", "C. 所有经理都是雇员", "D. 没有雇员有经理"], "ans": ["B"], "exp": "∃y 在 ∀x 前面，说明 y 不依赖 x，即存在同一个经理 y 管理全体雇员。"}, {"id": 54, "cat": "🔥30分大题心算", "type": "单选", "q": "【否定全称心算】“并非所有的鸟都会飞” ¬(∀x)(Bird(x) → Fly(x)) 化简等价于？", "opts": ["A. (∀x)(Bird(x) → ¬Fly(x))", "B. (∃x)(Bird(x) ∧ ¬Fly(x))", "C. (∃x)(¬Bird(x) ∨ ¬Fly(x))", "D. (∃x)(Bird(x) → ¬Fly(x))"], "ans": ["B"], "exp": "¬(∀x)(¬Bird∨Fly) ⇔ (∃x)¬(¬Bird∨Fly) ⇔ (∃x)(Bird(x) ∧ ¬Fly(x))（存在不会飞的鸟）。"}, {"id": 55, "cat": "🔥30分大题心算", "type": "单选", "q": "【“仅当”方向心算】“仅当服务器开机(On)且联网(Net)时，用户才能访问(Acc)”的箭头方向是？", "opts": ["A. (On ∧ Net) → Acc", "B. Acc → (On ∧ Net)", "C. (On ∨ Net) → Acc", "D. ¬Acc → (On ∧ Net)"], "ans": ["B"], "exp": "“仅当 B 时才有 A”（A only if B）说明 B 是 A 的必要条件，箭头必须写成 A → B！"}, {"id": 56, "cat": "🔥30分大题心算", "type": "单选", "q": "【否定内移心算】PPT 例 2 关键步：¬(∀y)(Q(x, y) → R(x, y)) 消蕴含并否定内移后等于？", "opts": ["A. (∃y)(¬Q(x, y) ∧ R(x, y))", "B. (∃y)(Q(x, y) ∧ ¬R(x, y))", "C. (∀y)(Q(x, y) ∨ ¬R(x, y))", "D. (∃y)(Q(x, y) ∨ ¬R(x, y))"], "ans": ["B"], "exp": "¬(∀y)(¬Q ∨ R) ⇔ (∃y)¬(¬Q ∨ R) ⇔ (∃y)(Q ∧ ¬R)（量词反转 + ∨变∧ + 双非消去）。"}, {"id": 57, "cat": "🔥30分大题心算", "type": "单选", "q": "【Skolem 化心算】对 (∃x)(∀y)P(x, y, a) 消去存在量词 (∃x) 时，x 应当替换为？", "opts": ["A. 已有常量 a", "B. 新个体常量 b", "C. Skolem 函数 f(y)", "D. 自由变元 z"], "ans": ["B"], "exp": "(∃x) 不在任何 ∀ 辖域内 → 换新常量；因公式已有常量 a，必须用新常量 b 避重名！"}, {"id": 58, "cat": "🔥30分大题心算", "type": "单选", "q": "【Skolem 化心算】对 (∀x)(∀y)(∃z)R(x, y, z) 消去存在量词 (∃z) 时，z 应当替换为？", "opts": ["A. 新常量 c", "B. 一元函数 f(x)", "C. 一元函数 f(y)", "D. 二元函数 f(x, y)"], "ans": ["D"], "exp": "(∃z) 同时位于 (∀x) 和 (∀y) 两个全称量词辖域内，必须用二元 Skolem 函数 f(x, y) 替换。"}, {"id": 59, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 4 心算】对 (∀y)((∀z)P(z) → R(y, f(a))) 消蕴含、否定内移并 Skolem 化后，z 应替换为？", "opts": ["A. 常量 b", "B. f(y)", "C. 新函数 g(y)", "D. 保持全称变元 z 不变"], "ans": ["C"], "exp": "蕴含前件 (∀z) 取非后变成 (∃z)！且位于 (∀y) 辖域内，因公式已有 f，必须用新函数 g(y)！"}, {"id": 60, "cat": "🔥30分大题心算", "type": "单选", "q": "【并列辖域心算】对 (∀x)((∀y)P(x, y) ∨ (∃z)Q(x, z)) 消去 (∃z) 时，z 应替换为？", "opts": ["A. f(x, y)", "B. f(x)", "C. f(y)", "D. 新常量 a"], "ans": ["B"], "exp": "(∀y) 与 (∃z) 是由 ∨ 连接的并列兄弟项，(∃z) 只在 (∀x) 辖域内，绝不在 (∀y) 辖域内，故用 f(x)！"}, {"id": 61, "cat": "🔥30分大题心算", "type": "单选", "q": "【双蕴含展开心算】将 (∀x)(P(x) ↔ Q(x)) 化为子句集时，最快捷等价展开为合取范式的是？", "opts": ["A. (¬P(x) ∨ Q(x)) ∧ (¬Q(x) ∨ P(x))", "B. (P(x) ∨ Q(x)) ∧ (¬P(x) ∨ ¬Q(x))", "C. (P(x) ∧ Q(x)) ∨ (¬P(x) ∧ ¬Q(x))", "D. ¬P(x) ∨ Q(x)"], "ans": ["A"], "exp": "用 A↔B ⇔ (A→B)∧(B→A) ⇔ (¬A∨B)∧(¬B∨A) 直接就是合取范式，免去后期繁琐分配律！"}, {"id": 62, "cat": "🔥30分大题心算", "type": "单选", "q": "【第9步标准化心算】第8步得到 { ¬P(x) ∨ Q(x, f(x)), ¬P(x) ∨ ¬R(x, g(x)) }，完成第9步应写作？", "opts": ["A. 保持不变即可", "B. { ¬P(x) ∨ Q(x, f(x)), ¬P(y) ∨ ¬R(y, g(y)) }", "C. { ¬P(x) ∨ Q(x, f(x)), P(y) ∨ ¬R(y, g(y)) }", "D. { ¬P(x) ∨ Q(x, f(x)), ¬P(y) ∨ ¬R(x, g(x)) }"], "ans": ["B"], "exp": "第9步要求不同子句不能有相同变元名，且第二子句所有 x 须同步改为 y，同时别抄漏 ¬！"}, {"id": 63, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 10 心算】设 C1 = P(x) ∨ Q(a)，C2 = ¬P(b) ∨ R(x)，先换名再合一所得二元归结式是？", "opts": ["A. Q(a) ∨ R(b)", "B. Q(a) ∨ R(y)", "C. Q(b) ∨ R(a)", "D. NIL"], "ans": ["B"], "exp": "C1 与 C2 含相同变元 x，先把 C2 换名为 ¬P(b) ∨ R(y)，再取 σ={b/x}，得 Q(a) ∨ R(y)。"}, {"id": 64, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 11 心算】设 C1 = P(x) ∨ P(f(a)) ∨ Q(x)，C2 = ¬P(y) ∨ R(b)，先因子合并再归结得？", "opts": ["A. P(f(a)) ∨ Q(f(a)) ∨ R(b)", "B. Q(f(a)) ∨ R(b)", "C. Q(x) ∨ R(b)", "D. NIL"], "ans": ["B"], "exp": "先对 C1 内部取 {f(a)/x} 合并为 P(f(a)) ∨ Q(f(a))，再与 C2 取 {f(a)/y} 归结得 Q(f(a)) ∨ R(b)。"}, {"id": 65, "cat": "🔥30分大题心算", "type": "判断", "q": "【归结避坑心算】设 C1 = P(x) ∨ Q(y)，C2 = ¬P(a) ∨ ¬Q(b)，可一次同时消去 P 和 Q 直接得到空子句 NIL。", "opts": ["A. 正确（√）", "B. 错误（×）"], "ans": ["B"], "exp": "大错！每次二元归结只能消去一对互补文字，绝不能一次同时消两对！"}, {"id": 66, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 13 心算】若待证结论是“Mary 不是 Tom 的兄弟（¬brother(Mary, Tom)）”，归结反演加入子句集的否定结论是？", "opts": ["A. ¬brother(Mary, Tom)", "B. brother(Mary, Tom)", "C. ¬brother(x, Tom)", "D. brother(Tom, Mary)"], "ans": ["B"], "exp": "结论本身含 ¬，取反后双重否定消去，变成正文字 brother(Mary, Tom)！"}, {"id": 67, "cat": "🔥30分大题心算", "type": "单选", "q": "【存在结论取反心算】待证结论为“有些学生通过了考试” (∃x)(S(x) ∧ P(x))，否定并化为子句应为？", "opts": ["A. ¬S(a) ∨ ¬P(a)", "B. ¬S(x) ∨ ¬P(x)", "C. ¬S(x) ∧ ¬P(x)", "D. S(x) ∨ P(x)"], "ans": ["B"], "exp": "¬(∃x)(S(x)∧P(x)) ⇔ (∀x)(¬S(x)∨¬P(x))，略去全称量词即得单个子句 ¬S(x) ∨ ¬P(x)！"}, {"id": 68, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 12 心算】子句 C1 = P(A) ∨ P(B) ∨ P(C) 与 C2 = ¬P(A) ∨ P(B) ∨ P(C) 归结后化简得？", "opts": ["A. P(B) ∨ P(C)", "B. P(C)", "C. ¬P(B) ∨ P(C)", "D. NIL"], "ans": ["A"], "exp": "消去互补文字 P(A) 与 ¬P(A)，剩余 P(B)∨P(C)∨P(B)∨P(C) 合并同类项即得 P(B) ∨ P(C)。"}, {"id": 69, "cat": "🔥30分大题心算", "type": "单选", "q": "【PPT 例 14 心算】应用归结求解“小张的老师是谁” Q=(∃u)T(u, Zhang)，并入 S′ 的目标子句应写为？", "opts": ["A. T(u, Zhang) ∨ ANSWER(u)", "B. ¬T(u, Zhang) ∧ ANSWER(u)", "C. ¬T(u, Zhang) ∨ ANSWER(u)", "D. ¬T(u, Zhang)"], "ans": ["C"], "exp": "求解问题固定套路：否定目标 ¬Q 与 ANSWER 析取，得 ¬T(u, Zhang) ∨ ANSWER(u)！"}, {"id": 70, "cat": "🔥30分大题心算", "type": "单选", "q": "【ANSWER 求解心算】将 ¬T(u, Zhang) ∨ ANSWER(u) 与 T(Wang, Zhang) 归结（置换 {Wang/u}），得到的结果是？", "opts": ["A. NIL", "B. ANSWER(u)", "C. ANSWER(Wang)", "D. ANSWER(Zhang)"], "ans": ["C"], "exp": "置换 {Wang/u} 同步作用到 ANSWER(u) 上，消去 T 后仅剩 ANSWER(Wang)，即答案为王先生！"}];
+
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  if(id==='mm') setTimeout(mmFit, 50);
+}
+
+/* ================= INTERACTIVE TOUCH MINDMAP ================= */
+let mmId = 0;
+function initNode(n, d=0){
+  n._id = mmId++;
+  n._d = d;
+  n._col = (d >= 2); // default show depth 0,1,2 cleanly
+  if(n.children) n.children.forEach(c=>initNode(c, d+1));
+}
+initNode(MM_ROOT, 0);
+
+const COLORS = ['#1d4ed8','#dc2626','#0284c7','#7c3aed','#059669','#d97706','#be123c','#0f766e','#4338ca','#b45309'];
+function assignColor(n, idx=0){
+  n._color = n._d===0 ? '#1d4ed8' : (n._d===1 ? COLORS[idx % COLORS.length] : n._color);
+  if(n.children) n.children.forEach((c,i)=>{ c._color = n._d===0 ? COLORS[i % COLORS.length] : n._color; assignColor(c, i); });
+}
+assignColor(MM_ROOT);
+
+function measureText(str, fs){
+  const lines = str.split('\n');
+  let maxW = 0;
+  lines.forEach(l=>{
+    let w = 0;
+    for(const ch of l) w += ch.charCodeAt(0) > 127 ? fs : fs * 0.58;
+    if(w > maxW) maxW = w;
+  });
+  return {w: Math.ceil(maxW) + 26, h: lines.length * (fs + 6) + 14, lines};
+}
+
+function layoutTree(root){
+  const nodes = [], edges = [];
+  function calc(n){
+    const fs = n._d===0 ? 16 : (n._d===1 ? 14 : 12.5);
+    const m = measureText(n.text, fs);
+    n._fs = fs; n._w = m.w; n._h = m.h; n._lines = m.lines;
+    const vis = (!n._col && n.children && n.children.length) ? n.children : [];
+    if(!vis.length){ n._subH = n._h + 12; return; }
+    let sum = 0;
+    vis.forEach(c=>{ calc(c); sum += c._subH; });
+    n._subH = Math.max(n._h + 12, sum);
+  }
+  function place(n, x, yTop){
+    n._x = x;
+    n._y = yTop + n._subH/2 - n._h/2;
+    nodes.push(n);
+    const vis = (!n._col && n.children && n.children.length) ? n.children : [];
+    let cur = yTop;
+    const gap = n._d===0 ? 54 : 38;
+    vis.forEach(c=>{
+      place(c, x + n._w + gap, cur);
+      edges.push([n, c]);
+      cur += c._subH;
+    });
+  }
+  calc(root);
+  place(root, 20, 20);
+  return {nodes, edges};
+}
+
+let mmState = {tx:20, ty:20, s:1};
+const mmSvg = document.getElementById('mmSvg');
+const mmG = document.getElementById('mmG');
+
+function applyMM(){ mmG.setAttribute('transform', `translate(${mmState.tx},${mmState.ty}) scale(${mmState.s})`); }
+
+function renderMM(){
+  const {nodes, edges} = layoutTree(MM_ROOT);
+  let html = '';
+  edges.forEach(([p,c])=>{
+    const x1 = p._x + p._w, y1 = p._y + p._h/2;
+    const x2 = c._x, y2 = c._y + c._h/2;
+    const mx = (x1 + x2)/2;
+    html += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${c._color}" stroke-width="${p._d===0?2.4:1.6}" stroke-opacity=".65"/>`;
+  });
+  nodes.forEach(n=>{
+    const isRoot = n._d===0, isL1 = n._d===1, isCore = n.tag==='core';
+    const fill = isRoot ? '#1d4ed8' : (isL1 ? n._color : (isCore ? '#fef2f2' : '#ffffff'));
+    const stroke = isRoot ? '#1e40af' : (isL1 ? n._color : (isCore ? '#ef4444' : n._color));
+    const tc = (isRoot || isL1) ? '#ffffff' : '#1e293b';
+    html += `<g class="mm-node" data-id="${n._id}" style="cursor:pointer">`;
+    html += `<rect x="${n._x}" y="${n._y}" width="${n._w}" height="${n._h}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isCore&&!isL1&&!isRoot?1.8:1.3}"/>`;
+    n._lines.forEach((ln, idx)=>{
+      const ty = n._y + 10 + (idx+1)*n._fs + idx*4 - 2;
+      html += `<text x="${n._x+13}" y="${ty}" font-size="${n._fs}" font-weight="${n._d<=1||isCore?700:500}" fill="${tc}">${ln.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+    });
+    if(n.children && n.children.length){
+      const cx = n._x + n._w, cy = n._y + n._h/2;
+      html += `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#fff" stroke="${n._color}" stroke-width="1.6"/>`;
+      html += `<text x="${cx}" y="${cy+3.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${n._color}">${n._col ? '+'+n.children.length : '−'}</text>`;
+    }
+    html += `</g>`;
+  });
+  mmG.innerHTML = html;
+  mmG._nodes = nodes;
+  applyMM();
+}
+
+function toggleNodeById(id){
+  const n = (mmG._nodes||[]).find(x=>x._id===id);
+  if(n && n.children && n.children.length){ n._col = !n._col; renderMM(); }
+}
+function mmExpandAll(){ (function f(n){n._col=false;(n.children||[]).forEach(f);})(MM_ROOT); renderMM(); mmFit(); }
+function mmCollapseTo(d){ (function f(n){n._col=(n._d>=d);(n.children||[]).forEach(f);})(MM_ROOT); renderMM(); mmFit(); }
+function mmFit(){
+  const r = mmSvg.getBoundingClientRect();
+  if(!r.width || !r.height) return;
+  const bb = mmG.getBBox();
+  if(!bb.width || !bb.height) return;
+  const s = Math.min(1.15, Math.min((r.width-36)/bb.width, (r.height-36)/bb.height));
+  mmState.s = Math.max(0.28, s);
+  mmState.tx = (r.width - bb.width*mmState.s)/2 - bb.x*mmState.s;
+  mmState.ty = (r.height - bb.height*mmState.s)/2 - bb.y*mmState.s;
+  applyMM();
+}
+function mmZoom(f){
+  const r = mmSvg.getBoundingClientRect();
+  const cx = r.width/2, cy = r.height/2;
+  const ns = Math.max(0.22, Math.min(2.6, mmState.s * f));
+  mmState.tx = cx - (cx - mmState.tx)*(ns/mmState.s);
+  mmState.ty = cy - (cy - mmState.ty)*(ns/mmState.s);
+  mmState.s = ns;
+  applyMM();
+}
+function mmToggleFS(){
+  const w = document.getElementById('mmWrap');
+  w.classList.toggle('fs');
+  document.body.style.overflow = w.classList.contains('fs') ? 'hidden' : '';
+  setTimeout(mmFit, 60);
+}
+
+// Mouse + Touch pan/pinch/tap
+let drag = null, pinch = null, lastTap = 0;
+mmSvg.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const r = mmSvg.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const ns = Math.max(0.22, Math.min(2.6, mmState.s * (e.deltaY < 0 ? 1.12 : 0.89)));
+  mmState.tx = mx - (mx - mmState.tx)*(ns/mmState.s);
+  mmState.ty = my - (my - mmState.ty)*(ns/mmState.s);
+  mmState.s = ns; applyMM();
+}, {passive:false});
+
+mmSvg.addEventListener('mousedown', e=>{
+  drag = {sx:e.clientX, sy:e.clientY, tx:mmState.tx, ty:mmState.ty, moved:false, target:e.target};
+});
+window.addEventListener('mousemove', e=>{
+  if(!drag) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if(Math.hypot(dx,dy) > 6) drag.moved = true;
+  mmState.tx = drag.tx + dx; mmState.ty = drag.ty + dy; applyMM();
+});
+window.addEventListener('mouseup', ()=>{
+  if(drag && !drag.moved){
+    const g = drag.target.closest && drag.target.closest('.mm-node');
+    if(g) toggleNodeById(Number(g.dataset.id));
+  }
+  drag = null;
+});
+
+mmSvg.addEventListener('touchstart', e=>{
+  if(e.touches.length === 1){
+    const t = e.touches[0];
+    drag = {sx:t.clientX, sy:t.clientY, tx:mmState.tx, ty:mmState.ty, moved:false, target:e.target};
+    pinch = null;
+  } else if(e.touches.length === 2){
+    drag = null;
+    const [a,b] = e.touches, r = mmSvg.getBoundingClientRect();
+    pinch = {
+      d: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY),
+      mx: (a.clientX+b.clientX)/2 - r.left, my: (a.clientY+b.clientY)/2 - r.top,
+      s: mmState.s, tx: mmState.tx, ty: mmState.ty
+    };
+  }
+}, {passive:false});
+
+mmSvg.addEventListener('touchmove', e=>{
+  e.preventDefault();
+  if(e.touches.length === 1 && drag){
+    const t = e.touches[0], dx = t.clientX - drag.sx, dy = t.clientY - drag.sy;
+    if(Math.hypot(dx,dy) > 8) drag.moved = true;
+    mmState.tx = drag.tx + dx; mmState.ty = drag.ty + dy; applyMM();
+  } else if(e.touches.length === 2 && pinch){
+    const [a,b] = e.touches, r = mmSvg.getBoundingClientRect();
+    const nd = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+    const mx = (a.clientX+b.clientX)/2 - r.left, my = (a.clientY+b.clientY)/2 - r.top;
+    const ns = Math.max(0.22, Math.min(2.6, pinch.s * (nd / pinch.d)));
+    mmState.tx = mx - (pinch.mx - pinch.tx)*(ns/pinch.s);
+    mmState.ty = my - (pinch.my - pinch.ty)*(ns/pinch.s);
+    mmState.s = ns; applyMM();
+  }
+}, {passive:false});
+
+mmSvg.addEventListener('touchend', e=>{
+  if(e.touches.length === 0 && drag && !drag.moved){
+    const g = drag.target.closest && drag.target.closest('.mm-node');
+    if(g){ toggleNodeById(Number(g.dataset.id)); }
+    else {
+      const now = Date.now();
+      if(now - lastTap < 300) mmFit();
+      lastTap = now;
+    }
+  }
+  if(e.touches.length === 1 && pinch){
+    const t = e.touches[0];
+    drag = {sx:t.clientX, sy:t.clientY, tx:mmState.tx, ty:mmState.ty, moved:true, target:t.target};
+    pinch = null;
+  } else if(e.touches.length === 0){ drag = null; pinch = null; }
+});
+
+/* ================= 50-QUESTION FAST DRILL ================= */
+const LS_KEY = 'ai_ch5_19_quiz_v2';
+let quizOrder = QUIZ_RAW.map(q=>q.id);
+let curCat = '全部';
+let userState = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); // id -> {sel:[], done:bool, ok:bool}
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(userState)); }
+
+function getCats(){
+  const cats = ['全部','🔥30分大题心算','图形学','第5章搜索','第6-7章进化与群智能','第8-9章神经网络与ML/DL','第10章专家系统','第11-19章综合','错题本'];
+  return cats;
+}
+
+function updateStats(){
+  let done=0, ok=0, wrong=0;
+  QUIZ_RAW.forEach(q=>{
+    const s = userState[q.id];
+    if(s && s.done){ done++; if(s.ok) ok++; else wrong++; }
+  });
+  document.getElementById('stDone').textContent = done;
+  document.getElementById('stOk').textContent = ok;
+  document.getElementById('stRate').textContent = done ? Math.round(ok*100/done)+'%' : '0%';
+  document.getElementById('stWrong').textContent = wrong;
+  renderFilters(wrong);
+}
+
+function renderFilters(wrongCnt){
+  const row = document.getElementById('filterRow');
+  row.innerHTML = getCats().map(c=>{
+    let cnt = c==='全部' ? QUIZ_RAW.length : (c==='错题本' ? wrongCnt : QUIZ_RAW.filter(q=>q.cat===c).length);
+    const cls = 'chip' + (c==='错题本'?' wrong':'') + (curCat===c?' active':'');
+    return `<button class="${cls}" onclick="setCat('${c}')">${c==='图形学'?'🔥 图形学':c} (${cnt})</button>`;
+  }).join('');
+}
+
+function setCat(c){ curCat = c; renderQuiz(); }
+function shuffleQuiz(){
+  quizOrder.sort(()=>Math.random()-0.5);
+  renderQuiz();
+}
+function resetQuiz(){
+  if(!confirm('清空当前 70 题刷题记录？')) return;
+  userState = {}; saveState(); renderQuiz();
+}
+
+function renderQuiz(){
+  updateStats();
+  const map = Object.fromEntries(QUIZ_RAW.map(q=>[q.id,q]));
+  const items = quizOrder.map(id=>map[id]).filter(q=>{
+    if(curCat==='全部') return true;
+    if(curCat==='错题本'){ const s=userState[q.id]; return s && s.done && !s.ok; }
+    return q.cat===curCat;
+  });
+  const box = document.getElementById('quizList');
+  if(!items.length){
+    box.innerHTML = `<div class="q-card" style="text-align:center;color:var(--muted);padding:34px">🎉 当前分类暂无题目（错题本已清零！）</div>`;
+    return;
+  }
+  box.innerHTML = items.map((q, idx)=>{
+    const st = userState[q.id] || {sel:[], done:false, ok:false};
+    const tCls = q.type==='多选' ? 'multi' : (q.type==='判断' ? 'tf' : '');
+    const optsHtml = q.opts.map(o=>{
+      const key = o[0];
+      let cls = 'opt';
+      if(st.done){
+        if(q.ans.includes(key)) cls += ' right';
+        else if(st.sel.includes(key)) cls += ' wrong';
+      } else if(st.sel.includes(key)) cls += ' sel';
+      return `<button class="${cls}" onclick="pickOpt(${q.id},'${key}')">${o}</button>`;
+    }).join('');
+    const subBtn = (q.type==='多选' && !st.done) ? `<button class="sub-btn" onclick="submitMulti(${q.id})">确认提交多选</button>` : '';
+    const expHtml = st.done ? `<div class="exp show ${st.ok?'ok':'no'}"><b>${st.ok?'✅ 回答正确！':'❌ 回答有误'}</b>　标准答案：<b>${q.ans.join('')}</b><br>${q.exp}</div>` : '';
+    return `<div class="q-card">
+      <div class="q-meta">
+        <span class="badge ${tCls}">${q.type}</span>
+        <span class="badge ${(q.cat==='图形学'||q.cat==='🔥30分大题心算')?'hot':''}">${q.cat}</span>
+        <span style="font-size:12px;color:var(--muted)">第 ${idx+1} / ${items.length} 题</span>
+      </div>
+      <div class="q-title">${q.q}</div>
+      <div class="opts">${optsHtml}</div>
+      ${subBtn}${expHtml}
+    </div>`;
+  }).join('');
+}
+
+function pickOpt(id, key){
+  const q = QUIZ_RAW.find(x=>x.id===id);
+  const st = userState[id] || {sel:[], done:false, ok:false};
+  if(st.done) return;
+  if(q.type==='多选'){
+    const i = st.sel.indexOf(key);
+    if(i>=0) st.sel.splice(i,1); else st.sel.push(key);
+    st.sel.sort();
+    userState[id] = st;
+    renderQuiz();
+  } else {
+    st.sel = [key]; st.done = true; st.ok = (q.ans[0]===key);
+    userState[id] = st; saveState(); renderQuiz();
+  }
+}
+
+function submitMulti(id){
+  const q = QUIZ_RAW.find(x=>x.id===id);
+  const st = userState[id] || {sel:[], done:false, ok:false};
+  if(!st.sel.length) return;
+  st.done = true;
+  st.ok = (st.sel.length===q.ans.length && st.sel.every((v,i)=>v===q.ans[i]));
+  userState[id] = st; saveState(); renderQuiz();
+}
+
+renderMM();
+setTimeout(mmFit, 80);
+renderQuiz();
+</script>
+</body>
+</html>
