@@ -357,11 +357,12 @@
       <button class="btn" data-mode="choice" id="btnModeChoice" onclick="setMode('choice')">选择题 (60)</button>
       <button class="btn" data-mode="blank" id="btnModeBlank" onclick="setMode('blank')">填空转选择 (45)</button>
       <button class="btn" data-mode="hot" id="btnModeHot" onclick="setMode('hot')">🔥 老师重点</button>
-      <button class="btn" data-mode="random" onclick="setMode('random')">🎲 全部乱序</button>
       <button class="btn" data-mode="exam" onclick="setMode('exam')">📝 模拟考 (55分)</button>
       <button class="btn danger" data-mode="wrong" onclick="setMode('wrong')" id="btnWrongMode">❌ 错题本 (0)</button>
       <button class="btn" id="btnRecite" onclick="toggleRecite()">📖 背题模式：关</button>
-      <button class="btn" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
+      <button class="btn active" id="btnOrderShuffle" onclick="toggleQuestionOrder('shuffle')">🎲 题号乱序：开</button>
+      <button class="btn" id="btnOrderReverse" onclick="toggleQuestionOrder('reverse')">🔽 题号逆序：关</button>
+      <button class="btn active" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
     </div>
 
     <div class="result-banner" id="resultBanner">
@@ -1323,6 +1324,7 @@ let idx = 0;
 let answers = {};
 let examSubmitted = false;
 let reciteMode = false;
+let qOrder = 'shuffle'; // 'shuffle' | 'reverse' | 'normal'
 let shuffleOpt = true;
 let shuffledMap = {};
 let wrongIds = new Set(JSON.parse(localStorage.getItem('compiler_wrong_ids') || '[]'));
@@ -1408,15 +1410,34 @@ function setMode(newMode) {
   else if (mode === 'choice') list = pool.filter(q => q.type === 'choice');
   else if (mode === 'blank') list = pool.filter(q => q.type === 'blank');
   else if (mode === 'hot') list = pool.filter(q => q.hot);
-  else if (mode === 'random') list = shuffleArr(pool);
+  else if (mode === 'random') { qOrder = 'shuffle'; updateOrderButtons(); list = pool.slice(); }
   else if (mode === 'wrong') list = pool.filter(q => wrongIds.has(q.id));
   else if (mode === 'exam') {
     const c20 = shuffleArr(pool.filter(q => q.type === 'choice')).slice(0, 20);
     const b15 = shuffleArr(pool.filter(q => q.type === 'blank')).slice(0, 15);
     list = [...c20, ...b15];
   }
+  if (mode !== 'exam') {
+    if (qOrder === 'shuffle') list = shuffleArr(list);
+    else if (qOrder === 'reverse') list = list.slice().reverse();
+  } else if (qOrder === 'reverse') {
+    list = list.slice().reverse();
+  }
   idx = 0;
   renderQuiz();
+}
+function updateOrderButtons() {
+  const bShuf = document.getElementById('btnOrderShuffle');
+  const bRev = document.getElementById('btnOrderReverse');
+  bShuf.textContent = `🎲 题号乱序：${qOrder === 'shuffle' ? '开' : '关'}`;
+  bShuf.classList.toggle('active', qOrder === 'shuffle');
+  bRev.textContent = `🔽 题号逆序：${qOrder === 'reverse' ? '开' : '关'}`;
+  bRev.classList.toggle('active', qOrder === 'reverse');
+}
+function toggleQuestionOrder(target) {
+  qOrder = (qOrder === target) ? 'normal' : target;
+  updateOrderButtons();
+  setMode(mode);
 }
 function toggleRecite() {
   reciteMode = !reciteMode;
@@ -1428,7 +1449,9 @@ function toggleRecite() {
 function toggleShuffleOpt() {
   shuffleOpt = !shuffleOpt;
   shuffledMap = {};
-  document.getElementById('btnShuffleOpt').textContent = `🔀 选项乱序：${shuffleOpt ? '开' : '关'}`;
+  const btn = document.getElementById('btnShuffleOpt');
+  btn.textContent = `🔀 选项乱序：${shuffleOpt ? '开' : '关'}`;
+  btn.classList.toggle('active', shuffleOpt);
   renderQuiz();
 }
 function removeCurrentFromWrong() {
@@ -1506,6 +1529,7 @@ function renderQuiz() {
   const reveal = reciteMode || (mode === 'exam' ? examSubmitted : !!ansRec);
 
   let badgesHtml = sourceBadgeHtml(q.source) + `<span class="badge ${q.type}">${q.type === 'choice' ? '选择题' : '填空转选择'}</span>`;
+  badgesHtml += `<span class="badge" style="background:var(--bg);color:var(--muted);border:1px solid var(--border);">原题 #${q.id}</span>`;
   badgesHtml += `<span class="badge" style="background:var(--bg);color:var(--muted);border:1px solid var(--border);">${q.tag}</span>`;
   if (q.hot) badgesHtml += `<span class="badge hot">🔥 老师重点</span>`;
   if (q.warn) badgesHtml += `<span class="badge warn">${q.warn}</span>`;
