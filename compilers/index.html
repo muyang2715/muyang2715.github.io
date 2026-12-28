@@ -363,6 +363,7 @@
       <button class="btn active" id="btnOrderShuffle" onclick="toggleQuestionOrder('shuffle')">🎲 题号乱序：开</button>
       <button class="btn" id="btnOrderReverse" onclick="toggleQuestionOrder('reverse')">🔽 题号逆序：关</button>
       <button class="btn active" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
+      <button class="btn active" id="btnAutoNext" onclick="toggleAutoNext()">⚡ 答对自动下一题：开</button>
     </div>
 
     <div class="result-banner" id="resultBanner">
@@ -1326,6 +1327,11 @@ let examSubmitted = false;
 let reciteMode = false;
 let qOrder = 'shuffle'; // 'shuffle' | 'reverse' | 'normal'
 let shuffleOpt = true;
+let autoNextOnCorrect = true;
+let autoNextTimer = null;
+function clearAutoNext() {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+}
 let shuffledMap = {};
 let wrongIds = new Set(JSON.parse(localStorage.getItem('compiler_wrong_ids') || '[]'));
 
@@ -1397,6 +1403,7 @@ function getOptsForQ(q) {
   return shuffledMap[q.id];
 }
 function setMode(newMode) {
+  clearAutoNext();
   mode = newMode;
   examSubmitted = false;
   answers = {};
@@ -1454,6 +1461,13 @@ function toggleShuffleOpt() {
   btn.classList.toggle('active', shuffleOpt);
   renderQuiz();
 }
+function toggleAutoNext() {
+  autoNextOnCorrect = !autoNextOnCorrect;
+  if (!autoNextOnCorrect) clearAutoNext();
+  const btn = document.getElementById('btnAutoNext');
+  btn.textContent = `⚡ 答对自动下一题：${autoNextOnCorrect ? '开' : '关'}`;
+  btn.classList.toggle('active', autoNextOnCorrect);
+}
 function removeCurrentFromWrong() {
   const q = list[idx];
   if (!q) return;
@@ -1466,6 +1480,7 @@ function removeCurrentFromWrong() {
   renderQuiz();
 }
 function chooseOpt(origIdx) {
+  clearAutoNext();
   const q = list[idx];
   if (!q) return;
   if (mode === 'exam') {
@@ -1479,6 +1494,16 @@ function chooseOpt(origIdx) {
   answers[q.id] = { chosenOrigIdx: origIdx, isCorrect };
   if (!isCorrect) { wrongIds.add(q.id); saveWrong(); }
   renderQuiz();
+  if (isCorrect && autoNextOnCorrect && idx < list.length - 1) {
+    const expectedIdx = idx;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (currentTab === 'quiz' && idx === expectedIdx && idx < list.length - 1) {
+        idx++;
+        renderQuiz();
+      }
+    }, 450);
+  }
 }
 function submitExam() {
   if (mode !== 'exam' || examSubmitted) return;
@@ -1499,9 +1524,9 @@ function submitExam() {
   document.getElementById('resultBanner').classList.add('show');
   renderQuiz();
 }
-function prevQ() { if (idx > 0) { idx--; renderQuiz(); } }
-function nextQ() { if (idx < list.length - 1) { idx++; renderQuiz(); } }
-function jumpTo(i) { idx = i; renderQuiz(); }
+function prevQ() { clearAutoNext(); if (idx > 0) { idx--; renderQuiz(); } }
+function nextQ() { clearAutoNext(); if (idx < list.length - 1) { idx++; renderQuiz(); } }
+function jumpTo(i) { clearAutoNext(); idx = i; renderQuiz(); }
 
 function renderQuiz() {
   const sheet = document.getElementById('sheetGrid');
