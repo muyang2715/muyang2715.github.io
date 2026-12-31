@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《习特》全册交互刷题总站（18章 341题）</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-bg: #f0fdf4;
+    --err: #dc2626;
+    --err-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --purple: #7e22ce;
+    --purple-bg: #f3e8ff;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-soft: #1e3a5f;
+    --ok: #22c55e;
+    --ok-bg: #14532d66;
+    --err: #ef4444;
+    --err-bg: #7f1d1d66;
+    --warn: #f59e0b;
+    --warn-bg: #78350f55;
+    --purple: #d8b4fe;
+    --purple-bg: #581c8755;
+    --shadow: 0 4px 22px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container { max-width: 1060px; margin: 0 auto; padding: 18px 16px 72px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  h1 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 13px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500;
+    transition: all 0.15s; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.active, .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn.warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .btn.err { background: var(--err); border-color: var(--err); color: #fff; }
+  .btn.danger { color: var(--err); border-color: var(--err); }
+  .btn.danger:hover { background: var(--err); color: #fff; }
+  .btn.sm { padding: 4px 10px; font-size: 12px; }
+
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    background: var(--card); padding: 10px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px;
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  /* Dashboard */
+  .dash-hero {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .dash-hero h2 { margin: 0 0 4px; font-size: 19px; }
+  .dash-hero p { margin: 0; font-size: 13px; opacity: 0.92; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-num { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .kpi-num.ok { color: var(--ok); }
+  .kpi-num.err { color: var(--err); }
+  .kpi-num.warn { color: var(--warn); }
+  .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .ch-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ch-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ch-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .ch-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .ch-card-top strong { font-size: 15px; }
+  .mini-bar { width: 100%; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; background: var(--ok); border-radius: 99px; transition: width 0.25s; }
+
+  /* Chapter Filter Bar */
+  .ch-filter-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .ch-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill-btn {
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+    padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* Badges */
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+  .badge.single { background: var(--primary-soft); color: var(--primary); }
+  .badge.multi { background: var(--purple-bg); color: var(--purple); }
+  .badge.hot { background: #fee2e2; color: #b91c1c; }
+  body.dark .badge.hot { background: #7f1d1d66; color: #fca5a5; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.green { background: var(--ok-bg); color: var(--ok); }
+  .badge.neutral { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+  /* Quiz styles */
+  .mode-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; background: var(--card); padding: 12px;
+    border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 12px; border: 1px solid var(--border);
+  }
+  .stats-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted);
+  }
+  .progress-wrap { width: 100%; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+  .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .q-text { font-size: 17px; font-weight: 600; margin-bottom: 16px; white-space: pre-wrap; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text);
+    cursor: pointer; text-align: left; font-size: 15px; transition: all 0.15s; width: 100%;
+    line-height: 1.55;
+  }
+  .opt:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-key {
+    min-width: 26px; height: 26px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected .opt-key { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.missed { border-color: var(--warn); background: var(--warn-bg); border-style: dashed; }
+  .opt.missed .opt-key { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .opt.wrong { border-color: var(--err); background: var(--err-bg); }
+  .opt.wrong .opt-key { background: var(--err); border-color: var(--err); color: #fff; }
+
+  .multi-submit-bar {
+    margin-top: 14px; display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .multi-submit-bar.show { display: flex; }
+
+  .explain {
+    margin-top: 16px; padding: 13px 15px; border-radius: 10px; background: var(--bg);
+    border-left: 4px solid var(--primary); font-size: 14px; display: none;
+  }
+  .explain.show { display: block; }
+  .explain.ok { border-left-color: var(--ok); }
+  .explain.err { border-left-color: var(--err); }
+  .explain strong { display: block; margin-bottom: 4px; }
+  .note-box {
+    margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+    background: var(--warn-bg); color: var(--warn); font-size: 13px;
+  }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; }
+  .dot {
+    height: 30px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .dot.current { border: 2px solid var(--primary); color: var(--primary); }
+  .dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .dot.err { background: var(--err); border-color: var(--err); color: #fff; }
+  .dot.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .result-banner {
+    margin-bottom: 14px; padding: 14px 18px; border-radius: 12px; background: var(--primary-soft);
+    border: 1px solid var(--primary); display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .result-banner.show { display: flex; }
+
+  /* Wrong book list */
+  .wb-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 12px; background: var(--card);
+  }
+  .wb-item-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .wb-opts { margin: 8px 0; padding-left: 4px; font-size: 14px; }
+  .wb-opt { padding: 3px 8px; border-radius: 6px; margin-bottom: 4px; }
+  .wb-opt.right { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; background: #1e293b; color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.2s; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📘 《习特》全册交互刷题总站</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="muted" id="saveStatus" style="font-size:12px;">💾 本地进度自动保存</span>
+      <button class="btn" id="btnDark" onclick="toggleDark()">🌙 夜间模式</button>
+    </div>
+  </header>
+
+  <div class="nav-tabs" id="mainNav">
+    <button class="btn active" data-tab="dash" onclick="switchTab('dash')">🏠 总览 (18章)</button>
+    <button class="btn" data-tab="quiz" onclick="switchTab('quiz')">📝 刷题练习 (<span id="navTotalCnt">341</span>题)</button>
+    <button class="btn" data-tab="wrongbook" onclick="switchTab('wrongbook')">❌ 错题本 (<span id="navWrongCnt">0</span>)</button>
+    <button class="btn" data-tab="errata" onclick="switchTab('errata')">⚠️ 勘误与重题提醒</button>
+  </div>
+
+  <!-- ================= 0. 总览仪表盘 ================= -->
+  <div id="tab-dash">
+    <div class="dash-hero">
+      <div>
+        <h2>《习近平新时代中国特色社会主义思想概论》全册 341 题</h2>
+        <p>覆盖导论 + 第1~17章（单选 192 题 + 多选 149 题）· 错题与刷题进度自动保存到本机浏览器</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" style="background:#fff;color:#2563eb;border:none;font-weight:700;" onclick="startExamFromDash()">📝 来一套 100 分模拟考</button>
+        <button class="btn" style="background:#fee2e2;color:#b91c1c;border:none;font-weight:700;" onclick="startWrongFromDash()">❌ 立即刷错题本</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="dashKpi"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <strong>📚 分章刷题进度（点击任意章节直接开刷）</strong>
+        <label class="muted" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="chkHideDupDash" onchange="toggleHideDup(this.checked)"> 隐藏第15章与第14章重复的 5 题
+        </label>
+      </div>
+      <div class="ch-grid" id="dashChGrid"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px;">💾 数据持久化与跨设备备份</div>
+      <div class="muted" style="margin-bottom:12px;">
+        你的<b>错题本（含每题错误次数）、收藏夹、历史作答记录、断点续刷进度、偏好设置</b>都会实时保存在当前浏览器的 <code>localStorage</code> 中（挂在 GitHub Pages 上刷新/重开页面不会丢失）。如果换手机/电脑或担心清理缓存，可随时导出 JSON 备份。
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn primary" onclick="exportBackup()">📤 导出进度备份 (JSON)</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">📥 导入备份恢复</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+        <button class="btn danger" onclick="clearWrongBook()">🧹 清空错题本</button>
+        <button class="btn danger" onclick="clearAllData()">🗑️ 清空全部历史数据</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 1. 刷题模块 ================= -->
+  <div id="tab-quiz" style="display:none;">
+    <div class="ch-filter-bar">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:13px;font-weight:700;color:var(--muted);">📂 章节筛选：</span>
+        <label class="muted" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:12px;">
+          <input type="checkbox" id="chkHideDupQuiz" onchange="toggleHideDup(this.checked)"> 隐藏第15章 5 道重题
+        </label>
+      </div>
+      <div class="ch-pills" id="chPills"></div>
+    </div>
+
+    <div class="mode-bar" id="modeBar">
+      <button class="btn active" data-mode="all" id="btnModeAll" onclick="setMode('all')">全部</button>
+      <button class="btn" data-mode="single" id="btnModeSingle" onclick="setMode('single')">单选题</button>
+      <button class="btn" data-mode="multi" id="btnModeMulti" onclick="setMode('multi')">多选题</button>
+      <button class="btn" data-mode="undone" id="btnModeUndone" onclick="setMode('undone')">🆕 未做题</button>
+      <button class="btn" data-mode="exam" id="btnModeExam" onclick="setMode('exam')">📝 模拟考 (100分)</button>
+      <button class="btn danger" data-mode="wrong" id="btnModeWrong" onclick="setMode('wrong')">❌ 错题本 (0)</button>
+      <button class="btn" data-mode="fav" id="btnModeFav" onclick="setMode('fav')">⭐ 收藏夹 (0)</button>
+      <button class="btn" id="btnRecite" onclick="toggleRecite()">📖 背题模式：关</button>
+      <button class="btn" id="btnOrderShuffle" onclick="toggleQuestionOrder('shuffle')">🎲 题号乱序：关</button>
+      <button class="btn" id="btnOrderReverse" onclick="toggleQuestionOrder('reverse')">🔽 题号逆序：关</button>
+      <button class="btn active" id="btnShuffleOpt" onclick="toggleShuffleOpt()">🔀 选项乱序：开</button>
+      <button class="btn active" id="btnAutoNext" onclick="toggleAutoNext()">⚡ 答对自动下一题：开</button>
+      <button class="btn" id="btnAutoRemoveWrong" onclick="cycleAutoRemoveWrong()">🎯 错题自动移出：手动</button>
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <div id="resultText"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn danger" onclick="setChapterFilter('all');setMode('wrong');">去刷错题</button>
+        <button class="btn primary" onclick="setMode('exam')">再考一套</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div id="statLeft">进度：0 / 0</div>
+      <div id="statRight">答对：0 | 答错：0 | 正确率：--</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="card">
+      <div class="q-meta">
+        <div class="badges" id="qBadges"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" id="btnFavToggle" onclick="toggleCurrentFav()">☆ 收藏</button>
+          <button class="btn sm" id="btnRemoveWrong" style="display:none;" onclick="removeCurrentFromWrong()">✓ 移出错题本</button>
+        </div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="multi-submit-bar" id="multiSubmitBar">
+        <button class="btn primary" onclick="submitMultiAnswer()">✅ 确认提交多选 (Enter)</button>
+        <span class="muted" id="multiSelHint">已选：无</span>
+      </div>
+      <div class="explain" id="qExplain"></div>
+      <div class="nav-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="prevQ()">← 上一题</button>
+          <button class="btn primary" onclick="nextQ()">下一题 →</button>
+          <button class="btn ok" id="btnSubmitExam" style="display:none;" onclick="submitExam()">📤 交卷评分</button>
+        </div>
+        <div class="muted" style="font-size:12px;">快捷键：1~6 / A~F 选选项，Enter 提交多选/下一题，← / → 切题</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <span class="muted" style="font-weight:600;">答题卡（点击题号跳转，刷新自动保留当前轮进度）</span>
+        <button class="btn sm" onclick="resetCurrentRound()">🔄 重置本轮作答</button>
+      </div>
+      <div class="sheet-grid" id="sheetGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= 2. 错题本总览模块 ================= -->
+  <div id="tab-wrongbook" style="display:none;">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <strong style="font-size:17px;">❌ 我的错题本</strong>
+          <div class="muted" id="wbSummary" style="margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn primary" onclick="practiceWrongBook(false)">🚀 重刷全部错题</button>
+          <button class="btn warn" onclick="practiceWrongBook(true)">🔥 只刷高频错题 (错≥2次)</button>
+          <button class="btn" id="btnWbSort" onclick="toggleWbSort()">排序：按错误次数 ↓</button>
+          <button class="btn danger" onclick="clearWrongBook()">🧹 清空错题本</button>
+        </div>
+      </div>
+    </div>
+    <div id="wbList"></div>
+  </div>
+
+  <!-- ================= 3. 勘误与重题提醒 ================= -->
+  <div id="tab-errata" style="display:none;">
+    <div class="card">
+      <h3 style="margin-top:0;">⚠️ 考前必看：原平台标答异常与重题冲突</h3>
+      <div class="note-box" style="margin-bottom:12px;">
+        <strong>1. 第四章 第18题（多选题）原平台标答明显异常</strong><br>
+        题干：<code>领导干部要树立这样的政绩观（　）。</code><br>
+        原平台正确答案标为 <b>ABCDE</b>，但 D（以国内生产总值增长率论英雄）与 E（大搞劳民伤财的形象工程和政绩工程）按教材与常识明显错误，规范答案应为 <b>ABC</b>。本刷题站忠实保留原平台答案（ABCDE）并在解析处标黄提醒。
+        <div style="margin-top:8px;"><button class="btn sm" onclick="jumpToQuestionById('c04q18')">前往查看该题 →</button></div>
+      </div>
+      <div class="note-box" style="margin-bottom:12px;">
+        <strong>2. 第十五章 第21–25题 与 第十四章 第21–25题 重复，且第24题答案冲突</strong><br>
+        第十五章 Q21–25 属于人民军队建设内容，与第十四章 Q21–25 完全重复（疑似原平台录题错放）。其中第 24 题：<code>（　），是人民军队血性胆魄的生动写照。</code><br>
+        • 第十四章 Q24 原平台答案：<b>ABCD</b>（敢于斗争、敢于胜利、一不怕苦、二不怕死 — 与建军 90 周年讲话原文一致）<br>
+        • 第十五章 Q24 原平台答案：<b>CD</b>（一不怕苦、二不怕死）
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="jumpToQuestionById('c14q24')">查看第十四章 Q24 →</button>
+          <button class="btn sm" onclick="jumpToQuestionById('c15q24')">查看第十五章 Q24 →</button>
+        </div>
+      </div>
+      <div style="padding:12px 14px;border-radius:10px;background:var(--bg);font-size:14px;">
+        <strong>3. 原题轻微笔误说明（不影响作答）</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li>导论 Q7：“世界未有之大变局” → 规范表述为“世界百年未有之大变局”。</li>
+          <li>导论 Q14 D项：“建设什么美好的世界” → 漏“样”字；导论 Q17 A项：“中国具体实际相结合”与题干重复“相结合”。</li>
+          <li>第三章 Q23 A项：“开创造” → 规范写法为“开创者”。</li>
+          <li>第十二章 Q3：“以下思不是” → 疑为“以下思想不是”；Q20 D项：“资源利用上线” → 规范写法为“资源利用上限”。</li>
+          <li>第十五章 Q21、第十六章 Q22–23：原复制文本缺失空括号，已补齐占位。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [{"id": "c00q01", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 1, "type": "single", "q": "（　）通过了关于《中国共产党章程（修正案）》的决议，把习近平新时代中国特色社会主义思想写入党章。", "opts": ["党的十七大", "党的十八大", "党的十九大", "党的二十大"], "ans": [2], "note": "", "dup": false}, {"id": "c00q02", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 2, "type": "single", "q": "（　）是改革开放以来我们党全部理论和实践的鲜明主题。", "opts": ["贯彻新发展理念", "坚持和发展中国特色社会主义", "改革开放", "以经济建设为中心"], "ans": [1], "note": "", "dup": false}, {"id": "c00q03", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 3, "type": "single", "q": "党的二十大提出了（　）。", "opts": ["“六个必须坚持”", "“十个明确”", "“十四个坚持”", "“十三个方面成就”"], "ans": [0], "note": "", "dup": false}, {"id": "c00q04", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 4, "type": "single", "q": "中国特色社会主义最本质的特征是（　）。", "opts": ["人民共同富裕", "人民当家作主", "中国共产党领导", "社会主义现代化"], "ans": [2], "note": "", "dup": false}, {"id": "c00q05", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 5, "type": "single", "q": "坚持和发展中国特色社会主义，总任务是（　）。", "opts": ["完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化", "建设中国特色社会主义法治体系、建设社会主义法治国家", "实现社会主义现代化和中华民族伟大复兴，在全面建成小康社会的基础上，分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国", "建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队"], "ans": [2], "note": "", "dup": false}, {"id": "c00q06", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 6, "type": "single", "q": "全面深化改革的总目标是（　）。", "opts": ["坚定道路自信、理论自信、制度自信、文化自信", "完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化", "建设中国特色社会主义法治体系、建设社会主义法治国家", "坚持和发展中国特色社会主义"], "ans": [1], "note": "", "dup": false}, {"id": "c00q07", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 7, "type": "single", "q": "世界未有之大变局正在加速演变。（　）仍然是时代主题，但是不稳定不确定性更加突出。（注：原题漏“百年”，规范表述为“世界百年未有之大变局”）", "opts": ["发展与共享", "和平与融合", "和平与发展", "开放与包容"], "ans": [2], "note": "", "dup": false}, {"id": "c00q08", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 8, "type": "single", "q": "中国特色社会主义的战略布局是（　）。", "opts": ["“十个明确”", "“十四个坚持”", "“四个全面”", "“五位一体”"], "ans": [2], "note": "", "dup": false}, {"id": "c00q09", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 9, "type": "single", "q": "中国特色社会主义的总体布局是（　）。", "opts": ["“三位一体”", "“四位一体”", "“五位一体”", "“六位一体”"], "ans": [2], "note": "", "dup": false}, {"id": "c00q10", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 10, "type": "single", "q": "习近平新时代中国特色社会主义思想内容十分丰富，涵盖改革发展稳定、内政外交国防、治党治国治军等各个领域、各个方面，构成了一个系统完整、逻辑严密、相互贯通的思想理论体系。下面是指导思想层面的表述的是（　）。", "opts": ["“四个全面”", "“十四个坚持”", "“十个明确”", "“四个伟大”", "“六个必须坚持”"], "ans": [2], "note": "", "dup": false}, {"id": "c00q11", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 11, "type": "multi", "q": "习近平新时代中国特色社会主义思想创立的时代背景是（　）。", "opts": ["世界百年未有之大变局加速演进", "新时代中国正处于中华民族伟大复兴的关键时期", "我国经济高速度发展", "中国成为世界领导角色"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c00q12", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 12, "type": "multi", "q": "新时代中国正处于中华民族伟大复兴的关键时期，因为（　）。", "opts": ["我国发展站在了新的历史起点上", "改革面临着许多前所未有的困难和挑战，处于攻坚克难的关键时期", "新时代的中国发生新的历史性变革", "中国式现代化全面推进拓展"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c00q13", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 13, "type": "multi", "q": "习近平总书记为习近平新时代中国特色社会主义思想的创立发挥了决定性作用，（　）。", "opts": ["坚定的政治信仰和朴素的人民情怀，为这一思想注入了强大精神基因", "丰富的文化积淀和良好的哲学素养，为这一思想奠定了深厚的理论底蕴", "艰苦磨练和扎实的从政历练，为这一思想积累了充分的实践养分", "非凡的政治胆略和高超的政治智慧，为这一思想开辟了宽阔视野"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c00q14", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 14, "type": "multi", "q": "习近平新时代中国特色社会主义思想回答了（　）重大时代课题。", "opts": ["新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义", "建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国", "建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党", "建设什么美好的世界、怎样建设美好世界（注：原题漏“样”字）"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c00q15", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 15, "type": "multi", "q": "习近平新时代中国特色社会主义思想的主要内容包括（　）。", "opts": ["“六个必须坚持”", "“十个明确”", "“十四个坚持”", "“十三个方面成就”"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c00q16", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 16, "type": "multi", "q": "习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义，是（　）的时代精华，实现了马克思主义中国化新的飞跃。", "opts": ["中华文化", "中华品格", "中国精神", "中国力量"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c00q17", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 17, "type": "multi", "q": "坚持把马克思主义基本原理同（　）相结合，用马克思主义观察时代、把握时代、引领时代，继续发展当代中国马克思主义、21 世纪马克思主义。", "opts": ["中国具体实际相结合（注：原选项多出“相结合”三字）", "中华优秀传统文化", "中国精神", "民族特色"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c00q18", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 18, "type": "multi", "q": "中国特色社会主义事业总体布局是“五位一体”、战略布局是“四个全面”，强调坚定（　）。", "opts": ["道路自信", "理论自信", "制度自信", "文化自信"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c00q19", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 19, "type": "multi", "q": "发展是解决我国一切问题的基础和关键，发展必须是科学发展，必须坚定不移贯彻创新（　）的发展理念。", "opts": ["协调", "绿色", "开放", "共享"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c00q20", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 20, "type": "multi", "q": "建设一支（　）的人民军队，是实现“两个一百年”奋斗目标、实现中华民族伟大复兴的战略支撑。", "opts": ["听党指挥", "能打胜仗", "作风优良", "全心全意为人民服务"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c00q21", "chIdx": 0, "ch": "导论", "chShort": "导论", "num": 21, "type": "multi", "q": "“两个确立”形成的依据是（　）。", "opts": ["“两个确立”是中国共产党基于唯物史观两个基本原理所作出的必然选择", "“两个确立”是党的历史经验的总结运用", "“两个确立”是新时代十年实践形成的智慧结晶", "“两个确立”是战胜外部环境变化出现许多新的风险挑战、解决国内许多深层次矛盾和问题的需要"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q01", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 1, "type": "single", "q": "中国特色社会主义道路是（　）。", "opts": ["实现途径", "行动指南", "根本保障", "精神力量"], "ans": [0], "note": "", "dup": false}, {"id": "c01q02", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 2, "type": "single", "q": "（　）宣布，中国特色社会主义进入了新时代，这是我国发展新的历史方位。", "opts": ["党的十八大", "党的二十大", "党的十七大", "党的十九大"], "ans": [3], "note": "", "dup": false}, {"id": "c01q03", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 3, "type": "single", "q": "习近平总书记在十九大报告中指出，中国特色社会主义进入新时代，我国社会主要矛盾（　）。", "opts": ["已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾", "仍然是无产阶级同资产阶级之间的矛盾", "官僚资本同民族资本之间的矛盾", "是人民日益增长的物质文化需要同落后的社会生产之间的矛盾"], "ans": [0], "note": "", "dup": false}, {"id": "c01q04", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 4, "type": "single", "q": "（　）是坚持和发展中国特色社会主义的行动指南。", "opts": ["党的基本路线", "党的基本理论", "党的基本方略", "党的基本政策"], "ans": [1], "note": "", "dup": false}, {"id": "c01q05", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 5, "type": "single", "q": "中国共产党为什么能，中国特色社会主义为什么好，归根到底是（　）。", "opts": ["马克思主义行，是中国化时代化的马克思主义行", "中国共产党能", "中国特色社会主义好", "靠坚持四项基本原则，不犯错误"], "ans": [0], "note": "", "dup": false}, {"id": "c01q06", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 6, "type": "single", "q": "（　）是当代中国发展进步的根本制度保障，具有明显制度优势。", "opts": ["中国特色社会主义制度", "中国特色社会主义经济制度", "中国特色社会主义理论体系", "中国特色社会主义道路"], "ans": [0], "note": "", "dup": false}, {"id": "c01q07", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 7, "type": "multi", "q": "中国特色社会主义是（　）。", "opts": ["在改革开放 40 多年的伟大实践中得来的", "在新中国成立 70 多年的持续探索中得来的", "在中国共产党领导人民进行伟大社会革命 100 多年的实践中得来的", "在近代以来中华民族由衰到盛 180 多年的历史进程中得来的", "在世界社会主义 500 多年波澜壮阔的发展历程中得来的", "在对中华文明 5000 多年的传承发展中得来的"], "ans": [0, 1, 2, 3, 4, 5], "note": "", "dup": false}, {"id": "c01q08", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 8, "type": "multi", "q": "中国特色社会主义坚持科学社会主义基本原则，并赋予其鲜明的中国特色，包括（　）。", "opts": ["坚持人民代表大会制度的根本政治制度", "中国共产党领导的多党合作和政治协商制度", "坚持公有制为主体多种所有制经济共同发展", "坚持按劳分配为主体多种分配方式并存", "坚持社会主义市场经济体制"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c01q09", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 9, "type": "multi", "q": "改革开放以来，我们取得一切成绩和进步的根本原因，就是（　）。", "opts": ["开辟了中国特色社会主义道路", "形成了中国特色社会主义理论体系", "确立了中国特色社会主义制度", "发展了中国特色社会主义文化", "建设社会主义生态文明"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q10", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 10, "type": "multi", "q": "中国特色社会主义制度的根本制度有（　）。", "opts": ["党的领导制度", "人民代表大会制度", "马克思主义指导制度", "基层群众自治制度"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c01q11", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 11, "type": "multi", "q": "中国特色社会主义进入了新时代的判断，是（　）。", "opts": ["基于我国发展进入新阶段的伟大成就", "基于社会主要矛盾发生新变化", "基于党的新的奋斗目标", "基于我国面临新的国际环境"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q12", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 12, "type": "multi", "q": "中国特色社会主义新时代，（　）。", "opts": ["是承前启后、继往开来，在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代", "是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代", "是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代", "全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q13", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 13, "type": "multi", "q": "党的十九大概括中国特色社会主义进入新时代的重大意义，这就是：", "opts": ["意味着中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来了中华民族伟大复兴的光明前景", "意味着科学社会主义在中国焕发出强大生机活力，在世界上高高举起了中国特色社会主义伟大旗帜", "意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展了发展中国家实现现代化的途径", "意味着中国即将建成社会主义现代化强国，全体人民过上共同富裕的生活"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c01q14", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 14, "type": "multi", "q": "我国社会主要矛盾的变化（　）。", "opts": ["没有改变我们对我国社会主义所处历史阶段的判断", "我国仍处于并将长期处于社会主义初级阶段的基本国情没有变", "我国是世界最大发展中国家的国际地位没有变", "以上都正确"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q15", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 15, "type": "multi", "q": "中国特色社会主义制度，（　）。", "opts": ["坚持把根本制度、基本制度、重要制度以及各方面体制机制等具体制度有机结合起来", "坚持把国家层面民主制度同基层民主制度有机结合起来", "坚持把党的领导、人民当家作主、依法治国有机结合起来", "既坚持了社会主义的根本性质，又借鉴了古今中外制度建设的有益成果"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c01q16", "chIdx": 1, "ch": "第一章", "chShort": "第1章", "num": 16, "type": "multi", "q": "中国特色社会主义文化，（　）。", "opts": ["是激励全党全国各族人民奋勇前进的强大精神力量", "它源自于 5000 多年文明历史的中华优秀传统文化", "熔铸于党领导人民在革命、建设、改革中创造的革命文化和社会主义先进文化", "植根于中国特色社会主义伟大实践"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q01", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 1, "type": "single", "q": "一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题（　）。", "opts": ["建立新中国", "追求共同富裕", "实现中华民族伟大复兴", "实现人民对美好生活的向往"], "ans": [2], "note": "", "dup": false}, {"id": "c02q02", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 2, "type": "single", "q": "中国梦归根到底是（　），必须紧紧依靠人民来实现，必须不断为人民造福。", "opts": ["国家的梦", "人民的梦", "民族的梦", "世界的梦"], "ans": [1], "note": "", "dup": false}, {"id": "c02q03", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 3, "type": "single", "q": "中华民族伟大复兴的中国梦是（　）相统一的梦。", "opts": ["国家情怀、民族情怀、人民情怀", "国家情怀、民族情怀、社会情怀", "民族情怀、世界情怀、人民情怀", "国家情怀、家庭情怀、人民情怀"], "ans": [0], "note": "", "dup": false}, {"id": "c02q04", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 4, "type": "single", "q": "实现中国梦必须走中国道路，这就是（　）。", "opts": ["中华民族大团结之路", "社会发展之路", "人民民主专政之路", "中国特色社会主义道路"], "ans": [3], "note": "", "dup": false}, {"id": "c02q05", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 5, "type": "single", "q": "实现中国梦必须凝聚中国力量，这就是（　）。", "opts": ["各族人民大团结的力量", "中国共产党的领导力量", "中高速增长的经济力量", "保障有力的军事力量"], "ans": [0], "note": "", "dup": false}, {"id": "c02q06", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 6, "type": "single", "q": "（　）首次把“小康”作为经济建设总的奋斗目标。", "opts": ["党的十七大", "党的十五大", "党的十二大", "党的十一届三中全会"], "ans": [2], "note": "", "dup": false}, {"id": "c02q07", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 7, "type": "single", "q": "（　）针对当时小康低水平、不全面、发展很不平衡的实际，提出全面建设小康社会目标。", "opts": ["党的十四大", "党的十六大", "党的十五大", "党的十七大"], "ans": [1], "note": "", "dup": false}, {"id": "c02q08", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 8, "type": "single", "q": "从全面建设社会主义现代化国家进程的阶段安排看来，到 2035 年，我国将（　）。", "opts": ["全面建成小康社会", "实现中华民族伟大复兴的中国梦", "把我国建设成为富强美丽文明和谐的社会现代化强国", "基本实现社会主义现代化"], "ans": [3], "note": "", "dup": false}, {"id": "c02q09", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 9, "type": "single", "q": "党的十九大提出，到（　）各方面制度更加完善，国家治理体系和治理能力现代化基本实现。", "opts": ["2035 年", "2030 年", "2025 年", "2020 年"], "ans": [0], "note": "", "dup": false}, {"id": "c02q10", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 10, "type": "single", "q": "2021 年 7 月 1 日，习近平在天安门城楼上庄严宣告，经过全党全国各族人民持续奋斗，我们实现了（　）。", "opts": ["第一个百年奋斗目标", "社会主义现代化国家", "社会主义现代化强国", "中华民族伟大复兴"], "ans": [0], "note": "", "dup": false}, {"id": "c02q11", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 11, "type": "single", "q": "全面建成社会主义现代化强国的战略安排，把基本实现社会主义现代化的时间提前了（　）年。", "opts": ["25 年", "15 年", "35 年", "10 年"], "ans": [1], "note": "", "dup": false}, {"id": "c02q12", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 12, "type": "multi", "q": "党的二十大指出，新时代新征程中国共产党的中心任务，就是（　）。", "opts": ["团结带领全国各族人民全面建成社会主义现代化强国", "实现第二个百年奋斗目标", "以中国式现代化全面推进中华民族伟大复兴", "贯彻新发展理念，促进高质量发展"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c02q13", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 13, "type": "multi", "q": "坚持和发展中国特色社会主义的总任务是（　）。", "opts": ["解放和发展社会生产力", "实现社会主义现代化和中华民族伟大复兴", "在全面建成小康社会的基础上，分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国", "中国梦是中华民族伟大复兴的形象表达"], "ans": [1, 2, 3], "note": "", "dup": false}, {"id": "c02q14", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 14, "type": "multi", "q": "中国梦的科学内涵是（　）。", "opts": ["国家富强", "社会和谐", "民族振兴", "人民幸福"], "ans": [0, 2, 3], "note": "", "dup": false}, {"id": "c02q15", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 15, "type": "multi", "q": "中国梦的实现途径是（　）。", "opts": ["坚持中国道路", "维护世界和平", "弘扬中国精神", "凝聚中国力量"], "ans": [0, 2, 3], "note": "", "dup": false}, {"id": "c02q16", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 16, "type": "multi", "q": "关于中国梦的内涵理解正确的是（　）。", "opts": ["核心内容是国富民强、民族振兴、人民幸福", "中国梦是国家的梦、民族的梦、归根到底是人民的梦", "国家富强、民族振兴是人民幸福的基础和保障", "人民幸福是国家富强、民族振兴的根本出发点和落脚点"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q17", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 17, "type": "multi", "q": "我们确立了“两个一百年”奋斗目标，就是（　）。", "opts": ["到 2020 年实现国内生产总值和城乡居民人均收入比 2010 年翻一番，全面建成小康社会", "到本世纪中叶建成富强民主文明和谐美丽的社会主义现代化国家，实现中华民族伟大复兴", "到 2035 年，基本建成社会主义现代化国家", "到 2025 年，实现工业强国目标"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c02q18", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 18, "type": "multi", "q": "党的十九大报告中提出全面建设社会主义现代化国家的进程分两个阶段来安排（　）。", "opts": ["第一阶段，从 2017 年到 2037 年在全面建成小康社会的基础上，再奋斗 15 年，基本实现社会主义现代化", "第二个阶段，从 2037 年到本世纪中叶在基本实现现代化的基础上，再奋斗 15 年，把我国建成富强民主文明和谐美丽的社会主义现代化强国", "第一个阶段，从 2020 年到 2035 年，在全面建成小康社会的基础上，再奋斗 15 年，基本实现社会主义现代化", "第二个阶段，从 2035 年到本世纪中叶，在基本实现现代化的基础上，再奋斗 15 年，把我国建成富强民主文明和谐美丽的社会主义现代化强国"], "ans": [2, 3], "note": "", "dup": false}, {"id": "c02q19", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 19, "type": "multi", "q": "中国梦是（　）的梦，与世界各国人民的美好梦想相通。", "opts": ["和平", "发展", "合作", "共赢"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q20", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 20, "type": "multi", "q": "（　），是我们党的初心和使命，是党领导现代化建设的出发点和落脚点，也是新发展理念的“根”和“魂”。", "opts": ["为人民谋幸福", "为人民谋复兴", "为民族谋复兴", "为民族谋幸福"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c02q21", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 21, "type": "multi", "q": "从 2020 年到 2035 年，基本实现社会主义现代化的目标要求（　）。", "opts": ["在经济建设方面，我国经济实力、科技实力将大幅跃升，跻身创新型国家前列", "在政治建设方面，人民平等参与、平等发展权利得到充分保障，法治国家、法治政府、法治社会基本建成，各方面制度更加完善，国家治理体系和治理能力现代化基本实现", "在文化建设方面，社会文明程度达到新的高度，国家文化软实力显著增强，中华文化影响更加广泛深入", "在生态文明建设方面，生态环境根本好转，美丽中国目标基本实现"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q22", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 22, "type": "multi", "q": "从 2035 年到本世纪中叶，建成社会主义现代化强国的目标要求（　）。", "opts": ["我国将拥有高度的物质文明，社会生产力水平大幅提高，核心竞争力名列世界前茅，经济总量和市场规模超越其他国家", "我国将拥有高度的政治文明，形成又有集中又有民主、又有纪律又有自由、又有统一意志又有个人心情舒畅生动活泼的政治局面，依法治国和以德治国有机结合", "我国将拥有高度的精神文明，践行社会主义核心价值观成为全社会自觉行动，国民素质显著提高，中国精神、中国价值、中国力量成为中国发展的重要影响力和推动力", "我国将拥有高度的社会文明，城乡居民将普遍拥有较高的收入、富裕的生活、健全的基本公共服务"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q23", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 23, "type": "multi", "q": "全面建成了小康社会的重大意义是（　）。", "opts": ["意味着中华民族实现千百年来的夙愿", "表明我国发展和人民生活水平跃上新的大台阶", "表明我国已经实现了由高速发展向高质量发展转变", "是实现中华民族伟大复兴征程中的关键一步"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c02q24", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 24, "type": "multi", "q": "中国式现代化的特征是（　）。", "opts": ["人口规模巨大的现代化", "全体人民共同发展的现代化", "物质文明和精神文明相协调的现代化", "人与自然和谐共生的现代化", "走和平发展道路的现代化"], "ans": [0, 2, 3, 4], "note": "", "dup": false}, {"id": "c02q25", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 25, "type": "multi", "q": "中国式现代化（　）。", "opts": ["深深植根于中华优秀传统文化", "体现科学社会主义的先进本质", "借鉴吸收一切人类优秀文明成果", "代表人类文明进步的发展方向", "是一种全新的人类文明形态，但不可复制"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c02q26", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 26, "type": "multi", "q": "中国式现代化的本质要求是（　）。", "opts": ["坚持中国共产党领导", "坚持中国特色社会主义", "实现高质量发展", "发展全过程人民民主", "实现全体人民共同富裕"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c02q27", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 27, "type": "multi", "q": "推进中国式现代化需要牢牢把握的重大原则是（　）。", "opts": ["坚持和加强党的全面领导", "坚持中国特色社会主义道路", "坚持以人民为中心的发展思想", "坚持深化改革开放", "坚持发扬斗争精神"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c02q28", "chIdx": 2, "ch": "第二章", "chShort": "第2章", "num": 28, "type": "multi", "q": "推进中国式现代化需要正确处理的重大关系是（　）。", "opts": ["正确处理顶层设计与实践探索的关系", "正确处理战略与策略的关系", "正确处理守正与创新的关系", "正确处理效率与公平的关系", "正确处理独立自主与对外开放的关系"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c03q01", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 1, "type": "single", "q": "习近平指出：“一定要认清，中国最大的国情就是（　）。什么是中国特色？这就是中国特色。”", "opts": ["人口 14 亿", "中国共产党的领导", "人均 GDP 世界第二", "吃饭是个山大的问题"], "ans": [1], "note": "", "dup": false}, {"id": "c03q02", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 2, "type": "single", "q": "（　）是党的领导的最高原则，是党保持团结统一和强大战斗力的关键所在。", "opts": ["民主集中制", "党中央集中统一领导", "群众路线", "实事求是"], "ans": [1], "note": "", "dup": false}, {"id": "c03q03", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 3, "type": "single", "q": "维护党中央权威和集中统一领导，最关键的是（　）。", "opts": ["坚决维护习近平同志党中央的核心、全党的核心地位", "实行民主集中制", "修改党章，加强党中央权力", "严明政治纪律"], "ans": [0], "note": "", "dup": false}, {"id": "c03q04", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 4, "type": "single", "q": "中国共产党是以（　）为根本组织原则和领导制度。", "opts": ["群众路线", "民主集中制", "党章", "政治纪律"], "ans": [1], "note": "", "dup": false}, {"id": "c03q05", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 5, "type": "single", "q": "党的领导制度是我国的（　）制度。", "opts": ["根本制度", "重要制度", "基本制度", "政策策略"], "ans": [0], "note": "", "dup": false}, {"id": "c03q06", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 6, "type": "single", "q": "坚持党总揽全局、协调各方的领导核心地位，（　）形象地说，这就像“众星捧月”，这个“月”就是中国共产党。", "opts": ["习近平", "邓小平", "毛泽东", "江泽民"], "ans": [0], "note": "", "dup": false}, {"id": "c03q07", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 7, "type": "single", "q": "中国共产党的性质决定了党的宗旨是（　）。", "opts": ["立党为公、执政为民", "以人为本、执政为民", "全心全意为人民服务", "为实现共产主义而奋斗"], "ans": [2], "note": "", "dup": false}, {"id": "c03q08", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 8, "type": "single", "q": "（　）是我国的根本领导制度，居于统领地位。", "opts": ["党的组织原则", "党的政治原则", "党的领导制度", "党的性质宗旨"], "ans": [2], "note": "", "dup": false}, {"id": "c03q09", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 9, "type": "single", "q": "历史和现实证明，（　）就没有中国特色社会主义的产生与发展。", "opts": ["没有中国共产党的指导", "没有中国共产党的组织", "没有中国共产党的领导", "没有中国共产党的监督"], "ans": [2], "note": "", "dup": false}, {"id": "c03q10", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 10, "type": "single", "q": "（　）将党的领导制度明确为我国根本领导制度。", "opts": ["党的十九大", "党的十九届三中全会", "党的十九届四中全会", "党的十九届五中全会"], "ans": [2], "note": "", "dup": false}, {"id": "c03q11", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 11, "type": "single", "q": "《中国共产党党章》明确规定，中国共产党是中国工人阶级的先锋队，同时是（　）。", "opts": ["中国人民的先锋队", "中华民族的先锋队", "中国人民和中华民族的先锋队", "中国新阶层的先锋队"], "ans": [2], "note": "", "dup": false}, {"id": "c03q12", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 12, "type": "single", "q": "（　）是中国特色社会主义最本质的特征。", "opts": ["以经济建设为中心", "以人为本", "“五位一体总体布局”", "中国共产党的领导"], "ans": [3], "note": "", "dup": false}, {"id": "c03q13", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 13, "type": "single", "q": "面对新时代新挑战新要求，（　）就是战胜艰难险阻，不断取得胜利的制胜法宝。", "opts": ["改进完善党的领导", "坚持和加强党的领导", "全面推进党的改革", "增加党员人数"], "ans": [1], "note": "", "dup": false}, {"id": "c03q14", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 14, "type": "single", "q": "中国共产党的领导是中国特色社会主义最本质的特征，这是（　）以来习近平提出的一个重要论断。", "opts": ["党的十八大", "党的十五大", "党的十九大", "党的十七大"], "ans": [0], "note": "", "dup": false}, {"id": "c03q15", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 15, "type": "multi", "q": "中国共产党领导是中国特色社会主义最本质的特征，（　）。", "opts": ["这是在近代以来中国历史发展中形成的", "这是由中国最广大人民根本利益决定的", "这是实现中华民族伟大复兴历史任务决定的", "这决定了中国特色社会主义其他特点和特征"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c03q16", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 16, "type": "multi", "q": "中国特色社会主义之所以是社会主义，究其根本就在于（　）。", "opts": ["坚持科学社会主义基本原则", "坚持中国共产党的领导", "坚持按劳分配", "坚持社会主义市场经济体制"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c03q17", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 17, "type": "multi", "q": "全面加强党的领导，（　）。", "opts": ["使我们有效应对严峻复杂的国际形势和接踵而至的巨大风险挑战", "有力推进了党和国家各项事业的顺利发展", "胜利实现了全面建成小康社会的战略目标", "开启了全面建设社会主义现代化国家新征程。", "在反腐败、脱贫攻坚等重大斗争中，党的全面领导的优势得到充分彰显"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c03q18", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 18, "type": "multi", "q": "健全党的全面领导制度，必须（　）。", "opts": ["必须完善党在各种组织中发挥领导作用的制度", "必须完善党协调各方的机制", "必须完善党领导各项事业的具体制度", "必须完善人民代表大会制度"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c03q19", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 19, "type": "multi", "q": "党的领导是做好党和国家各项工作的根本保证，是我国（　）的根本点，绝对不能有丝毫动摇。", "opts": ["民族团结", "社会稳定", "政治稳定", "经济发展"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c03q20", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 20, "type": "multi", "q": "确保党始终总揽全局、协调各方，必须增强政治意识（　），自觉维护党中央权威和集中统一领导，自觉在思想上政治上行动上同党中央保持高度一致。", "opts": ["大局意识", "核心意识", "中心意识", "看齐意识"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c03q21", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 21, "type": "multi", "q": "党是最高政治领导力量，这是由我国（　）和（　）所决定的。", "opts": ["国家性质", "国体政体", "经济基础", "经济制度"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c03q22", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 22, "type": "multi", "q": "坚持和完善党的领导，是（　）。", "opts": ["党和国家的根本所在、命脉所在", "全国各族人民的利益所在、幸福所在", "中国特色社会主义最本质的特征", "中国特色社会主义制度的最大优势"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c03q23", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 23, "type": "multi", "q": "中国共产党是中国特色社会主义事业的（　）。", "opts": ["开创造（注：原选项笔误，应为“开创者”）", "推动者", "引领者", "发动者"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c03q24", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 24, "type": "multi", "q": "党章规定的民主集中制要求（　）。", "opts": ["党员个人服从党的组织", "少数服从多数", "下级组织服从上级组织", "全党各个组织和全体党员服从党的全国代表大会和中央委员会"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c03q25", "chIdx": 3, "ch": "第三章", "chShort": "第3章", "num": 25, "type": "multi", "q": "坚持和加强党的全面领导，使党的（　）显著增强。", "opts": ["政治领导力", "思想引领力", "群众组织力", "社会号召力"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q01", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 1, "type": "single", "q": "（　）是立党为公、执政为民的本质要求。", "opts": ["贯彻新发展理念", "实现高质量发展", "为民造福", "政治立场"], "ans": [2], "note": "", "dup": false}, {"id": "c04q02", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 2, "type": "single", "q": "（　）始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。", "opts": ["群众路线", "经济路线", "人民立场", "政治立场"], "ans": [0], "note": "", "dup": false}, {"id": "c04q03", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 3, "type": "single", "q": "（　）是新时代坚持和发展中国特色社会主义的根本立场，是贯穿党治国理政全部活动的一条红线。", "opts": ["把马克思主义基本原理与中国实际相结合", "坚持以人民为中心", "坚持和发展中国特色社会主义", "“五位一体”总体布局"], "ans": [1], "note": "", "dup": false}, {"id": "c04q04", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 4, "type": "single", "q": "中国共产党区别于其他政党的显著标志是（　）。", "opts": ["深化改革", "人民立场", "促进高质量发展", "实事求是"], "ans": [1], "note": "", "dup": false}, {"id": "c04q05", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 5, "type": "single", "q": "（　）是党执政的最大底气，也是党执政最深厚的根基。", "opts": ["实现共产主义理想", "物质基础雄厚", "有丰富经验", "人民"], "ans": [3], "note": "", "dup": false}, {"id": "c04q06", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 6, "type": "single", "q": "（　）是党的工作的最高裁决者和最终评判者。", "opts": ["实践", "人民", "国务院", "党中央"], "ans": [1], "note": "", "dup": false}, {"id": "c04q07", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 7, "type": "single", "q": "（　）是贯彻群众路线的有效途径。", "opts": ["以人民为中心", "调查研究", "把人民对美好生活作为奋斗目标", "构建新发展格局"], "ans": [1], "note": "", "dup": false}, {"id": "c04q08", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 8, "type": "single", "q": "我们党讲宗旨，讲了很多话，但说到底还是（　）这句话。", "opts": ["以人民为中心", "为人民服务", "坚持人民主体地位", "群众路线是根本工作路线"], "ans": [1], "note": "", "dup": false}, {"id": "c04q09", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 9, "type": "single", "q": "新时代要坚持以人民为中心，在推动社会全面进步中促进（　）的全面发展。", "opts": ["人", "经济", "政治", "文化"], "ans": [0], "note": "", "dup": false}, {"id": "c04q10", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 10, "type": "single", "q": "（　）是社会主义的本质要求，是中国式现代化的重要特征。", "opts": ["共同富裕", "社会和谐", "人民主体地位", "解决社会主要矛盾"], "ans": [0], "note": "", "dup": false}, {"id": "c04q11", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 11, "type": "single", "q": "实现全体人民共同富裕的宏伟目标，最终靠的是（　）。", "opts": ["人", "奋斗", "实干", "发展"], "ans": [3], "note": "", "dup": false}, {"id": "c04q12", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 12, "type": "single", "q": "党执政后的最大危险是（　）。", "opts": ["消极腐败", "改革出问题", "没有坚持公有制的主体地位", "脱离群众"], "ans": [3], "note": "", "dup": false}, {"id": "c04q13", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 13, "type": "single", "q": "我们党的最大政治优势是（　）。", "opts": ["党领导一切", "走中国特色社会主义道路", "人多力量大", "密切联系群众"], "ans": [3], "note": "", "dup": false}, {"id": "c04q14", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 14, "type": "single", "q": "邓小平指出：“社会主义最大的优越性就是（　），这是体现社会主义本质的一个东西。”", "opts": ["党的领导", "共同富裕", "办事效率高", "走和平发展道路"], "ans": [1], "note": "", "dup": false}, {"id": "c04q15", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 15, "type": "multi", "q": "对“江山就是人民、人民就是江山”的理解是（　）。", "opts": ["闪耀着历史唯物主义的真理光芒", "充分说明我国国体政体的人民性", "人民是我们党的生命之根、执政之基、力量之源", "这是由我们党的性质、宗旨决定的"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q16", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 16, "type": "multi", "q": "坚持人民立场，就要做到（　）。", "opts": ["与人民风雨同舟、生死与共", "始终牢记党的初心和使命", "始终保持党同人民群众的血肉联系", "坚持以人民为中心的执政理念"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q17", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 17, "type": "multi", "q": "党依靠人民创造历史伟业，就要做到（　）。", "opts": ["尊重人民主体地位", "尊重人民首创精神", "激发人民群众的创新创造活力", "总结、概括人民群众实践中形成的新鲜经验"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q18", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 18, "type": "multi", "q": "领导干部要树立这样的政绩观（　）。", "opts": ["以人民满意不满意作为检验工作的最终评判标准", "把为民办事、为民造福作为最重要的政绩", "把为老百姓办了多少好事实事作为检验政绩的重要标准", "以国内生产总值增长率论英雄", "大搞劳民伤财的形象工程和政绩工程"], "ans": [0, 1, 2, 3, 4], "note": "⚠️ 标答异常提示：原平台正确答案为 ABCDE，但按正确政绩观与教材表述，D、E 项属于明显错误做法，规范答案应为 ABC；刷原平台题库时请注意该录题错误。", "dup": false}, {"id": "c04q19", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 19, "type": "multi", "q": "坚持以人民为中心的发展思想，要（　）。", "opts": ["坚持和贯彻党的群众路线", "把以人民为中心的发展思想切实贯穿到党和国家事业各方面", "推动全体人民共同富裕取得更为明显的实质性进展。", "总结、概括人民群众实践中形成的新鲜经验"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q20", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 20, "type": "multi", "q": "对党的群众路线的理解，（　）。", "opts": ["其内容是一切为了群众，一切依靠群众，从群众中来，到群众中去", "它是唯物史观关于人民群众是历史创造者的原理在党的工作中的运用", "它充分体现了以人民为中心的根本政治立场", "它是我们党永葆青春活力和战斗力的重要传家宝"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q21", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 21, "type": "multi", "q": "实现共同富裕，（　）。", "opts": ["这是中国特色社会主义的本质要求", "这是中国式现代化的重要特征", "这不仅是经济问题，而且是关系党的执政基础的重大政治问题", "这是解决我国发展不平衡不充分问题的现实需要", "要处理好先富和共富的关系"], "ans": [0, 1, 2, 3, 4], "note": "", "dup": false}, {"id": "c04q22", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 22, "type": "multi", "q": "扎实推进共同富裕，要把握好（　）的原则。", "opts": ["鼓励勤劳创新致富", "坚持基本经济制度", "量力而行", "坚持循序渐进", "整齐划一"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c04q23", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 23, "type": "multi", "q": "党依靠人民，从小到大、从弱到强，打败了强大的内外敌人，取得了新民主主义革命胜利，实现了（　），建立了中华人民共和国。", "opts": ["人民幸福", "民族独立", "人民解放", "国家富强"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c04q24", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 24, "type": "multi", "q": "党依靠人民，推进（　）走出一条中国特色社会主义道路。", "opts": ["改革开放", "社会主义现代化建设", "全面建成小康社会", "社会主义现代化国家"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c04q25", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 25, "type": "multi", "q": "党依靠人民，推动党和国家事业（　），推动中国特色社会主义进入新时代。", "opts": ["经济社会发展", "人民生活更加富裕", "发生历史性变革", "取得历史性成就"], "ans": [2, 3], "note": "", "dup": false}, {"id": "c04q26", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 26, "type": "multi", "q": "以人民为中心是我们党（　）的生动体现，是全心全意为人民服务的时代彰显。", "opts": ["立党为公", "落实群众路线", "坚持宗旨原则", "执政为民"], "ans": [0, 3], "note": "", "dup": false}, {"id": "c04q27", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 27, "type": "multi", "q": "以人民为中心的发展思想，不是高高在上的宣传口号，绝对不能只停留在口头上，要全方位贯穿于经济社会发展的各个环节，体现在人民群众（　）的扎实提升上。", "opts": ["使命感", "获得感", "幸福感", "安全感"], "ans": [1, 2, 3], "note": "", "dup": false}, {"id": "c04q28", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 28, "type": "multi", "q": "（　）与（　）相统一，既是马克思主义的价值追求，也是社会主义的本质要求，更是中国共产党人的奋斗目标。", "opts": ["促进人的全面发展", "促进社会稳定", "促进共同富裕", "促进经济发展"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c04q29", "chIdx": 4, "ch": "第四章", "chShort": "第4章", "num": 29, "type": "multi", "q": "坚持以人民为中心的发展思想，就要在高质量发展中促进共同富裕，做到（　）。", "opts": ["发展为了人民", "发展幸福人民", "发展依靠人民", "发展成果由人民共享"], "ans": [0, 2, 3], "note": "", "dup": false}, {"id": "c05q01", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 1, "type": "single", "q": "（　）是决定当代中国命运的关键一招，也是决定实现“两个一百年”奋斗目标实现中华民族伟大复兴的关键一招。", "opts": ["全面建设社会主义现代化强国", "改革开放", "全面依法治国", "全面从严治党"], "ans": [1], "note": "", "dup": false}, {"id": "c05q02", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 2, "type": "single", "q": "党的十八届三中全会也是划时代的，它（　）。", "opts": ["开启了改革开放和社会主义现代化建设历史新时期", "实现改革由局部探索、破冰突围到系统集成、全面深化的转变，开创了我国改革开放新局面。", "开启了中国特色社会主义新时代", "开启全面建设社会主义现代化国家新征程"], "ans": [1], "note": "", "dup": false}, {"id": "c05q03", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 3, "type": "single", "q": "全面深化改革总目标是（　）。", "opts": ["完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化", "从 2035 年到本世纪中叶，建成富强民主文明和谐美丽的社会主义现代化强国", "建设中国特色社会主义法治体系，建设社会主义法治国家", "实现社会主义现代化和中华民族伟大复兴"], "ans": [0], "note": "", "dup": false}, {"id": "c05q04", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 4, "type": "single", "q": "全面深化改革总目标是一个内涵丰富的有机整体，其中（　）规定了在根本方向指引下完善和发展中国特色社会主义制度的鲜明指向。", "opts": ["完善和发展中国特色社会主义制度", "推进国家治理体系和治理能力现代化", "发挥中国特色社会主义制度的优越性", "推动各方面制度更加成熟更加定型"], "ans": [1], "note": "", "dup": false}, {"id": "c05q05", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 5, "type": "multi", "q": "习近平强调：“我们的改革开放是有方向、有立场、有原则的。”要求改革开放（　）。", "opts": ["必须坚持和改善党的全面领导、坚持和完善中国特色社会主义制度", "必须坚持以人民为中心，促进社会公平正义、增进人民福祉", "必须在法治轨道上推进改革，不得通过修改法律的方式推进改革", "必须有利于进一步解放思想、进一步解放和发展社会生产力、进一步解放和增强社会活力"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c05q06", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 6, "type": "multi", "q": "关于全面深化改革总目标，下列说法正确的是（　）。", "opts": ["“完善和发展中国特色社会主义制度”，规定了改革的根本方向", "“推进国家治理体系和治理能力现代化”，明确了改革的鲜明指向和时代要求", "“完善和发展中国特色社会主义制度”，明确了改革的鲜明指向和时代要求", "“推进国家治理体系和治理能力现代化”，规定了改革的根本方向"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c05q07", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 7, "type": "multi", "q": "国家治理体系和治理能力是一个国家制度和制度执行能力的集中体现。下列说法正确的是（　）。", "opts": ["国家治理体系是在党领导下管理国家的制度体系", "国家治理能力是运用国家制度管理社会各方面事务的能力", "国家治理能力可以不依赖国家制度，但国家治理体系必须依赖国家治理能力", "国家治理体系和治理能力是一个有机整体，相辅相成"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c05q08", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 8, "type": "multi", "q": "推进国家治理体系和治理能力现代化，必须（　）。", "opts": ["坚定中国特色社会主义制度自信", "更好发挥中国特色社会主义制度优势", "把中国特色社会主义制度优势转化为国家治理效能", "使中国特色社会主义制度更加成熟更加定型"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c05q09", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 9, "type": "multi", "q": "全面深化改革开放要坚持正确方法论，包括（　）。", "opts": ["增强全面深化改革的系统性、整体性、协同性", "加强顶层设计和摸着石头过河相结合", "统筹改革发展稳定", "胆子要大，步子要稳"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c05q10", "chIdx": 5, "ch": "第五章", "chShort": "第5章", "num": 10, "type": "multi", "q": "新时代全面深化改革具有（　）鲜明特点。", "opts": ["全面性", "系统性", "整体性", "时代性"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c06q01", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 1, "type": "single", "q": "新时代我国经济社会发展的鲜明主题是（　）。", "opts": ["新发展阶段", "新发展理念", "新发展格局", "高质量发展"], "ans": [3], "note": "", "dup": false}, {"id": "c06q02", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 2, "type": "single", "q": "（　）是新时代我国发展壮大的必由之路。", "opts": ["坚持党的全面领导", "团结奋斗", "贯彻新发展理念", "中国特色社会主义"], "ans": [2], "note": "", "dup": false}, {"id": "c06q03", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 3, "type": "single", "q": "新发展理念中，（　）注重的是解决发展动力问题。", "opts": ["创新发展", "协调发展", "绿色发展", "共享发展"], "ans": [0], "note": "", "dup": false}, {"id": "c06q04", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 4, "type": "single", "q": "新发展理念中，（　）注重的是解决发展不平衡问题。", "opts": ["创新发展", "协调发展", "绿色发展", "共享发展"], "ans": [1], "note": "", "dup": false}, {"id": "c06q05", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 5, "type": "single", "q": "新发展理念中，（　）注重的是解决人与自然和谐共生问题。", "opts": ["创新发展", "协调发展", "绿色发展", "共享发展"], "ans": [2], "note": "", "dup": false}, {"id": "c06q06", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 6, "type": "single", "q": "新发展理念中，（　）注重的是解决发展内外联动问题。", "opts": ["创新发展", "协调发展", "开放发展", "共享发展"], "ans": [2], "note": "", "dup": false}, {"id": "c06q07", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 7, "type": "single", "q": "新发展理念中，（　）注重的是解决社会公平正义问题。", "opts": ["创新发展", "协调发展", "开放发展", "共享发展"], "ans": [3], "note": "", "dup": false}, {"id": "c06q08", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 8, "type": "single", "q": "关于乡村振兴战略，下列说法不正确的是（　）。", "opts": ["农民富裕是总要求", "农业农村现代化是总目标", "坚持农业农村优先发展是总方针", "建立健全城乡融合发展体制机制和政策体系是制度保障"], "ans": [0], "note": "", "dup": false}, {"id": "c06q09", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 9, "type": "multi", "q": "针对国际金融危机后世界经济低迷、我国经济下行压力加大，提出我国发展正处在（　）“三期叠加”阶段，进入新常态。", "opts": ["增长速度换挡期", "结构调整阵痛期", "前期刺激政策消化期", "重要战略机遇期"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c06q10", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 10, "type": "multi", "q": "新发展阶段是（　）。", "opts": ["我国社会主义初级阶段历史进程中的一个重要阶段", "中国共产党带领人民迎来从站起来、富起来到强起来历史性跨越的新阶段", "全面建成小康社会、实现第一个百年奋斗目标的重要阶段", "全面建设社会主义现代化国家、向第二个百年奋斗目标进军的重要阶段"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c06q11", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 11, "type": "multi", "q": "高质量发展关系我国社会主义现代化建设全局，具有重大战略意义，包括（　）。", "opts": ["高质量发展为全面建设社会主义现代化国家提供更为坚实的物质基础", "高质量发展是不断满足人民对美好生活需要的重要保证", "高质量发展是维护国家长治久安的必然要求", "高质量发展是全面建成小康社会的必由之路"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c06q12", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 12, "type": "multi", "q": "坚持“两个毫不动摇”是指（　）。", "opts": ["毫不动摇巩固和发展公有制经济", "毫不动摇坚持按劳分配为主体、多种分配方式并存", "毫不动摇坚持社会主义市场经济体制", "毫不动摇鼓励、支持、引导非公有制经济发展"], "ans": [0, 3], "note": "", "dup": false}, {"id": "c06q13", "chIdx": 6, "ch": "第六章", "chShort": "第6章", "num": 13, "type": "multi", "q": "构建（　）的新发展格局。", "opts": ["以国际大循环为主体", "以国内大循环为主体", "国内国际双循环相互促进", "国内国际双循环独立运行"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c07q01", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 1, "type": "single", "q": "建设（　）是全面建成社会主义现代化强国的战略先导，是实现高水平科技自立自强的重要支撑，是促进全体人民共同富裕的有效途径，是以中国式现代化全面推进中华民族伟大复兴的基础工程。", "opts": ["教育强国", "科技强国", "人才强国", "经济强国"], "ans": [0], "note": "", "dup": false}, {"id": "c07q02", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 2, "type": "single", "q": "坚持系统思维，整体规划育人各个环节，整合利用各种资源，统筹协调各方力量，发挥家庭、学校、社会协同育人机制的作用，实现全员育人、全过程育人、全方位育人，属于着力解决好（　）的问题。", "opts": ["培养什么人", "怎样培养人", "为谁培养人", "谁来培养人"], "ans": [1], "note": "", "dup": false}, {"id": "c07q03", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 3, "type": "single", "q": "（　）是发展教育的根本尺度。", "opts": ["为党育人", "为国育才", "人民满意", "学生成才"], "ans": [2], "note": "", "dup": false}, {"id": "c07q04", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 4, "type": "single", "q": "打赢关键核心技术攻坚战，下列说法错误的是（　）。", "opts": ["关键核心技术必须掌握在自己手中", "必须深入推进科技体制改革", "发挥新型举国体制优势开展科技攻关", "大力发展实体经济"], "ans": [3], "note": "", "dup": false}, {"id": "c07q05", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 5, "type": "single", "q": "信息化、知识经济和创新驱动的时代，（　）已经成为推动社会发展最活跃、最积极的因素。", "opts": ["科技", "教育", "人才", "文化"], "ans": [2], "note": "", "dup": false}, {"id": "c07q06", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 6, "type": "multi", "q": "全面建设社会主义现代化国家（　）。", "opts": ["教育是根本", "科技是关键", "人才是基础", "科技是根本"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c07q07", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 7, "type": "multi", "q": "落实立德树人根本任务，必须着力解决好（　）的问题，这是教育的根本问题。", "opts": ["培养什么人", "怎样培养人", "为谁培养人", "谁来培养人"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c07q08", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 8, "type": "multi", "q": "着力解决好怎样培养人的问题。坚持系统思维，整体规划育人各个环节，整合利用各种资源，统筹协调各方力量，发挥家庭、学校、社会协同育人机制的作用，实现（　）。", "opts": ["全员育人", "全过程育人", "全方位育人。", "全环节育人"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c07q09", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 9, "type": "multi", "q": "办好人民满意的教育，要（　）。", "opts": ["大力促进教育公平", "加快建设高质量教育体系", "提升教育服务经济社会发展能力", "坚持深化教育改革创新"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c07q10", "chIdx": 7, "ch": "第七章", "chShort": "第7章", "num": 10, "type": "multi", "q": "实现高水平科技自立自强是（　）。", "opts": ["国家强盛和民族复兴的战略基石", "应对风险挑战和维护国家利益的必然选择", "构建新发展格局、推动高质量发展、满足人民美好生活需要的内在要求", "推动有效市场和有为政府更好结合的重要举措"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c08q01", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 1, "type": "single", "q": "我国的根本政治制度是（　）。", "opts": ["人民代表大会制度", "中国共产党领导的多党合作和政治协商制度", "民族区域自治制度", "基层群众自治制度"], "ans": [0], "note": "", "dup": false}, {"id": "c08q02", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 2, "type": "single", "q": "在中国共产党领导下，人民内部各方面围绕改革发展稳定重大问题和涉及群众切身利益的实际问题，在决策之前和决策实施之中开展广泛协商，努力形成共识的重要民主形式是（　）。", "opts": ["选举民主", "协商民主", "谈判民主", "代议民主"], "ans": [1], "note": "", "dup": false}, {"id": "c08q03", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 3, "type": "single", "q": "统一战线工作范围不包括（　）。", "opts": ["民主党派成员", "无党派人士", "少数民族人士", "妇女"], "ans": [3], "note": "", "dup": false}, {"id": "c08q04", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 4, "type": "multi", "q": "关于全过程人民民主，是（　）。", "opts": ["过程民主和成果民主相统一", "程序民主和实质民主相统一", "直接民主和间接民主相统一", "人民民主和国家意志相统一"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c08q05", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 5, "type": "multi", "q": "走中国特色社会主义政治发展道路，必须坚持党的领导、人民当家作主、依法治国的有机统一。关于三者关系，下列说法正确的是（　）。", "opts": ["党的领导是人民当家作主和依法治国的根本保证", "人民当家作主是社会主义民主政治的本质特征", "依法治国是党领导人民治理国家的基本方式", "三者统一于我国社会主义民主政治的伟大创造"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c08q06", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 6, "type": "multi", "q": "全过程人民民主是（　）。", "opts": ["全链条的民主", "全方位的民主", "全周期的民主", "全覆盖的民主"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c08q07", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 7, "type": "multi", "q": "全过程人民民主是社会主义民主政治的本质属性，是（　）的民主。", "opts": ["最广泛、", "最通行", "最真实", "最管用"], "ans": [0, 2, 3], "note": "", "dup": false}, {"id": "c08q08", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 8, "type": "multi", "q": "我国的基本政治制度包括（　）。", "opts": ["人民代表大会制度", "中国共产党领导的多党合作和政治协商制度", "民族区域自治制度", "基层群众自治制度"], "ans": [1, 2, 3], "note": "", "dup": false}, {"id": "c08q09", "chIdx": 8, "ch": "第八章", "chShort": "第8章", "num": 9, "type": "multi", "q": "我国基层民主的形式包括（　）。", "opts": ["以村民委员会为组织形态的农村村民自治", "以社区居民委员会为组织形态的城市居民自治", "以职工代表大会为组织依托的企事业单位职工自治", "以人民团体协商为协商平台的民主"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c09q01", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 1, "type": "single", "q": "下列不属于习近平法治思想的主要内容的是（　）。", "opts": ["坚持党对全面依法治国的领导", "坚持以人民为中心", "坚持党的领导、人民当家作主、依法治国有机统一", "坚持抓住领导干部这个关键少数"], "ans": [2], "note": "", "dup": false}, {"id": "c09q02", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 2, "type": "single", "q": "全面依法治国的唯一正确道路是（　）。", "opts": ["中国特色社会主义道路", "中国特色社会主义政治发展道路", "中国特色社会主义法治道路", "中国特色社会主义法制道路"], "ans": [2], "note": "", "dup": false}, {"id": "c09q03", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 3, "type": "single", "q": "我国人民法院对受理的民事案件、经济纠纷案件和轻微刑事案件进行的调解，是诉讼内调解。对于婚姻案件，诉讼内调解是必经的程序。至于其他民事案件是否进行调解，取决于当事人的自愿，调解不是必经程序。调解制度体现了下列哪方面中华优秀传统法律文化（　）。", "opts": ["出礼入刑、隆礼重法的治国策略", "德主刑辅、明德慎罚的慎刑思想", "天下无讼、以和为贵的价值追求", "民为邦本、本固邦宁的民本理念"], "ans": [2], "note": "", "dup": false}, {"id": "c09q04", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 4, "type": "single", "q": "全面依法治国的总抓手是（　）。", "opts": ["建设中国特色社会主义法治体系，建设社会主义法治国家", "建设中国特色社会主义法治体系", "建设社会主义法治国家", "坚持中国共产党的领导"], "ans": [1], "note": "", "dup": false}, {"id": "c09q05", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 5, "type": "single", "q": "法治体系是国家治理体系的骨干工程。更好推进中国特色社会主义法治体系建设，必须加快形成（　）。\n①完备的法律规范体系 ②高效的法治实施体系 ③严密的法治监督体系 ④有力的法治保障体系 ⑤完善的党内法规体系 ⑥普及的守法体系", "opts": ["①②③④⑤⑥", "①②③④⑤", "①②③④", "①②③④⑥"], "ans": [1], "note": "", "dup": false}, {"id": "c09q06", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 6, "type": "single", "q": "“立善法于天下，则天下治；立善法于一国，则一国治”。表明更好推进中国特色社会主义法治体系建设，必须加快形成（　）。", "opts": ["完备的法律规范体系", "高效的法治实施体系", "严密的法治监督体系", "有力的法治保障体系"], "ans": [0], "note": "", "dup": false}, {"id": "c09q07", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 7, "type": "multi", "q": "中国特色社会主义法治道路的核心要义是（　）。", "opts": ["坚持党的领导", "坚持中国特色社会主义制度", "贯彻中国特色社会主义法治理论", "坚持社会主义根本制度"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c09q08", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 8, "type": "multi", "q": "关于政治和法治的关系，下列说法正确的是（　）。", "opts": ["法治要脱离政治的影响，才能确保公平正义", "法治当中有政治，没有脱离政治的法治", "政治和法治相互依存，相互作用，密不可分", "党和法的关系是政治和法治关系的集中反映"], "ans": [1, 2, 3], "note": "", "dup": false}, {"id": "c09q09", "chIdx": 9, "ch": "第九章", "chShort": "第9章", "num": 9, "type": "multi", "q": "坚持依宪治国、依宪执政，就必须（　）。", "opts": ["坚持宪法确定的中国共产党领导地位不动摇", "坚持宪法确定的人民民主专政的国体和人民代表大会的政体不动摇", "坚持走“宪政”道路不动摇", "学习西方“三权鼎立”制度"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c10q01", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 1, "type": "single", "q": "2023 年 10 月 7 日至 8 日，全国宣传思想文化工作会议在北京召开。会议最重要的成果就是首次提出了（　）。", "opts": ["习近平经济思想", "习近平文化思想", "习近平宣传文化思想", "习近平生态文明思想"], "ans": [1], "note": "", "dup": false}, {"id": "c10q02", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 2, "type": "single", "q": "我们坚定文化自信的深厚基础源自于（　）。", "opts": ["中华优秀传统文化", "革命文化", "社会主义先进文化", "中国特色社会主义伟大实践"], "ans": [0], "note": "", "dup": false}, {"id": "c10q03", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 3, "type": "single", "q": "（　）是推动社会主义文化繁荣兴盛的唯一正确道路。", "opts": ["坚持中国特色社会主义法治发展道路", "坚持中国特色社会主义政治发展道路", "坚持中国特色社会主义文化发展道路", "坚持中国特色社会主义生态发展道路"], "ans": [2], "note": "", "dup": false}, {"id": "c10q04", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 4, "type": "single", "q": "坚持马克思主义在意识形态领域指导地位的制度是中国特色社会主义制度体系的一项（　）。", "opts": ["根本制度", "基本制度", "重要制度", "其它制度"], "ans": [0], "note": "", "dup": false}, {"id": "c10q05", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 5, "type": "single", "q": "传承发展中华优秀传统文化，要深刻把握中华文明的突出特性。下列属于中华文明的突出特性的是（　）。\n①连续性 ②创新性 ③统一性 ④多样性 ⑤包容性 ⑥和平性", "opts": ["①②③④⑤⑥", "①②③④⑤", "①②④⑤⑥", "①②③⑤⑥"], "ans": [3], "note": "", "dup": false}, {"id": "c10q06", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 6, "type": "single", "q": "一个国家的文化软实力，从根本上说，取决于其（　）。", "opts": ["国际传播能力", "国家的综合国力", "核心价值观的生命力、凝聚力、感召力", "国际话语权"], "ans": [2], "note": "", "dup": false}, {"id": "c10q07", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 7, "type": "multi", "q": "文化繁荣兴盛是实现中华民族伟大复兴的必然要求，是因为（　）。", "opts": ["文化繁荣兴盛是实现中华民族伟大复兴的精神支撑", "文化繁荣兴盛是建设社会主义现代化强国的应有之义", "文化繁荣兴盛是满足人民日益增长的美好生活需要的内在要求", "文化繁荣兴盛是世界文化激荡中站稳脚跟的前提基础"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c10q08", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 8, "type": "multi", "q": "大力加强马克思主义理论建设，要（　），为党和国家事业发展提供坚实的思想保证、精神力量和理论支撑。", "opts": ["加强马克思主义理论学习宣传教育", "深化马克思主义理论研究和建设", "加快构建中国特色哲学社会科学", "坚持“二为”方向、“双百”方针"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c10q09", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 9, "type": "multi", "q": "100 多年前，中国共产党的先驱们创建了中国共产党，形成了（　）的伟大建党精神。", "opts": ["坚持真理、坚守理想", "践行初心、担当使命", "不怕牺牲、英勇斗争", "对党忠诚、不负人民"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c10q10", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 10, "type": "multi", "q": "下列中国共产党人精神谱系中，属于中国特色社会主义进入新时代铸就的伟大精神的有（　）。", "opts": ["脱贫攻坚精神", "抗疫精神", "载人航天精神", "探月精神"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c10q11", "chIdx": 10, "ch": "第十章", "chShort": "第10章", "num": 11, "type": "multi", "q": "传承发展中华优秀传统文化，要推动中华优秀传统文化创造性转化、创新性发展。下列说法正确的是（　）。", "opts": ["创造性转化，就是要按照时代的新进步新进展，对中华优秀传统文化的内涵加以补充、拓展、完善，增强其影响力和感召力。", "创造性转化，就是要按照时代特点和要求，对那些至今仍有借鉴价值的内涵和陈旧的表现形式加以改造，赋予其新的时代内涵和现代表达形式，激活其生命力。", "创新性发展，就是要按照时代的新进步新进展，对中华优秀传统文化的内涵加以补充、拓展、完善，增强其影响力和感召力。", "创新性发展，就是要按照时代特点和要求，对那些至今仍有借鉴价值的内涵和陈旧的表现形式加以改造，赋予其新的时代内涵和现代表达形式，激活其生命力。"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c11q01", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 1, "type": "single", "q": "党的十八大以来，以习近平同志为核心的党中央坚持（　）的发展思想，在发展中保障和改善民生，加强和创新社会治理，人民生活全方位改善，人民获得感幸福感安全感不断增强。", "opts": ["中国共产党领导", "社会主义本质", "中国特色社会主义制度", "以人民为中心"], "ans": [3], "note": "", "dup": false}, {"id": "c11q02", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 2, "type": "single", "q": "（　）是坚持立党为公、执政为民的本质要求。", "opts": ["中华民族伟大复兴", "增进民生福祉", "共同富裕", "民生"], "ans": [1], "note": "", "dup": false}, {"id": "c11q03", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 3, "type": "single", "q": "关注（　）本身的发展，是社会主义和资本主义的根本区别之一。", "opts": ["社会", "人", "公民", "经济"], "ans": [1], "note": "", "dup": false}, {"id": "c11q04", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 4, "type": "single", "q": "中国式现代化是造福人民的现代化，要求把不断（　）放在更加突出的位置。", "opts": ["坚定社会主义制度", "推进社会主义发展", "增进民生福祉", "坚持人民主体地位"], "ans": [2], "note": "", "dup": false}, {"id": "c11q05", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 5, "type": "single", "q": "（　），消除绝对贫困，是全面建成小康社会的底线任务，是必须抓紧抓好的第一民生工程。", "opts": ["人民幸福", "共同富裕", "乡村振兴", "打赢脱贫攻坚战"], "ans": [3], "note": "", "dup": false}, {"id": "c11q06", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 6, "type": "single", "q": "（　）是解决民生问题的“总钥匙”。", "opts": ["保障", "扶贫", "创新", "发展"], "ans": [3], "note": "", "dup": false}, {"id": "c11q07", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 7, "type": "single", "q": "（　）是民生之源，是改善民生、实现发展成果由人民共享最重要最直接的方式。", "opts": ["收入分配", "分配制度", "社会保障", "生活幸福"], "ans": [0], "note": "", "dup": false}, {"id": "c11q08", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 8, "type": "single", "q": "（　）是促进共同富裕的基础性制度。", "opts": ["经济制度", "分配制度", "社会制度", "政治制度"], "ans": [1], "note": "", "dup": false}, {"id": "c11q09", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 9, "type": "single", "q": "（　）是最基本的民生，是劳动者赖以生存和发展的基础、共享经济发展成果的基本条件，关系到亿万劳动者及其家庭的切身利益。", "opts": ["社会保障", "教育", "就业", "医疗"], "ans": [2], "note": "", "dup": false}, {"id": "c11q10", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 10, "type": "single", "q": "（　）是社会文明进步的基础，是民族昌盛和国家富强的重要标志，是促进人的全面发展的必然要求。", "opts": ["改善民生", "社会保障体系", "人民健康", "就业"], "ans": [2], "note": "", "dup": false}, {"id": "c11q11", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 11, "type": "single", "q": "（　）提出创新社会治理体制，从“社会管理”到“社会治理”，虽然只是一字之差，却意味着社会建设理念、体制和方式的重大变革。", "opts": ["党的十八大", "党的十八届三中全会", "党的十九届六中全会", "党的二十大"], "ans": [1], "note": "", "dup": false}, {"id": "c11q12", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 12, "type": "single", "q": "（　）是国家治理的基石，城乡社区是社会治理最基本的单元，是党和政府联系、服务居民群众的“最后一公里”。", "opts": ["改善民生", "人民当家作主", "基层治理", "为人民服务"], "ans": [2], "note": "", "dup": false}, {"id": "c11q13", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 13, "type": "single", "q": "理念是完善社会治理体系的先导，必须坚持（　）的社会治理理念。", "opts": ["科学实效", "系统化专业化", "共建共治共享", "创新协调发展"], "ans": [2], "note": "", "dup": false}, {"id": "c11q14", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 14, "type": "single", "q": "充分发挥（　）领导核心作用，把党的领导贯穿社会治理全过程各环节。", "opts": ["政府机构", "居民社区", "基层党组织", "中国共产党"], "ans": [2], "note": "", "dup": false}, {"id": "c11q15", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 15, "type": "single", "q": "社区社会治理成效很大程度取决于（　）能力和水平。", "opts": ["市域社会治理", "改善人民生活", "基层党组织", "政府机构"], "ans": [0], "note": "", "dup": false}, {"id": "c11q16", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 16, "type": "multi", "q": "民生工作离老百姓最近，同老百姓生活最密切，（　）是我们的第一要务。", "opts": ["解决发展问题", "改善民生", "满足人民生活", "促进精神文明建设"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c11q17", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 17, "type": "multi", "q": "（　），是保障和改善民生的工作思路。", "opts": ["坚守底线", "突出重点", "完善制度", "引导预期"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c11q18", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 18, "type": "multi", "q": "中国特色的社会保障体系，是在（　）基础上建立起来的。", "opts": ["坚持社会主义原则", "立足中国实际", "总结我国社会保障实践经验", "学习借鉴国外有益经验"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c11q19", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 19, "type": "multi", "q": "新时代加强和创新社会治理，要求坚持（　），探索一条符合中国社会发展实际、更可持续的中国特色社会主义社会治理之路。", "opts": ["系统治理", "依法治理", "综合治理", "源头治理"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c11q20", "chIdx": 11, "ch": "第十一章", "chShort": "第11章", "num": 20, "type": "multi", "q": "运用（　）统筹社会力量、平衡社会利益、调节社会关系、规范社会行为、化解社会矛盾。", "opts": ["法律制度", "法律思维", "法治思维", "法治方式"], "ans": [2, 3], "note": "", "dup": false}, {"id": "c12q01", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 1, "type": "single", "q": "（　）是关系中华民族永续发展的根本大计。", "opts": ["生态文明建设", "保护环境", "绿色低碳", "生物多样性"], "ans": [0], "note": "", "dup": false}, {"id": "c12q02", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 2, "type": "single", "q": "（　）是工业文明发展到一定阶段的产物，是人类社会进步的重大成果。", "opts": ["农业文明", "生态文明", "政治文明", "人类文明"], "ans": [1], "note": "", "dup": false}, {"id": "c12q03", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 3, "type": "single", "q": "以下思不是中华文明的鲜明特色和独特标识的是（　）。（注：原题“思”疑为“思想”漏字）", "opts": ["天地与我并生", "我思故我在", "而万物与我为一", "天人合一"], "ans": [1], "note": "", "dup": false}, {"id": "c12q04", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 4, "type": "single", "q": "（　），这是重要的发展理念，也是推进现代化建设的重大原则。", "opts": ["生态文明建设", "山水林田湖草沙治理", "绿水青山就是金山银山", "人与自然和谐共生"], "ans": [2], "note": "", "dup": false}, {"id": "c12q05", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 5, "type": "single", "q": "习近平指出：“（　）是最公平的公共产品，是最普惠的民生福祉。”", "opts": ["生活环境", "社会福利", "土地", "良好的生态环境"], "ans": [3], "note": "", "dup": false}, {"id": "c12q06", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 6, "type": "single", "q": "（　）把“增强绿水青山就是金山银山的意识”等写入党章。", "opts": ["党的十八大", "党的十八届三中全会", "党的十九大", "党的二十大"], "ans": [2], "note": "", "dup": false}, {"id": "c12q07", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 7, "type": "single", "q": "（　），是全面建设社会主义现代化国家的重要目标，也是满足人民日益增长的优美生态环境需要的必然要求。", "opts": ["建设美丽中国", "生态文明建设", "绿水青山就是金山银山", "建设美丽世界"], "ans": [0], "note": "", "dup": false}, {"id": "c12q08", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 8, "type": "single", "q": "习近平指出：“绿色发展，就其要义来讲，是要解决好（　）问题。”", "opts": ["生态环境保护", "人与自然和谐共生", "生物多样性", "美丽中国建设"], "ans": [1], "note": "", "dup": false}, {"id": "c12q09", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 9, "type": "single", "q": "科学划定自然保护地保护范围及功能分区，构建以（　）为主体、自然保护区为基础、各类自然公园为补充的自然保护地体系。", "opts": ["原始森林", "名山大川", "国家公园", "生态环境"], "ans": [2], "note": "", "dup": false}, {"id": "c12q10", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 10, "type": "single", "q": "制度的生命力在于执行，关键在（　），靠的是严管。", "opts": ["监督", "保障", "真抓", "执行"], "ans": [2], "note": "", "dup": false}, {"id": "c12q11", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 11, "type": "single", "q": "要站在对人类文明负责的高度，秉持共商共建共享的全球治理观，携手应对气候变化、海洋污染、生物保护等全球性环境问题，实现联合国（　）可持续发展目标，扎实推动全球生态文明之路行稳致远。", "opts": ["2025 年", "2030 年", "2045 年", "2050 年"], "ans": [1], "note": "", "dup": false}, {"id": "c12q12", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 12, "type": "single", "q": "应对生态环境挑战，必须摒弃“单边主义”“极端利己主义”“甩锅推责”，打造（　）的全球生态治理体系。", "opts": ["命运与共", "携手合作", "多元共治", "美丽世界"], "ans": [2], "note": "", "dup": false}, {"id": "c12q13", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 13, "type": "single", "q": "（　）问题是全球生态环境治理领域的突出问题，是全人类共同面临的重大挑战。", "opts": ["人类生存", "粮食安全", "气候变化", "生态破坏"], "ans": [2], "note": "", "dup": false}, {"id": "c12q14", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 14, "type": "single", "q": "中国提前完成 2020 年应对气候变化和设立自然保护区相关目标，……力争 2030 年前实现碳达峰，努力争取（　）前实现碳中和。", "opts": ["2035 年", "2045 年", "2050 年", "2060 年"], "ans": [3], "note": "", "dup": false}, {"id": "c12q15", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 15, "type": "single", "q": "中国成功承办联合国《生物多样性公约》第（　）次缔约方大会，推动国际社会达成“昆明一蒙特利尔全球生物多样性框架”等一揽子具有里程碑意义的成果，为全球生物多样性治理确定了目标、明确了途径。", "opts": ["十五", "十七", "十八", "二十"], "ans": [0], "note": "", "dup": false}, {"id": "c12q16", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 16, "type": "multi", "q": "大自然是人类赖以生存发展的基本条件，（　）是全面建设社会主义现代化国家的内在要求。", "opts": ["尊重自然", "顺应自然", "保护自然", "融入自然"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c12q17", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 17, "type": "multi", "q": "生态环境问题归根到底是（　）问题。", "opts": ["经济发展方式", "生活方式", "社会发展方式", "教育方式"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c12q18", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 18, "type": "multi", "q": "绿水青山既是（　），又是（　）。", "opts": ["自然财富", "生态财富", "社会财富", "经济财富"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c12q19", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 19, "type": "multi", "q": "坚持生态优先、绿色发展，把生态环境优势转化为（　）等生态经济优势，绿水青山就变成了金山银山。", "opts": ["生态农业", "生态工业", "生态交通", "生态旅游"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c12q20", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 20, "type": "multi", "q": "优化国土空间开发布局，严守（　）三条红线，以国家重点生态功能区为支撑，实施全国重要生态系统保护和修复重大工程，筑牢国家生态安全屏障。", "opts": ["生态保护红线", "环境质量底线", "国土规划红线", "资源利用上线（注：规范写法为“上限”）"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c12q21", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 21, "type": "multi", "q": "生态环境问题，归根到底是（　）造成的。", "opts": ["资源过度开发", "粗放利用", "奢侈消费", "生态腐败"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c12q22", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 22, "type": "multi", "q": "强化国土空间规划和用途管控，划定落实（　）三条控制线以及各类海域保护线。", "opts": ["生态保护红线", "永久基本农田", "环境科学治理", "城镇开发边界"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c12q23", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 23, "type": "multi", "q": "统筹（　），加强河流和湿地生态流量管理。", "opts": ["水资源", "水环境", "水生态", "水安全"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c12q24", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 24, "type": "multi", "q": "健全（　）的生态环境保护体系。", "opts": ["源头预防", "过程控制", "损害赔偿", "责任追究"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c12q25", "chIdx": 12, "ch": "第十二章", "chShort": "第12章", "num": 25, "type": "multi", "q": "继续促进可持续发展，把一个清洁美丽的世界留给子孙后代，需要国际社会加强合作，秉持（　），共建地球生命共同体，共建清洁美丽世界，书写人与自然和谐共生的美好画卷。", "opts": ["生态文明理念", "以绿色转型为驱动", "以人民福祉为中心", "以国际法为基础"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c13q01", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 1, "type": "single", "q": "习近平指出：“实现中华民族伟大复兴的中国梦，保证人民安居乐业，（　）是头等大事。”", "opts": ["国家安全", "保护环境", "经济发展", "社会和谐"], "ans": [0], "note": "", "dup": false}, {"id": "c13q02", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 2, "type": "single", "q": "（　），习近平在中央国家安全委员会第一次会议上首次提出总体国家安全观，强调必须坚持总体国家安全观，走出一条中国特色国家安全道路。", "opts": ["2013 年 5 月 15 日", "2014 年 4 月 15 日", "2017 年 4 月 15 日", "2018 年 5 月 15 日"], "ans": [1], "note": "", "dup": false}, {"id": "c13q03", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 3, "type": "single", "q": "总体国家安全观以（　）为宗旨……", "opts": ["政治安全", "人民安全", "社会安全", "经济安全"], "ans": [1], "note": "", "dup": false}, {"id": "c13q04", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 4, "type": "single", "q": "总体国家安全观的关键是（　）。", "opts": ["“国家”", "“安全”", "“总体”", "意识形态"], "ans": [2], "note": "", "dup": false}, {"id": "c13q05", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 5, "type": "single", "q": "国家安全法律制度体系加快形成，以（　）为引领，制定出台国家情报法、反恐怖主义法、境外非政府组织境内活动管理法、反间谍法、网络安全法、核安全法、数据安全法等一系列国家安全法律法规。", "opts": ["宪法", "反分裂国家法", "国际安全法", "国家安全法"], "ans": [3], "note": "", "dup": false}, {"id": "c13q06", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 6, "type": "single", "q": "要坚定不移走中国特色国家安全道路，统筹发展和安全，把维护（　）放在首要位置，守好重点领域国家安全的主阵地、主战场，加快构建统筹各领域安全的新安全格局。", "opts": ["人民安全", "政治安全", "经济安全", "国土安全"], "ans": [1], "note": "", "dup": false}, {"id": "c13q07", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 7, "type": "single", "q": "（　）强调“统筹发展和安全”，并将其写入党章。", "opts": ["党的十八届四中全会", "党的十九大", "党的十九届六中全会", "党的二十大"], "ans": [3], "note": "", "dup": false}, {"id": "c13q08", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 8, "type": "single", "q": "（　）是国家安全的根本。", "opts": ["人民安全", "政治安全", "经济安全", "军事安全"], "ans": [1], "note": "", "dup": false}, {"id": "c13q09", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 9, "type": "single", "q": "维护政权安全，就是要毫不动摇坚持和巩固（　）和长期执政地位。", "opts": ["人民当家作主", "社会和谐", "党的领导", "国家地位"], "ans": [2], "note": "", "dup": false}, {"id": "c13q10", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 10, "type": "single", "q": "维护意识形态安全，就是要毫不动摇坚持和巩固（　）在意识形态领域的指导地位……", "opts": ["中国特色社会主义", "习近平新时代中国特色社会主义思想", "马克思主义", "科学社会主义"], "ans": [2], "note": "", "dup": false}, {"id": "c13q11", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 11, "type": "single", "q": "习近平指出：“（　）是老百姓解决温饱后的第一需求，是极重要的民生，也是最基本的发展环境。”", "opts": ["就业", "平安", "生态", "教育"], "ans": [1], "note": "", "dup": false}, {"id": "c13q12", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 12, "type": "single", "q": "（　），是全面建设社会主义现代化国家的重要内容和重要保障。", "opts": ["构建和谐社会", "全面依法治国", "人与自然和谐共生", "建设平安中国"], "ans": [3], "note": "", "dup": false}, {"id": "c13q13", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 13, "type": "single", "q": "（　），是检验更高水平的平安中国建设成效的重要标志。", "opts": ["人民生活水平提升", "社会治理能力现代化", "社会更加安全稳定有序", "共同富裕"], "ans": [2], "note": "", "dup": false}, {"id": "c13q14", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 14, "type": "single", "q": "聚焦保障人民安宁，坚持以（　）为导向，更快破大案、更多破小案、更准办好案、更好控发案，切实保护人民群众人身权、财产权、人格权。", "opts": ["社会稳定", "安居乐业", "群众期盼", "安全保障"], "ans": [2], "note": "", "dup": false}, {"id": "c13q15", "chIdx": 13, "ch": "第十三章", "chShort": "第13章", "num": 15, "type": "single", "q": "发展环境越是严峻复杂，越要坚定不移（　），健全各方面制度，完善治理体系，促进制度建设和治理效能更好转化融合。", "opts": ["深化改革", "防范化解重大风险", "构筑安全屏障", "提高社会治理能力"], "ans": [0], "note": "", "dup": false}, {"id": "c14q01", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 1, "type": "single", "q": "巩固（　）是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。", "opts": ["国家安全", "习近平强军思想", "国防和强大人民军队", "综合国力"], "ans": [2], "note": "", "dup": false}, {"id": "c14q02", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 2, "type": "single", "q": "当今世界，（　）仍然是时代主题，但并不太平。", "opts": ["战争与革命", "和平与发展", "合作与发展", "合作与共赢"], "ans": [1], "note": "", "dup": false}, {"id": "c14q03", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 3, "type": "single", "q": "（　）是执行党的政治任务的武装集团，党和人民所需就是军队使命任务所系。", "opts": ["警察部队", "人民军队", "预备役", "火箭军"], "ans": [1], "note": "", "dup": false}, {"id": "c14q04", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 4, "type": "single", "q": "（　）是灵魂，决定军队建设的政治方向。", "opts": ["听党指挥", "能打胜仗", "作风优良", "纪律严明"], "ans": [0], "note": "", "dup": false}, {"id": "c14q05", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 5, "type": "single", "q": "坚持（　）是人民军队永远不变的军魂。", "opts": ["全心全意为人民服务", "强军目标", "人民至上", "党对人民军队的绝对领导"], "ans": [3], "note": "", "dup": false}, {"id": "c14q06", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 6, "type": "single", "q": "（　）是核心，反映军队的根本职能和军队建设的根本指向。", "opts": ["听党指挥", "能打胜仗", "作风优良", "纪律严明"], "ans": [1], "note": "", "dup": false}, {"id": "c14q07", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 7, "type": "single", "q": "（　）是保证，关系军队的性质、宗旨、本色。", "opts": ["听党指挥", "能打胜仗", "作风优良", "纪律严明"], "ans": [2], "note": "", "dup": false}, {"id": "c14q08", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 8, "type": "single", "q": "党的十九大提出，到（　）把人民军队全面建成世界一流军队。", "opts": ["2025 年", "2035 年", "2045 年", "本世纪中叶"], "ans": [3], "note": "", "dup": false}, {"id": "c14q09", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 9, "type": "single", "q": "（　）进一步充实了国防和军队现代化的目标任务和发展步骤，明确提出确保 2027 年实现建军一百年奋斗目标。", "opts": ["党的十八届三中全会", "党的十九大", "党的十九届五中全会", "党的二十大"], "ans": [2], "note": "", "dup": false}, {"id": "c14q10", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 10, "type": "single", "q": "坚持（　），是马克思主义建党建军的一条基本原则。", "opts": ["人民至上", "全心全意为人民服务", "党对人民军队的绝对领导", "作风优良"], "ans": [2], "note": "", "dup": false}, {"id": "c14q11", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 11, "type": "single", "q": "（　）是坚持党对人民军队绝对领导的根本制度和根本实现形式，在党领导军队的一整套制度体系中处于最高层次、居于统领地位。", "opts": ["党委（支部）统一的集体领导", "军委主席负责制", "政治委员制", "政治机关制"], "ans": [1], "note": "", "dup": false}, {"id": "c14q12", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 12, "type": "single", "q": "（　）是人民军队的立军之本。", "opts": ["政治建军", "改革强军", "科技强军", "依法治军"], "ans": [0], "note": "", "dup": false}, {"id": "c14q13", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 13, "type": "single", "q": "（　）是提高实战能力的重要途径和抓手，是最直接的军事斗争准备。", "opts": ["听党指挥", "纪律严明", "军事训练", "科学练兵"], "ans": [2], "note": "", "dup": false}, {"id": "c14q14", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 14, "type": "single", "q": "（　）是实现富国和强军相统一的重要政治保障。", "opts": ["军民情深", "人民幸福", "军政军民团结", "民族团结"], "ans": [2], "note": "", "dup": false}, {"id": "c14q15", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 15, "type": "single", "q": "坚持从严治军铁律，坚持抓住领导干部这个（　）……", "opts": ["“关键少数”", "“总钥匙”", "“总开关”", "“牛鼻子”"], "ans": [0], "note": "", "dup": false}, {"id": "c14q16", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 16, "type": "multi", "q": "建设（　）和发展利益相适应的巩固国防和强大人民军队，是新时代党和国家事业发展的必然要求。", "opts": ["同我国国际地位相称", "同国家安全", "同国家富强", "同人民幸福"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c14q17", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 17, "type": "multi", "q": "人民军队必须坚定站在党的旗帜下，（　）。", "opts": ["坚决听党指挥", "坚决保卫社会主义制度", "坚决维护国家政权安全", "坚决维护政治社会大局稳定"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c14q18", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 18, "type": "multi", "q": "习近平在 2012 年 12 月中央军委扩大会议上提出，走中国特色强军之路，为建设一支（　）的人民军队而奋斗。", "opts": ["听党指挥", "能打胜仗", "作风优良", "纪律严明"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c14q19", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 19, "type": "multi", "q": "（　）是军队的根本价值所在。", "opts": ["听党指挥", "能打仗", "打胜仗", "纪律严明"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c14q20", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 20, "type": "multi", "q": "到 2035 年基本实现国防和军队现代化。这一步的关键是实现（　）。", "opts": ["军事理论现代化", "军队组织形态现代化", "军事人员现代化", "武器装备现代化"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c14q21", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 21, "type": "multi", "q": "党对人民军队的绝对领导，是（　）。", "opts": ["建军之本", "立党之基", "执政之源", "强军之魂"], "ans": [0, 3], "note": "", "dup": false}, {"id": "c14q22", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 22, "type": "multi", "q": "新的征程上，开创国防和军队现代化新局面，必须全面推进（　）、依法治军，加快把人民军队建设成为世界一流军队，以更强大的能力、更可靠的手段捍卫国家主权、安全、发展利益。", "opts": ["政治建军", "改革强军", "科技强军", "人才强军"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c14q23", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 23, "type": "multi", "q": "（　），是治军带兵的铁律，也是建设强大军队的基本规律。", "opts": ["政治建军", "改革强军", "厉行法治", "严肃军纪"], "ans": [2, 3], "note": "", "dup": false}, {"id": "c14q24", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 24, "type": "multi", "q": "（　），是人民军队血性胆魄的生动写照。", "opts": ["敢于斗争", "敢于胜利", "一不怕苦", "二不怕死"], "ans": [0, 1, 2, 3], "note": "注：与第十五章第 24 题重复，但第十五章原标注答案为 CD；原文为“敢于斗争、敢于胜利，一不怕苦、二不怕死，是人民军队血性胆魄的生动写照”，故 ABCD 更完整。", "dup": false}, {"id": "c14q25", "chIdx": 14, "ch": "第十四章", "chShort": "第14章", "num": 25, "type": "multi", "q": "在枪林弹雨的战场上，面对气焰嚣张的强大敌人，人民军队发出了“三个不相信”的英雄宣言：在革命战士面前（　）！", "opts": ["不相信有完不成的任务", "不相信有克服不了的困难", "不相信有攻克不了的堡垒", "不相信有战胜不了的敌人"], "ans": [0, 1, 3], "note": "", "dup": false}, {"id": "c15q01", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 1, "type": "single", "q": "（　）是香港、澳门回归后保持长期繁荣稳定的最佳制度安排。", "opts": ["“和平统一”", "“一国两制”", "高度自治", "资本主义制度"], "ans": [1], "note": "", "dup": false}, {"id": "c15q02", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 2, "type": "single", "q": "（　）是中国共产党领导人民实现祖国和平统一的伟大构想。", "opts": ["社会主义制度", "“一国两制”", "中国特色社会主义", "中华民族伟大复兴"], "ans": [1], "note": "", "dup": false}, {"id": "c15q03", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 3, "type": "single", "q": "“一国两制”伟大构想，最早是针对（　）提出来的。", "opts": ["台湾问题", "香港问题", "澳门问题", "钓鱼岛问题"], "ans": [0], "note": "", "dup": false}, {"id": "c15q04", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 4, "type": "single", "q": "“一国两制”包含了中华文化中的（　）理念，体现了尊重差异、求同存异的思维方式，是中华民族为世界和平与发展作出的新贡献。", "opts": ["大一统", "兼容并蓄", "和合", "美美与共"], "ans": [2], "note": "", "dup": false}, {"id": "c15q05", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 5, "type": "single", "q": "（　），中国政府恢复对香港行使主权，香港回到了祖国的怀抱。", "opts": ["1995 年 7 月 1 日", "1995 年 9 月 1 日", "1996 年 7 月 1 日", "1997 年 7 月 1 日"], "ans": [3], "note": "", "dup": false}, {"id": "c15q06", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 6, "type": "single", "q": "1987 年 4 月 13 日，中葡两国政府关于澳门问题的联合声明在（　）正式签署。", "opts": ["北京", "香港", "里斯本", "澳门"], "ans": [0], "note": "", "dup": false}, {"id": "c15q07", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 7, "type": "single", "q": "（　），澳门回到了祖国的怀抱。", "opts": ["1997 年 12 月 20 日", "1999 年 12 月 20 日", "2000 年 12 月 1 日", "2000 年 12 月 20 日"], "ans": [1], "note": "", "dup": false}, {"id": "c15q08", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 8, "type": "single", "q": "高度自治不是完全自治，也不是分权，而是（　）授予的地方事务管理权。", "opts": ["自治区", "政府", "立法委员会", "中央"], "ans": [3], "note": "", "dup": false}, {"id": "c15q09", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 9, "type": "single", "q": "政权必须掌握在（　）手中，这是世界通行的政治法则。", "opts": ["普通民众", "人民代表", "公务人员", "爱国者"], "ans": [3], "note": "", "dup": false}, {"id": "c15q10", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 10, "type": "single", "q": "（　）是国家根本大法，是特别行政区制度的法律渊源。", "opts": ["宪法", "选举法", "立法法", "基本法"], "ans": [0], "note": "", "dup": false}, {"id": "c15q11", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 11, "type": "single", "q": "全面依法治国在港澳工作方面，集中体现为坚持（　）……", "opts": ["人民至上", "宪法", "依法治港治澳", "爱国者治港"], "ans": [2], "note": "", "dup": false}, {"id": "c15q12", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 12, "type": "single", "q": "香港连续多次被评为全球最自由经济体（　），在世界竞争力排名中长期位居前列。", "opts": ["第一位", "第二位", "第三位", "第四位"], "ans": [0], "note": "", "dup": false}, {"id": "c15q13", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 13, "type": "single", "q": "2022 年 12 月，（　）通过《关于〈中华人民共和国香港特别行政区维护国家安全法〉第十四条和第四十七条的解释》，及时妥善解决香港国安法实施中遇到的实际问题，确保香港国安法正确有效实施。", "opts": ["十二届全国人大常委会第二十八次会议", "十二届全国人大常委会第三十次会议", "十三届全国人大常委会第三十八次会议", "十四届全国人大常委会第三十一次会议"], "ans": [2], "note": "", "dup": false}, {"id": "c15q14", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 14, "type": "single", "q": "台湾前途在于（　），台湾同胞福祉系于民族复兴。", "opts": ["和平发展", "国家统一", "共同富裕", "民族团结"], "ans": [1], "note": "", "dup": false}, {"id": "c15q15", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 15, "type": "single", "q": "（　）方针是实现两岸统一的最佳方式。", "opts": ["反对干涉内政", "“三通”", "绝不放弃使用武力", "“和平统一、一国两制”"], "ans": [3], "note": "", "dup": false}, {"id": "c15q16", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 16, "type": "multi", "q": "“一国两制”的根本宗旨是（　）。", "opts": ["维护国家主权、安全、发展利益", "维护经济社会稳定", "保持香港、澳门长期繁荣稳定", "保持香港、澳门、台湾稳定，实现祖国统一"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c15q17", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 17, "type": "multi", "q": "“一国”是实行“两制”的（　）。", "opts": ["前提", "基础", "条件", "目标"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c15q18", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 18, "type": "multi", "q": "（　）共同构成特别行政区的宪制基础。", "opts": ["宪法", "特别行政区法", "基本法", "立法管理条例"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c15q19", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 19, "type": "multi", "q": "（　）是香港的当家人，也是治理香港的第一责任人。", "opts": ["行政长官", "特别行政区政府", "立法会委员", "香港市民"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c15q20", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 20, "type": "multi", "q": "粤港澳大湾区是在（　）的条件下建设的，国际上没有先例，需要大胆闯、大胆试，开出一条新路来。", "opts": ["一个国家", "两种制度", "三个关税区", "三种货币"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c15q21", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 21, "type": "multi", "q": "【与第十四章 Q21 重复】党对人民军队的绝对领导，是（　）、（　）。（注：原题粘贴时括号丢失，写作“是、。”）", "opts": ["建军之本", "立党之基", "执政之源", "强军之魂"], "ans": [0, 3], "note": "", "dup": true}, {"id": "c15q22", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 22, "type": "multi", "q": "【与第十四章 Q22 重复】新的征程上，开创国防和军队现代化新局面，必须全面推进（　）、依法治军，加快把人民军队建设成为世界一流军队，以更强大的能力、更可靠的手段捍卫国家主权、安全、发展利益。", "opts": ["政治建军", "改革强军", "科技强军", "人才强军"], "ans": [0, 1, 2, 3], "note": "", "dup": true}, {"id": "c15q23", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 23, "type": "multi", "q": "【与第十四章 Q23 重复】（　），是治军带兵的铁律，也是建设强大军队的基本规律。", "opts": ["政治建军", "改革强军", "厉行法治", "严肃军纪"], "ans": [2, 3], "note": "", "dup": true}, {"id": "c15q24", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 24, "type": "multi", "q": "【与第十四章 Q24 重复·答案冲突】（　），是人民军队血性胆魄的生动写照。", "opts": ["敢于斗争", "敢于胜利", "一不怕苦", "二不怕死"], "ans": [2, 3], "note": "⚠️ 冲突提示：本章原平台答案为 CD，第十四章第 24 题原平台答案为 ABCD；原话为“敢于斗争、敢于胜利，一不怕苦、二不怕死，是人民军队血性胆魄的生动写照”。考试若遇此题请特别留意所属章节题库。", "dup": true}, {"id": "c15q25", "chIdx": 15, "ch": "第十五章", "chShort": "第15章", "num": 25, "type": "multi", "q": "【与第十四章 Q25 重复】在枪林弹雨的战场上，面对气焰嚣张的强大敌人，人民军队发出了“三个不相信”的英雄宣言：在革命战士面前（　）！", "opts": ["不相信有完不成的任务", "不相信有克服不了的困难", "不相信有攻克不了的堡垒", "不相信有战胜不了的敌人"], "ans": [0, 1, 3], "note": "", "dup": true}, {"id": "c16q01", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 1, "type": "single", "q": "中国共产党致力于为中国人民谋幸福、为中华民族谋复兴，同时也致力于（　）。", "opts": ["为世界谋大同", "为人类谋解放", "为世界谋发展", "为人类谋福祉"], "ans": [0], "note": "", "dup": false}, {"id": "c16q02", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 2, "type": "single", "q": "中国特色大国外交以（　）为总目标，始终坚持维护世界和平、促进共同发展的宗旨……", "opts": ["和平发展", "推动构建人类命运共同体", "合作共赢", "美丽世界"], "ans": [1], "note": "", "dup": false}, {"id": "c16q03", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 3, "type": "single", "q": "提出构建人类命运共同体重大理念，提出共建“一带一路”倡议，提出全球发展倡议、全球安全倡议、全球文明倡议，深刻回答（　）的时代课题。", "opts": ["“共建人类家园”", "“什么是人类命运共同体”", "“人类向何处去”", "“世界怎么了、我们怎么办”"], "ans": [3], "note": "", "dup": false}, {"id": "c16q04", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 4, "type": "single", "q": "中国已经同（　）多个国家建立了外交关系。", "opts": ["150", "170", "180", "205"], "ans": [2], "note": "", "dup": false}, {"id": "c16q05", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 5, "type": "single", "q": "（　），是我们党根据时代发展潮流和我国根本利益作出的战略抉择，是新时代中国外交的基本原则。", "opts": ["坚持以人民为中心", "坚持合作共赢", "构建人类命运共同体", "坚持走和平发展道路"], "ans": [3], "note": "", "dup": false}, {"id": "c16q06", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 6, "type": "single", "q": "中国始终倡导和坚持（　），一贯坚持独立自主的和平外交政策，从来都是维护世界和平、促进共同发展的坚定力量。", "opts": ["和平共处五项原则", "合作共赢", "美美与共", "和平发展"], "ans": [0], "note": "", "dup": false}, {"id": "c16q07", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 7, "type": "single", "q": "（　）是我国安身立命之所、发展繁荣之基。", "opts": ["发展中国家", "周边", "金砖国家", "亚洲"], "ans": [1], "note": "", "dup": false}, {"id": "c16q08", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 8, "type": "single", "q": "（　）是中国共产党的一个创举，也是中国外交的力量源泉。", "opts": ["和平外交", "经济外交", "大国外交", "人民外交"], "ans": [3], "note": "", "dup": false}, {"id": "c16q09", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 9, "type": "single", "q": "（　），是当代中国共产党人回答和解决关乎人类前途命运的时代之问的中国方案，是应对人类共同挑战、建设更加繁荣美好世界的人间正道，也是新时代对外工作的总目标。", "opts": ["一带一路", "推动构建人类命运共同体", "美丽世界", "合作共赢"], "ans": [1], "note": "", "dup": false}, {"id": "c16q10", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 10, "type": "single", "q": "2015 年 9 月，习近平在出席第七十届联合国大会一般性辩论时明确指出：“和平、发展、公平、正义、民主、自由，是（　），也是联合国的崇高目标。”", "opts": ["全人类的共同价值", "全球治理体系的重要抉择", "国家社会普遍共识", "人类命运共同体的核心内容"], "ans": [0], "note": "", "dup": false}, {"id": "c16q11", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 11, "type": "single", "q": "（　），习近平在第七十六届联合国大会上提出全球发展倡议。", "opts": ["2019 年 8 月", "2020 年 7 月", "2021 年 9 月", "2022 年 6 月"], "ans": [2], "note": "", "dup": false}, {"id": "c16q12", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 12, "type": "single", "q": "2022 年 4 月，习近平在（　）上提出全球安全倡议。", "opts": ["博鳌亚洲论坛年会", "世界经济论坛年会", "金砖国家领导人峰会", "“二十国”集团峰会"], "ans": [0], "note": "", "dup": false}, {"id": "c16q13", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 13, "type": "single", "q": "（　），习近平在中国共产党与世界政党高层对话会上提出全球文明倡议。", "opts": ["2021 年 5 月", "2021 年 4 月", "2023 年 3 月", "2023 年 2 月"], "ans": [2], "note": "", "dup": false}, {"id": "c16q14", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 14, "type": "single", "q": "要坚定维护以（　）为核心的国际体系、以国际法为基础的国际秩序，维护和巩固第二次世界大战胜利成果，积极维护开放型世界经济体制，加强国际社会应对全球性挑战的能力。", "opts": ["本国", "联合国", "西方发达国家", "发展中国家"], "ans": [1], "note": "", "dup": false}, {"id": "c16q15", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 15, "type": "single", "q": "共建（　）是对中国与世界实现开放共赢路径的顶层设计，是推动构建人类命运共同体的实践平台。", "opts": ["“金砖国家”", "“新兴国家经济体”", "“联合国发展战略”", "“一带一路”"], "ans": [3], "note": "", "dup": false}, {"id": "c16q16", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 16, "type": "multi", "q": "（　）正以前所未有的方式展开，世界百年未有之大变局加速演进，世界进入新的动荡变革期。", "opts": ["世界之变", "时代之变", "历史之变", "人类之变"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c16q17", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 17, "type": "multi", "q": "中国特色大国外交牢牢把握（　）这条主线。", "opts": ["实现国家富强", "服务民族复兴", "促进人类进步", "构建人类命运共同体"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c16q18", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 18, "type": "multi", "q": "走和平发展道路是由（　）决定的。", "opts": ["中国共产党性质宗旨", "中国特色大国外交政策", "我国社会主义制度", "人民当家作主"], "ans": [0, 2], "note": "", "dup": false}, {"id": "c16q19", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 19, "type": "multi", "q": "中国自古就有“国虽大，好战必亡”的箴言，（　）等理念世代相传。", "opts": ["“以和为贵”", "“和而不同”", "“睦邻友邦”", "“天下大同”"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c16q20", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 20, "type": "multi", "q": "推动构建新型国际关系，就是要秉持（　）原则，走出一条对话而不对抗、结伴而不结盟的国与国交往新路……", "opts": ["独立自主", "相互尊重", "公平正义", "合作共赢"], "ans": [1, 2, 3], "note": "", "dup": false}, {"id": "c16q21", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 21, "type": "multi", "q": "秉持（　）理念，构建新型政党关系。", "opts": ["求同存异", "相互尊重", "互学互鉴", "共同发展"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c16q22", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 22, "type": "multi", "q": "2013 年，习近平提出了共同建设（　）和（　）的倡议，受到国际社会普遍欢迎。（注：原题粘贴时括号丢失，写作“共同建设和的倡议”）", "opts": ["“海上丝绸之路经济带”", "“丝绸之路经济带”", "“21 世纪海上丝绸之路”", "“海上丝绸之路”"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c16q23", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 23, "type": "multi", "q": "共建“一带一路”，秉持共商共建共享原则，坚持（　）、（　）、（　）理念……（注：原题粘贴时括号丢失，写作“坚持、、理念”）", "opts": ["开放", "绿色", "廉洁", "高效"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c16q24", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 24, "type": "multi", "q": "“一带一路”倡议的核心内涵，是（　）。", "opts": ["促进基础设施建设和互联互通", "加强经济政策协调和发展战略对接", "促进协同联动发展", "实现共同繁荣"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c16q25", "chIdx": 16, "ch": "第十六章", "chShort": "第16章", "num": 25, "type": "multi", "q": "要坚持（　），携手破解和平赤字、发展赤字、安全赤字、治理赤字，使全球治理体系满足应对全球性挑战的现实需要，顺应和平发展合作共赢的历史趋势。", "opts": ["公正合理", "互商互谅", "同舟共济", "互利共赢"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c17q01", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 1, "type": "single", "q": "（　）是党永葆生机活力、走好新的赶考之路的必由之路，是新时代党的建设的鲜明主题。", "opts": ["全面从严治党", "自我革命", "为人民服务", "不忘初心，牢记使命"], "ans": [0], "note": "", "dup": false}, {"id": "c17q02", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 2, "type": "single", "q": "习近平在（　）报告中进一步强调“打铁必须自身硬”，充分表明我们党坚持刀刃向内的非凡勇气和高度清醒。", "opts": ["党的十八届三中全会", "党的十九大", "党的十九届六中全会", "党的二十大"], "ans": [1], "note": "", "dup": false}, {"id": "c17q03", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 3, "type": "single", "q": "（　）是新形势下推进伟大事业、进行伟大斗争、实现伟大梦想的必然要求。", "opts": ["加强经济社会发展", "加强主题教育", "加强党内监督", "加强党的自身建设"], "ans": [3], "note": "", "dup": false}, {"id": "c17q04", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 4, "type": "single", "q": "习近平指出：“我们党作为世界（　）大党，没有什么外力能够打倒我们，能够打倒我们的只有我们自己。”", "opts": ["第一", "第二", "第三", "第四"], "ans": [0], "note": "", "dup": false}, {"id": "c17q05", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 5, "type": "single", "q": "（　）是中国特色社会主义制度的最大优势，是党和国家各项事业发展的根本政治保证。", "opts": ["人民当家作主", "全面依法治国", "党的领导", "坚持走和平发展道路"], "ans": [2], "note": "", "dup": false}, {"id": "c17q06", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 6, "type": "single", "q": "党中央从制定和落实中央八项规定开局破题，牢牢抓住（　）……", "opts": ["“关键少数”", "“绝大多数”", "领导干部", "知识分子"], "ans": [0], "note": "", "dup": false}, {"id": "c17q07", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 7, "type": "single", "q": "（　）是党的根本性建设。", "opts": ["党的思想建设", "党的制度建设", "党的政治建设", "党的作风建设"], "ans": [2], "note": "", "dup": false}, {"id": "c17q08", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 8, "type": "single", "q": "习近平指出：“‘欲事立，须是心立。’（　），是党内政治生活的首要任务，是保证全党步调一致的前提。”", "opts": ["加强党性教育和思想武装", "加强党性教育和理论武装", "加强法治教育和思想武装", "加强思想教育和理论武装"], "ans": [3], "note": "", "dup": false}, {"id": "c17q09", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 9, "type": "single", "q": "（　）就是党的形象，关系人心向背，关系党的生死存亡。", "opts": ["廉政教育", "党的作风", "党的思想建设", "党的组织建设"], "ans": [1], "note": "", "dup": false}, {"id": "c17q10", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 10, "type": "single", "q": "作风问题核心是（　）的关系问题。", "opts": ["党同人民群众", "党内同志", "党与非党", "党与企业"], "ans": [0], "note": "", "dup": false}, {"id": "c17q11", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 11, "type": "single", "q": "（　）是永葆党的肌体健康的生命之源，在党和国家各种监督形式中是最根本的、第一位的。", "opts": ["党的纪律建设", "党内监督", "群众路线", "全面从严治党"], "ans": [1], "note": "", "dup": false}, {"id": "c17q12", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 12, "type": "single", "q": "（　）是最彻底的自我革命，是全面从严治党的“必答题”。", "opts": ["反腐败", "党内监督", "全面从严治党", "廉政教育"], "ans": [0], "note": "", "dup": false}, {"id": "c17q13", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 13, "type": "single", "q": "必须坚持以（　）态度反腐惩恶不动摇，更加有力遏制增量，更加有效清除存量。", "opts": ["压倒性", "零容忍", "依法严惩", "廉政教育"], "ans": [1], "note": "", "dup": false}, {"id": "c17q14", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 14, "type": "single", "q": "（　）是跳出历史周期率的第二个答案。", "opts": ["全面从严治党", "让人民来监督政府", "党的自我革命", "反腐败"], "ans": [2], "note": "", "dup": false}, {"id": "c17q15", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 15, "type": "single", "q": "（　），是中国共产党区别于其他政党的显著标志，也是我们党最大的优势、最鲜明的品格。", "opts": ["党的领导", "走中国特色社会主义道路", "人民民主专政", "勇于自我革命"], "ans": [3], "note": "", "dup": false}, {"id": "c17q16", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 16, "type": "multi", "q": "（　），是党的建设的一贯要求和根本方针。", "opts": ["党要管党", "从严治党", "自我革命", "坚持初心使命"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c17q17", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 17, "type": "multi", "q": "全面从严治党，核心是（　），基础在（　），关键在严，要害在治。", "opts": ["加强党的领导", "全面", "党的自身建设", "整体"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c17q18", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 18, "type": "multi", "q": "（　），是党的政治建设的首要任务。", "opts": ["保证全党服从中央", "维护党中央权威和集中统一领导", "坚定“四个自信”", "旗帜鲜明讲政治"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c17q19", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 19, "type": "multi", "q": "发挥党的政治建设的统领性作用，必须（　）。", "opts": ["把准政治方向", "站稳政治立场", "营造良好政治生态", "提高政治能力"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c17q20", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 20, "type": "multi", "q": "（　）是党对领导干部提出的政治要求。", "opts": ["忠诚", "干净", "担当", "务实"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c17q21", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 21, "type": "multi", "q": "反腐倡廉的核心是（　）。", "opts": ["权力制约", "制度制约", "监督权力", "依法监督"], "ans": [1, 2], "note": "", "dup": false}, {"id": "c17q22", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 22, "type": "multi", "q": "勇于自我革命就要同一切影响党的先进性、弱化党的纯洁性的问题作坚决斗争，实现（　）。", "opts": ["自我净化", "自我完善", "自我革新", "自我提高"], "ans": [0, 1, 2, 3], "note": "", "dup": false}, {"id": "c17q23", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 23, "type": "multi", "q": "习近平指出，“全党同志（　）”。", "opts": ["务必不忘初心、牢记使命", "务必谦虚谨慎、艰苦奋斗", "务必敢于斗争、善于斗争", "务必党要管党、从严治党"], "ans": [0, 1, 2], "note": "", "dup": false}, {"id": "c17q24", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 24, "type": "multi", "q": "中国共产党的不懈奋斗史，就是一部（　）相互促进的历史。", "opts": ["伟大自我革命", "伟大社会革命", "伟大革命斗争", "伟大事业发展"], "ans": [0, 1], "note": "", "dup": false}, {"id": "c17q25", "chIdx": 17, "ch": "第十七章", "chShort": "第17章", "num": 25, "type": "multi", "q": "以习近平同志为核心的党中央统揽（　），以刀刃向内的自我革命精神深入推进全面从严治党，推动中国特色社会主义事业展现出更为广阔的发展前景，党在革命性锻造中更加坚强有力。", "opts": ["伟大斗争", "伟大工程", "伟大事业", "伟大梦想"], "ans": [0, 1, 2, 3], "note": "", "dup": false}];
+const CHAPTER_META = [{"idx": 0, "short": "导论", "title": "导论", "total": 21}, {"idx": 1, "short": "第1章", "title": "第一章", "total": 16}, {"idx": 2, "short": "第2章", "title": "第二章", "total": 28}, {"idx": 3, "short": "第3章", "title": "第三章", "total": 25}, {"idx": 4, "short": "第4章", "title": "第四章", "total": 29}, {"idx": 5, "short": "第5章", "title": "第五章", "total": 10}, {"idx": 6, "short": "第6章", "title": "第六章", "total": 13}, {"idx": 7, "short": "第7章", "title": "第七章", "total": 10}, {"idx": 8, "short": "第8章", "title": "第八章", "total": 9}, {"idx": 9, "short": "第9章", "title": "第九章", "total": 9}, {"idx": 10, "short": "第10章", "title": "第十章", "total": 11}, {"idx": 11, "short": "第11章", "title": "第十一章", "total": 20}, {"idx": 12, "short": "第12章", "title": "第十二章", "total": 25}, {"idx": 13, "short": "第13章", "title": "第十三章", "total": 15}, {"idx": 14, "short": "第14章", "title": "第十四章", "total": 25}, {"idx": 15, "short": "第15章", "title": "第十五章", "total": 25}, {"idx": 16, "short": "第16章", "title": "第十六章", "total": 25}, {"idx": 17, "short": "第17章", "title": "第十七章", "total": 25}];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const STORAGE_KEY = 'xite_quiz_state_v1';
+
+// ================= 持久化状态 =================
+function defaultState() {
+  return {
+    prefs: {
+      dark: false,
+      reciteMode: false,
+      qOrder: 'normal',       // 'normal' | 'shuffle' | 'reverse'
+      shuffleOpt: true,
+      autoNext: true,
+      autoRemoveWrong: 0,     // 0=手动移出, 1=连对1次移出, 2=连对2次移出
+      hideDup: false,
+      wbSort: 'count',        // 'count' | 'chapter'
+    },
+    wrongMap: {},             // qid -> { count, streak, lastAt }
+    doneMap: {},              // qid -> { attempts, right, lastCorrect, lastAt }
+    favIds: [],               // [qid, ...]
+    session: {
+      chFilter: 'all',        // 'all' | 0..17
+      mode: 'all',            // 'all'|'single'|'multi'|'undone'|'exam'|'wrong'|'fav'
+      listIds: [],
+      idx: 0,
+      answers: {},            // qid -> { chosenOrig: [...], isCorrect: bool }
+      examSubmitted: false,
+    }
+  };
+}
+
+let state = loadState();
+let currentTab = 'dash';
+let list = [];
+let idx = 0;
+let answers = {};
+let pendingMulti = new Set(); // 当前未提交的多选勾选 origIdx
+let shuffledMap = {};
+let examSubmitted = false;
+let autoNextTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const def = defaultState();
+    return {
+      prefs: { ...def.prefs, ...(parsed.prefs || {}) },
+      wrongMap: parsed.wrongMap || {},
+      doneMap: parsed.doneMap || {},
+      favIds: Array.isArray(parsed.favIds) ? parsed.favIds : [],
+      session: { ...def.session, ...(parsed.session || {}) },
+    };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  state.session.listIds = list.map(q => q.id);
+  state.session.idx = idx;
+  state.session.answers = answers;
+  state.session.examSubmitted = examSubmitted;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById('saveStatus');
+    if (el) el.textContent = '💾 已自动保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function clearAutoNext() {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+}
+
+function getBasePool() {
+  return state.prefs.hideDup ? QUESTIONS.filter(q => !q.dup) : QUESTIONS;
+}
+
+function getChapterPool() {
+  const base = getBasePool();
+  const cf = state.session.chFilter;
+  return cf === 'all' ? base : base.filter(q => q.chIdx === cf);
+}
+
+function qById(id) {
+  return QUESTIONS.find(q => q.id === id);
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getOptsForQ(q) {
+  if (!shuffledMap[q.id]) {
+    const mapped = q.opts.map((text, origIdx) => ({ text, origIdx }));
+    shuffledMap[q.id] = state.prefs.shuffleOpt ? shuffleArr(mapped) : mapped;
+  }
+  return shuffledMap[q.id];
+}
+
+function arraysEqualSorted(a, b) {
+  if (a.length !== b.length) return false;
+  const sa = a.slice().sort((x, y) => x - y);
+  const sb = b.slice().sort((x, y) => x - y);
+  return sa.every((v, i) => v === sb[i]);
+}
+
+// ================= 顶部导航 & 偏好 =================
+function applyPrefsUI() {
+  document.body.classList.toggle('dark', state.prefs.dark);
+  document.getElementById('btnDark').textContent = state.prefs.dark ? '☀️ 日间模式' : '🌙 夜间模式';
+  document.getElementById('chkHideDupDash').checked = state.prefs.hideDup;
+  document.getElementById('chkHideDupQuiz').checked = state.prefs.hideDup;
+  document.getElementById('btnRecite').textContent = `📖 背题模式：${state.prefs.reciteMode ? '开' : '关'}`;
+  document.getElementById('btnRecite').classList.toggle('active', state.prefs.reciteMode);
+  document.getElementById('btnOrderShuffle').textContent = `🎲 题号乱序：${state.prefs.qOrder === 'shuffle' ? '开' : '关'}`;
+  document.getElementById('btnOrderShuffle').classList.toggle('active', state.prefs.qOrder === 'shuffle');
+  document.getElementById('btnOrderReverse').textContent = `🔽 题号逆序：${state.prefs.qOrder === 'reverse' ? '开' : '关'}`;
+  document.getElementById('btnOrderReverse').classList.toggle('active', state.prefs.qOrder === 'reverse');
+  document.getElementById('btnShuffleOpt').textContent = `🔀 选项乱序：${state.prefs.shuffleOpt ? '开' : '关'}`;
+  document.getElementById('btnShuffleOpt').classList.toggle('active', state.prefs.shuffleOpt);
+  document.getElementById('btnAutoNext').textContent = `⚡ 答对自动下一题：${state.prefs.autoNext ? '开' : '关'}`;
+  document.getElementById('btnAutoNext').classList.toggle('active', state.prefs.autoNext);
+  const ar = state.prefs.autoRemoveWrong;
+  const arTxt = ar === 0 ? '手动' : (ar === 1 ? '答对1次' : '连对2次');
+  document.getElementById('btnAutoRemoveWrong').textContent = `🎯 错题自动移出：${arTxt}`;
+  document.getElementById('btnAutoRemoveWrong').classList.toggle('active', ar > 0);
+  document.getElementById('btnWbSort').textContent =
+    state.prefs.wbSort === 'count' ? '排序：按错误次数 ↓' : '排序：按章节顺序 ↑';
+}
+
+function toggleDark() {
+  state.prefs.dark = !state.prefs.dark;
+  applyPrefsUI();
+  saveState();
+}
+
+function toggleHideDup(val) {
+  state.prefs.hideDup = val;
+  applyPrefsUI();
+  updateNavCounts();
+  renderChapterPills();
+  if (currentTab === 'dash') renderDashboard();
+  if (currentTab === 'quiz') setMode(state.session.mode);
+  if (currentTab === 'wrongbook') renderWrongBook();
+  saveState();
+}
+
+function updateNavCounts() {
+  const base = getBasePool();
+  document.getElementById('navTotalCnt').textContent = base.length;
+  const wrongCnt = base.filter(q => !!state.wrongMap[q.id]).length;
+  document.getElementById('navWrongCnt').textContent = wrongCnt;
+}
+
+function switchTab(t) {
+  clearAutoNext();
+  currentTab = t;
+  ['dash', 'quiz', 'wrongbook', 'errata'].forEach(k => {
+    document.getElementById('tab-' + k).style.display = (k === t ? 'block' : 'none');
+  });
+  document.querySelectorAll('#mainNav .btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === t);
+  });
+  updateNavCounts();
+  if (t === 'dash') renderDashboard();
+  if (t === 'quiz') { renderChapterPills(); updateModeCounts(); renderQuiz(); }
+  if (t === 'wrongbook') renderWrongBook();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ================= 总览仪表盘 =================
+function renderDashboard() {
+  const base = getBasePool();
+  const total = base.length;
+  const doneCnt = base.filter(q => !!state.doneMap[q.id]).length;
+  const lastRightCnt = base.filter(q => state.doneMap[q.id] && state.doneMap[q.id].lastCorrect).length;
+  const wrongCnt = base.filter(q => !!state.wrongMap[q.id]).length;
+  const favCnt = base.filter(q => state.favIds.includes(q.id)).length;
+  const acc = doneCnt ? Math.round((lastRightCnt / doneCnt) * 100) + '%' : '--';
+
+  document.getElementById('dashKpi').innerHTML = `
+    <div class="kpi-card"><div class="kpi-num">${doneCnt} / ${total}</div><div class="kpi-label">已刷题数（覆盖率 ${Math.round(doneCnt/total*100)}%）</div></div>
+    <div class="kpi-card"><div class="kpi-num ok">${acc}</div><div class="kpi-label">最近作答正确率（${lastRightCnt} 题正确）</div></div>
+    <div class="kpi-card"><div class="kpi-num err">${wrongCnt}</div><div class="kpi-label">当前错题本（随时反复刷）</div></div>
+    <div class="kpi-card"><div class="kpi-num warn">${favCnt}</div><div class="kpi-label">收藏夹重点题</div></div>
+  `;
+
+  const grid = document.getElementById('dashChGrid');
+  grid.innerHTML = CHAPTER_META.map(ch => {
+    const qs = base.filter(q => q.chIdx === ch.idx);
+    const sCnt = qs.filter(q => q.type === 'single').length;
+    const mCnt = qs.filter(q => q.type === 'multi').length;
+    const dCnt = qs.filter(q => !!state.doneMap[q.id]).length;
+    const rCnt = qs.filter(q => state.doneMap[q.id] && state.doneMap[q.id].lastCorrect).length;
+    const wCnt = qs.filter(q => !!state.wrongMap[q.id]).length;
+    const pct = qs.length ? Math.round((dCnt / qs.length) * 100) : 0;
+    return `
+      <div class="ch-card" onclick="openChapterQuiz(${ch.idx})">
+        <div class="ch-card-top">
+          <strong>${ch.title}</strong>
+          <span class="badge neutral">${qs.length}题</span>
+        </div>
+        <div class="muted" style="font-size:12px;">单选 ${sCnt} · 多选 ${mCnt}</div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;" class="muted">
+          <span>已刷 ${dCnt}/${qs.length}（对${rCnt}）</span>
+          <span style="color:${wCnt?'var(--err)':'var(--ok)'};font-weight:600;">${wCnt ? '错 ' + wCnt : '0 错题'}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openChapterQuiz(chIdx) {
+  state.session.chFilter = chIdx;
+  switchTab('quiz');
+  setMode('all');
+}
+function startExamFromDash() {
+  state.session.chFilter = 'all';
+  switchTab('quiz');
+  setMode('exam');
+}
+function startWrongFromDash() {
+  state.session.chFilter = 'all';
+  switchTab('quiz');
+  setMode('wrong');
+}
+
+// ================= 章节筛选与模式 =================
+function renderChapterPills() {
+  const base = getBasePool();
+  const cf = state.session.chFilter;
+  let html = `<button class="pill-btn ${cf==='all'?'active':''}" onclick="setChapterFilter('all')">全部 (${base.length})</button>`;
+  CHAPTER_META.forEach(ch => {
+    const cnt = base.filter(q => q.chIdx === ch.idx).length;
+    const wCnt = base.filter(q => q.chIdx === ch.idx && state.wrongMap[q.id]).length;
+    const wTag = wCnt ? `·错${wCnt}` : '';
+    html += `<button class="pill-btn ${cf===ch.idx?'active':''}" onclick="setChapterFilter(${ch.idx})">${ch.short} (${cnt}${wTag})</button>`;
+  });
+  document.getElementById('chPills').innerHTML = html;
+}
+
+function setChapterFilter(cf) {
+  state.session.chFilter = cf;
+  renderChapterPills();
+  setMode(state.session.mode);
+}
+
+function updateModeCounts() {
+  const pool = getChapterPool();
+  const sCnt = pool.filter(q => q.type === 'single').length;
+  const mCnt = pool.filter(q => q.type === 'multi').length;
+  const uCnt = pool.filter(q => !state.doneMap[q.id]).length;
+  const wCnt = pool.filter(q => !!state.wrongMap[q.id]).length;
+  const fCnt = pool.filter(q => state.favIds.includes(q.id)).length;
+  document.getElementById('btnModeAll').textContent = `全部 (${pool.length})`;
+  document.getElementById('btnModeSingle').textContent = `单选题 (${sCnt})`;
+  document.getElementById('btnModeMulti').textContent = `多选题 (${mCnt})`;
+  document.getElementById('btnModeUndone').textContent = `🆕 未做题 (${uCnt})`;
+  document.getElementById('btnModeWrong').textContent = `❌ 错题本 (${wCnt})`;
+  document.getElementById('btnModeFav').textContent = `⭐ 收藏夹 (${fCnt})`;
+  document.querySelectorAll('#modeBar .btn[data-mode]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === state.session.mode);
+  });
+}
+
+function setMode(newMode, customIds) {
+  clearAutoNext();
+  state.session.mode = newMode;
+  examSubmitted = false;
+  answers = {};
+  pendingMulti = new Set();
+  shuffledMap = {};
+  document.getElementById('resultBanner').classList.remove('show');
+
+  const pool = getChapterPool();
+  if (customIds) {
+    list = customIds.map(qById).filter(Boolean);
+  } else if (newMode === 'all') {
+    list = pool.slice();
+  } else if (newMode === 'single') {
+    list = pool.filter(q => q.type === 'single');
+  } else if (newMode === 'multi') {
+    list = pool.filter(q => q.type === 'multi');
+  } else if (newMode === 'undone') {
+    list = pool.filter(q => !state.doneMap[q.id]);
+  } else if (newMode === 'wrong') {
+    list = pool.filter(q => !!state.wrongMap[q.id]);
+    // 错题本默认按错误次数降序排列（若未开启乱序/逆序）
+    if (state.prefs.qOrder === 'normal') {
+      list.sort((a, b) => (state.wrongMap[b.id].count - state.wrongMap[a.id].count) || (a.chIdx - b.chIdx) || (a.num - b.num));
+    }
+  } else if (newMode === 'fav') {
+    list = pool.filter(q => state.favIds.includes(q.id));
+  } else if (newMode === 'exam') {
+    // 模拟考：50 单选(每题1分) + 25 多选(每题2分) = 100分（若筛选单章则按比例全抽）
+    const singles = shuffleArr(pool.filter(q => q.type === 'single')).slice(0, 50);
+    const multis = shuffleArr(pool.filter(q => q.type === 'multi')).slice(0, 25);
+    list = [...singles, ...multis];
+  }
+
+  if (newMode !== 'exam' && !customIds) {
+    if (state.prefs.qOrder === 'shuffle') list = shuffleArr(list);
+    else if (state.prefs.qOrder === 'reverse') list = list.slice().reverse();
+  } else if (newMode === 'exam' && state.prefs.qOrder === 'reverse') {
+    list = list.slice().reverse();
+  }
+
+  idx = 0;
+  updateModeCounts();
+  renderQuiz();
+  saveState();
+}
+
+function resetCurrentRound() {
+  setMode(state.session.mode);
+  showToast('已重置本轮作答进度');
+}
+
+function toggleQuestionOrder(target) {
+  state.prefs.qOrder = (state.prefs.qOrder === target) ? 'normal' : target;
+  applyPrefsUI();
+  setMode(state.session.mode);
+}
+
+function toggleRecite() {
+  state.prefs.reciteMode = !state.prefs.reciteMode;
+  applyPrefsUI();
+  renderQuiz();
+  saveState();
+}
+
+function toggleShuffleOpt() {
+  state.prefs.shuffleOpt = !state.prefs.shuffleOpt;
+  shuffledMap = {};
+  applyPrefsUI();
+  renderQuiz();
+  saveState();
+}
+
+function toggleAutoNext() {
+  state.prefs.autoNext = !state.prefs.autoNext;
+  if (!state.prefs.autoNext) clearAutoNext();
+  applyPrefsUI();
+  saveState();
+}
+
+function cycleAutoRemoveWrong() {
+  state.prefs.autoRemoveWrong = (state.prefs.autoRemoveWrong + 1) % 3;
+  applyPrefsUI();
+  saveState();
+  const labels = ['仅手动移出（适合反复刷）', '答对 1 次自动移出', '连续答对 2 次自动移出'];
+  showToast('错题移出策略：' + labels[state.prefs.autoRemoveWrong]);
+}
+
+// ================= 作答与错题记录 =================
+function recordHistory(q, isCorrect) {
+  const now = Date.now();
+  const prev = state.doneMap[q.id] || { attempts: 0, right: 0, lastCorrect: false, lastAt: 0 };
+  state.doneMap[q.id] = {
+    attempts: prev.attempts + 1,
+    right: prev.right + (isCorrect ? 1 : 0),
+    lastCorrect: isCorrect,
+    lastAt: now,
+  };
+
+  if (!isCorrect) {
+    const w = state.wrongMap[q.id] || { count: 0, streak: 0, lastAt: 0 };
+    state.wrongMap[q.id] = { count: w.count + 1, streak: 0, lastAt: now };
+  } else if (state.wrongMap[q.id]) {
+    const w = state.wrongMap[q.id];
+    w.streak = (w.streak || 0) + 1;
+    if (state.prefs.autoRemoveWrong > 0 && w.streak >= state.prefs.autoRemoveWrong) {
+      delete state.wrongMap[q.id];
+      showToast(`🎉 已达标，自动移出错题本！`);
+    }
+  }
+  updateNavCounts();
+  updateModeCounts();
+  renderChapterPills();
+}
+
+function handleOptClick(origIdx) {
+  clearAutoNext();
+  const q = list[idx];
+  if (!q) return;
+  const isExam = (state.session.mode === 'exam');
+
+  if (q.type === 'single') {
+    if (isExam) {
+      if (examSubmitted) return;
+      answers[q.id] = { chosenOrig: [origIdx], isCorrect: arraysEqualSorted([origIdx], q.ans) };
+      renderQuiz();
+      saveState();
+      return;
+    }
+    if (answers[q.id]) return;
+    const isCorrect = arraysEqualSorted([origIdx], q.ans);
+    answers[q.id] = { chosenOrig: [origIdx], isCorrect };
+    recordHistory(q, isCorrect);
+    renderQuiz();
+    saveState();
+    scheduleAutoNextIfNeeded(isCorrect);
+  } else {
+    // 多选题
+    if (isExam) {
+      if (examSubmitted) return;
+      const cur = new Set(answers[q.id] ? answers[q.id].chosenOrig : []);
+      if (cur.has(origIdx)) cur.delete(origIdx); else cur.add(origIdx);
+      const arr = [...cur];
+      if (arr.length) {
+        answers[q.id] = { chosenOrig: arr, isCorrect: arraysEqualSorted(arr, q.ans) };
+      } else {
+        delete answers[q.id];
+      }
+      renderQuiz();
+      saveState();
+      return;
+    }
+    if (answers[q.id]) return;
+    if (pendingMulti.has(origIdx)) pendingMulti.delete(origIdx);
+    else pendingMulti.add(origIdx);
+    renderQuiz();
+  }
+}
+
+function submitMultiAnswer() {
+  clearAutoNext();
+  const q = list[idx];
+  if (!q || q.type !== 'multi' || state.session.mode === 'exam' || answers[q.id]) return;
+  if (pendingMulti.size === 0) {
+    showToast('请先至少勾选一个选项');
+    return;
+  }
+  const chosen = [...pendingMulti];
+  const isCorrect = arraysEqualSorted(chosen, q.ans);
+  answers[q.id] = { chosenOrig: chosen, isCorrect };
+  pendingMulti = new Set();
+  recordHistory(q, isCorrect);
+  renderQuiz();
+  saveState();
+  scheduleAutoNextIfNeeded(isCorrect);
+}
+
+function scheduleAutoNextIfNeeded(isCorrect) {
+  if (isCorrect && state.prefs.autoNext && idx < list.length - 1) {
+    const expectedIdx = idx;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (currentTab === 'quiz' && idx === expectedIdx && idx < list.length - 1) {
+        idx++;
+        pendingMulti = new Set();
+        renderQuiz();
+        saveState();
+      }
+    }, 520);
+  }
+}
+
+function submitExam() {
+  if (state.session.mode !== 'exam' || examSubmitted) return;
+  examSubmitted = true;
+  let score = 0, sOk = 0, mOk = 0, sTot = 0, mTot = 0;
+  list.forEach(q => {
+    if (q.type === 'single') sTot++; else mTot++;
+    const a = answers[q.id];
+    const ok = !!(a && a.isCorrect);
+    if (ok) {
+      if (q.type === 'single') { score += 1; sOk++; }
+      else { score += 2; mOk++; }
+    }
+    recordHistory(q, ok);
+  });
+  const maxScore = sTot * 1 + mTot * 2;
+  document.getElementById('resultText').innerHTML =
+    `<strong>模拟考成绩：${score} / ${maxScore} 分</strong>（单选 ${sOk}/${sTot} 得 ${sOk} 分，多选 ${mOk}/${mTot} 得 ${mOk*2} 分；错题已自动入错题本）`;
+  document.getElementById('resultBanner').classList.add('show');
+  renderQuiz();
+  saveState();
+}
+
+function toggleCurrentFav() {
+  const q = list[idx];
+  if (!q) return;
+  const i = state.favIds.indexOf(q.id);
+  if (i >= 0) { state.favIds.splice(i, 1); showToast('已取消收藏'); }
+  else { state.favIds.push(q.id); showToast('⭐ 已加入收藏夹'); }
+  updateModeCounts();
+  renderQuiz();
+  saveState();
+}
+
+function removeCurrentFromWrong() {
+  const q = list[idx];
+  if (!q) return;
+  delete state.wrongMap[q.id];
+  updateNavCounts();
+  updateModeCounts();
+  renderChapterPills();
+  showToast('✓ 已移出错题本');
+  if (state.session.mode === 'wrong') {
+    list = list.filter(x => x.id !== q.id);
+    if (idx >= list.length) idx = Math.max(0, list.length - 1);
+  }
+  renderQuiz();
+  saveState();
+}
+
+function prevQ() {
+  clearAutoNext();
+  if (idx > 0) { idx--; pendingMulti = new Set(); renderQuiz(); saveState(); }
+}
+function nextQ() {
+  clearAutoNext();
+  if (idx < list.length - 1) { idx++; pendingMulti = new Set(); renderQuiz(); saveState(); }
+}
+function jumpTo(i) {
+  clearAutoNext();
+  idx = i;
+  pendingMulti = new Set();
+  renderQuiz();
+  saveState();
+}
+
+function jumpToQuestionById(qid) {
+  const q = qById(qid);
+  if (!q) return;
+  state.session.chFilter = q.chIdx;
+  switchTab('quiz');
+  state.prefs.qOrder = 'normal';
+  applyPrefsUI();
+  setMode('all');
+  const pos = list.findIndex(x => x.id === qid);
+  if (pos >= 0) { idx = pos; renderQuiz(); saveState(); }
+}
+
+// ================= 渲染刷题界面 =================
+function renderQuiz() {
+  const sheet = document.getElementById('sheetGrid');
+  const isExam = (state.session.mode === 'exam');
+  document.getElementById('btnSubmitExam').style.display =
+    (isExam && !examSubmitted && list.length > 0) ? 'inline-block' : 'none';
+
+  if (list.length === 0) {
+    document.getElementById('qBadges').innerHTML = '';
+    document.getElementById('btnFavToggle').style.display = 'none';
+    document.getElementById('btnRemoveWrong').style.display = 'none';
+    document.getElementById('multiSubmitBar').classList.remove('show');
+    const emptyTip = state.session.mode === 'wrong'
+      ? '🎉 当前筛选下没有错题！切换「全部章节」或去刷一套题/模拟考吧~'
+      : state.session.mode === 'undone'
+      ? '🎉 当前筛选下所有题目你都已经刷过一遍啦！'
+      : '当前筛选下暂无题目，请切换章节或模式。';
+    document.getElementById('qText').innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);">${emptyTip}</div>`;
+    document.getElementById('qOptions').innerHTML = '';
+    document.getElementById('qExplain').className = 'explain';
+    document.getElementById('statLeft').textContent = '进度：0 / 0';
+    document.getElementById('statRight').textContent = '答对：0 | 答错：0 | 正确率：--';
+    document.getElementById('progressFill').style.width = '0%';
+    sheet.innerHTML = '';
+    return;
+  }
+
+  const q = list[idx];
+  const ansRec = answers[q.id];
+  const reveal = state.prefs.reciteMode || (isExam ? examSubmitted : !!ansRec);
+  const wRec = state.wrongMap[q.id];
+  const isFav = state.favIds.includes(q.id);
+
+  let badgesHtml = `<span class="badge ${q.type}">${q.type === 'single' ? '单选题' : '多选题'}</span>`;
+  badgesHtml += `<span class="badge neutral">${q.ch} · 第 ${q.num} 题</span>`;
+  if (wRec) badgesHtml += `<span class="badge hot">❌ 累计错 ${wRec.count} 次</span>`;
+  if (q.dup) badgesHtml += `<span class="badge warn">重题(同第14章)</span>`;
+  if (q.note) badgesHtml += `<span class="badge warn">⚠️ 有勘误提示</span>`;
+  document.getElementById('qBadges').innerHTML = badgesHtml;
+
+  const favBtn = document.getElementById('btnFavToggle');
+  favBtn.style.display = 'inline-flex';
+  favBtn.textContent = isFav ? '⭐ 已收藏' : '☆ 收藏';
+  favBtn.classList.toggle('warn', isFav);
+  document.getElementById('btnRemoveWrong').style.display = wRec ? 'inline-flex' : 'none';
+
+  document.getElementById('qText').textContent = `${idx + 1}. ${q.q}`;
+
+  const opts = getOptsForQ(q);
+  const optsEl = document.getElementById('qOptions');
+  optsEl.innerHTML = '';
+  const chosenSet = new Set(ansRec ? ansRec.chosenOrig : (q.type === 'multi' ? [...pendingMulti] : []));
+  const rightSet = new Set(q.ans);
+
+  opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    const isRight = rightSet.has(o.origIdx);
+    const isChosen = chosenSet.has(o.origIdx);
+    if (reveal) {
+      btn.classList.add('locked');
+      if (isRight && isChosen) btn.classList.add('correct');
+      else if (isRight && !isChosen) btn.classList.add(ansRec ? 'missed' : 'correct');
+      else if (!isRight && isChosen) btn.classList.add('wrong');
+    } else if (isChosen) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${o.text}</span>`;
+    btn.onclick = () => handleOptClick(o.origIdx);
+    optsEl.appendChild(btn);
+  });
+
+  // 多选提交按钮栏
+  const msBar = document.getElementById('multiSubmitBar');
+  if (q.type === 'multi' && !isExam && !reveal) {
+    msBar.classList.add('show');
+    const chosenLetters = opts.map((o, i) => chosenSet.has(o.origIdx) ? LETTERS[i] : '').filter(Boolean);
+    document.getElementById('multiSelHint').textContent =
+      '已选：' + (chosenLetters.length ? chosenLetters.join('、') : '无（可多选，选完按 Enter 提交）');
+  } else {
+    msBar.classList.remove('show');
+  }
+
+  // 解析/答案反馈区
+  const expEl = document.getElementById('qExplain');
+  if (reveal) {
+    const rightLetters = opts.map((o, i) => rightSet.has(o.origIdx) ? LETTERS[i] : '').filter(Boolean).join('');
+    const chosenLetters = opts.map((o, i) => chosenSet.has(o.origIdx) ? LETTERS[i] : '').filter(Boolean).join('');
+    let statusTitle = `正确答案：${rightLetters}`;
+    let detailHtml = '';
+    let cls = 'explain show';
+    if (ansRec) {
+      if (ansRec.isCorrect) {
+        statusTitle = `✅ 回答正确！正确答案：${rightLetters}`;
+        cls += ' ok';
+      } else {
+        statusTitle = `❌ 回答错误！你的答案：${chosenLetters || '未作答'} ｜ 正确答案：${rightLetters}`;
+        cls += ' err';
+        if (q.type === 'multi') {
+          const missed = opts.map((o, i) => (rightSet.has(o.origIdx) && !chosenSet.has(o.origIdx)) ? LETTERS[i] : '').filter(Boolean);
+          const extra = opts.map((o, i) => (!rightSet.has(o.origIdx) && chosenSet.has(o.origIdx)) ? LETTERS[i] : '').filter(Boolean);
+          const tips = [];
+          if (missed.length) tips.push(`漏选：${missed.join('、')}`);
+          if (extra.length) tips.push(`误选：${extra.join('、')}`);
+          if (tips.length) detailHtml += `<div class="muted" style="margin-top:2px;">${tips.join(' ｜ ')}</div>`;
+        }
+      }
+    }
+    if (q.note) {
+      detailHtml += `<div class="note-box">${q.note}</div>`;
+    }
+    expEl.className = cls;
+    expEl.innerHTML = `<strong>${statusTitle}</strong>${detailHtml}`;
+  } else {
+    expEl.className = 'explain';
+  }
+
+  const answeredCount = list.filter(x => !!answers[x.id]).length;
+  const okCount = list.filter(x => answers[x.id] && answers[x.id].isCorrect).length;
+  document.getElementById('statLeft').textContent = `当前：第 ${idx + 1} / ${list.length} 题（本轮已答 ${answeredCount} 题）`;
+  if (isExam && !examSubmitted) {
+    document.getElementById('statRight').textContent = `考试中：已作答 ${answeredCount} / ${list.length} 题（交卷后出分）`;
+  } else {
+    const rate = answeredCount ? Math.round((okCount / answeredCount) * 100) + '%' : '--';
+    document.getElementById('statRight').textContent = `答对：${okCount} | 答错：${answeredCount - okCount} | 正确率：${rate}`;
+  }
+  document.getElementById('progressFill').style.width = `${((idx + 1) / list.length) * 100}%`;
+
+  sheet.innerHTML = '';
+  list.forEach((item, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot';
+    d.textContent = i + 1;
+    const a = answers[item.id];
+    if (a) {
+      if (isExam && !examSubmitted) d.classList.add('answered');
+      else d.classList.add(a.isCorrect ? 'ok' : 'err');
+    }
+    if (i === idx) d.classList.add('current');
+    d.onclick = () => jumpTo(i);
+    sheet.appendChild(d);
+  });
+}
+
+// ================= 错题本管理页 =================
+function toggleWbSort() {
+  state.prefs.wbSort = state.prefs.wbSort === 'count' ? 'chapter' : 'count';
+  applyPrefsUI();
+  renderWrongBook();
+  saveState();
+}
+
+function renderWrongBook() {
+  const base = getBasePool();
+  let items = base.filter(q => !!state.wrongMap[q.id]);
+  const highFreq = items.filter(q => state.wrongMap[q.id].count >= 2).length;
+  const chSet = new Set(items.map(q => q.chIdx));
+  document.getElementById('wbSummary').textContent =
+    `当前共 ${items.length} 道错题（涉及 ${chSet.size} 章，其中错 ≥2 次的高频错题 ${highFreq} 道）`;
+
+  if (state.prefs.wbSort === 'count') {
+    items.sort((a, b) => (state.wrongMap[b.id].count - state.wrongMap[a.id].count) || (a.chIdx - b.chIdx) || (a.num - b.num));
+  } else {
+    items.sort((a, b) => (a.chIdx - b.chIdx) || (a.num - b.num));
+  }
+
+  const el = document.getElementById('wbList');
+  if (items.length === 0) {
+    el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:36px;">🎉 错题本目前是空的！去「刷题练习」或来一套「模拟考」检验一下吧~</div>';
+    return;
+  }
+
+  el.innerHTML = items.map(q => {
+    const w = state.wrongMap[q.id];
+    const rightSet = new Set(q.ans);
+    const ansLetters = q.ans.map(i => LETTERS[i]).join('');
+    const optsHtml = q.opts.map((t, i) =>
+      `<div class="wb-opt ${rightSet.has(i)?'right':''}">${LETTERS[i]}. ${t}</div>`
+    ).join('');
+    return `
+      <div class="wb-item">
+        <div class="wb-item-head">
+          <div class="badges">
+            <span class="badge ${q.type}">${q.type==='single'?'单选题':'多选题'}</span>
+            <span class="badge neutral">${q.ch} · 第 ${q.num} 题</span>
+            <span class="badge hot">错 ${w.count} 次</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn sm" onclick="jumpToQuestionById('${q.id}')">单题重做</button>
+            <button class="btn sm" onclick="removeWrongById('${q.id}')">✓ 移出</button>
+          </div>
+        </div>
+        <div style="font-weight:600;margin-bottom:6px;white-space:pre-wrap;">${q.q}</div>
+        <div class="wb-opts">${optsHtml}</div>
+        <div style="font-size:13px;color:var(--ok);font-weight:700;">正确答案：${ansLetters}</div>
+        ${q.note ? `<div class="note-box">${q.note}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function removeWrongById(qid) {
+  delete state.wrongMap[qid];
+  updateNavCounts();
+  renderWrongBook();
+  saveState();
+  showToast('已从错题本移出');
+}
+
+function practiceWrongBook(highFreqOnly) {
+  const base = getBasePool();
+  let items = base.filter(q => state.wrongMap[q.id] && (!highFreqOnly || state.wrongMap[q.id].count >= 2));
+  if (items.length === 0) {
+    showToast(highFreqOnly ? '目前没有错误 ≥2 次的高频错题！' : '错题本是空的！');
+    return;
+  }
+  items.sort((a, b) => (state.wrongMap[b.id].count - state.wrongMap[a.id].count) || (a.chIdx - b.chIdx));
+  state.session.chFilter = 'all';
+  switchTab('quiz');
+  setMode('wrong', items.map(x => x.id));
+  showToast(highFreqOnly ? `已加载 ${items.length} 道高频错题` : `已加载全部 ${items.length} 道错题`);
+}
+
+// ================= 数据备份 / 恢复 / 清空 =================
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `习特刷题进度备份_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('📤 已导出 JSON 备份文件');
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== 'object' || !parsed.wrongMap) throw new Error('格式不正确');
+      const def = defaultState();
+      state = {
+        prefs: { ...def.prefs, ...(parsed.prefs || {}) },
+        wrongMap: parsed.wrongMap || {},
+        doneMap: parsed.doneMap || {},
+        favIds: Array.isArray(parsed.favIds) ? parsed.favIds : [],
+        session: { ...def.session, ...(parsed.session || {}) },
+      };
+      restoreSessionFromState();
+      applyPrefsUI();
+      updateNavCounts();
+      renderDashboard();
+      saveState();
+      showToast('📥 备份恢复成功！');
+    } catch (err) {
+      alert('导入失败：请选择本网站导出的 JSON 备份文件。');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+function clearWrongBook() {
+  if (!confirm('确定要清空全部错题本记录吗？（不影响历史刷题统计）')) return;
+  state.wrongMap = {};
+  updateNavCounts();
+  if (currentTab === 'dash') renderDashboard();
+  if (currentTab === 'wrongbook') renderWrongBook();
+  if (currentTab === 'quiz') { updateModeCounts(); renderChapterPills(); renderQuiz(); }
+  saveState();
+  showToast('已清空错题本');
+}
+
+function clearAllData() {
+  if (!confirm('确定要清空所有刷题记录、错题本和收藏夹吗？建议先导出 JSON 备份！')) return;
+  state = defaultState();
+  localStorage.removeItem(STORAGE_KEY);
+  applyPrefsUI();
+  setMode('all');
+  updateNavCounts();
+  renderDashboard();
+  showToast('已清空全部本地数据');
+}
+
+// ================= 断点续刷恢复 =================
+function restoreSessionFromState() {
+  const s = state.session;
+  if (s.listIds && s.listIds.length > 0) {
+    const restored = s.listIds.map(qById).filter(Boolean);
+    if (restored.length > 0) {
+      list = restored;
+      idx = Math.min(Math.max(0, s.idx || 0), list.length - 1);
+      answers = s.answers || {};
+      examSubmitted = !!s.examSubmitted;
+      return;
+    }
+  }
+  setMode('all');
+}
+
+// ================= 键盘快捷键 =================
+document.addEventListener('keydown', e => {
+  if (currentTab !== 'quiz' || list.length === 0) return;
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  const q = list[idx];
+  if (k === 'arrowleft') {
+    prevQ();
+  } else if (k === 'arrowright') {
+    nextQ();
+  } else if (k === 'enter' || k === ' ') {
+    if (k === ' ') e.preventDefault();
+    if (q && q.type === 'multi' && state.session.mode !== 'exam' && !answers[q.id] && !state.prefs.reciteMode && pendingMulti.size > 0) {
+      submitMultiAnswer();
+    } else {
+      nextQ();
+    }
+  } else {
+    const map = { '1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'a':0,'b':1,'c':2,'d':3,'e':4,'f':5 };
+    if (k in map && q) {
+      const opts = getOptsForQ(q);
+      if (opts[map[k]]) handleOptClick(opts[map[k]].origIdx);
+    }
+  }
+});
+
+// ================= 初始化 =================
+applyPrefsUI();
+restoreSessionFromState();
+updateNavCounts();
+renderChapterPills();
+updateModeCounts();
+renderDashboard();
+</script>
+</body>
+</html>
