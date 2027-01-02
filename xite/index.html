@@ -329,6 +329,7 @@
       </div>
       <div class="hero-actions">
         <button class="btn" style="background:#fff;color:#2563eb;border:none;font-weight:700;" onclick="startExamFromDash()">📝 来一套 100 分模拟考</button>
+        <button class="btn" style="background:#f3e8ff;color:#6b21a8;border:none;font-weight:700;" onclick="startMultiPartialFromDash()" id="btnDashMultiPartial">🎯 多选非全选专题 (91题)</button>
         <button class="btn" style="background:#fef3c7;color:#92400e;border:none;font-weight:700;" onclick="switchTab('essay')">💬 背期末大题 (30题)</button>
         <button class="btn" style="background:#fee2e2;color:#b91c1c;border:none;font-weight:700;" onclick="startWrongFromDash()">❌ 立即刷错题本</button>
       </div>
@@ -377,6 +378,7 @@
       <button class="btn active" data-mode="all" id="btnModeAll" onclick="setMode('all')">全部</button>
       <button class="btn" data-mode="single" id="btnModeSingle" onclick="setMode('single')">单选题</button>
       <button class="btn" data-mode="multi" id="btnModeMulti" onclick="setMode('multi')">多选题</button>
+      <button class="btn" data-mode="multi_partial" id="btnModeMultiPartial" onclick="setMode('multi_partial')">🎯 多选非全选专题</button>
       <button class="btn" data-mode="undone" id="btnModeUndone" onclick="setMode('undone')">🆕 未做题</button>
       <button class="btn" data-mode="exam" id="btnModeExam" onclick="setMode('exam')">📝 模拟考 (100分)</button>
       <button class="btn danger" data-mode="wrong" id="btnModeWrong" onclick="setMode('wrong')">❌ 错题本 (0)</button>
@@ -729,15 +731,20 @@ function renderDashboard() {
   const lastRightCnt = base.filter(q => state.doneMap[q.id] && state.doneMap[q.id].lastCorrect).length;
   const wrongCnt = base.filter(q => !!state.wrongMap[q.id]).length;
   const favCnt = base.filter(q => state.favIds.includes(q.id)).length;
+  const mpList = base.filter(q => q.type === 'multi' && q.ans.length < q.opts.length);
+  const mpDoneCnt = mpList.filter(q => state.doneMap[q.id] && state.doneMap[q.id].lastCorrect).length;
   const essayGoodCnt = ESSAYS.filter(e => state.essayMastery[e.id] === 'good').length;
   const acc = doneCnt ? Math.round((lastRightCnt / doneCnt) * 100) + '%' : '--';
+  const btnDashMp = document.getElementById('btnDashMultiPartial');
+  if (btnDashMp) btnDashMp.textContent = `🎯 多选非全选专题 (${mpList.length}题)`;
 
   document.getElementById('dashKpi').innerHTML = `
     <div class="kpi-card"><div class="kpi-num">${doneCnt} / ${total}</div><div class="kpi-label">已刷选择题（覆盖率 ${Math.round(doneCnt/total*100)}%）</div></div>
     <div class="kpi-card"><div class="kpi-num ok">${acc}</div><div class="kpi-label">最近作答正确率（${lastRightCnt} 题正确）</div></div>
     <div class="kpi-card"><div class="kpi-num err">${wrongCnt}</div><div class="kpi-label">当前错题本（随时反复刷）</div></div>
+    <div class="kpi-card" style="cursor:pointer;" onclick="startMultiPartialFromDash()"><div class="kpi-num" style="color:var(--purple);">${mpDoneCnt} / ${mpList.length}</div><div class="kpi-label">多选非全选专题已掌握（点击开刷 →）</div></div>
     <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('essay')"><div class="kpi-num warn">${essayGoodCnt} / ${ESSAYS.length}</div><div class="kpi-label">期末大题已背熟（点击去背诵 →）</div></div>
-    <div class="kpi-card"><div class="kpi-num" style="color:var(--purple);">${favCnt}</div><div class="kpi-label">收藏夹重点题</div></div>
+    <div class="kpi-card"><div class="kpi-num">${favCnt}</div><div class="kpi-label">收藏夹重点题</div></div>
   `;
 
   const grid = document.getElementById('dashChGrid');
@@ -780,6 +787,11 @@ function startWrongFromDash() {
   switchTab('quiz');
   setMode('wrong');
 }
+function startMultiPartialFromDash() {
+  state.session.chFilter = 'all';
+  switchTab('quiz');
+  setMode('multi_partial');
+}
 
 // ================= 章节筛选与模式 =================
 function renderChapterPills() {
@@ -805,12 +817,14 @@ function updateModeCounts() {
   const pool = getChapterPool();
   const sCnt = pool.filter(q => q.type === 'single').length;
   const mCnt = pool.filter(q => q.type === 'multi').length;
+  const mpCnt = pool.filter(q => q.type === 'multi' && q.ans.length < q.opts.length).length;
   const uCnt = pool.filter(q => !state.doneMap[q.id]).length;
   const wCnt = pool.filter(q => !!state.wrongMap[q.id]).length;
   const fCnt = pool.filter(q => state.favIds.includes(q.id)).length;
   document.getElementById('btnModeAll').textContent = `全部 (${pool.length})`;
   document.getElementById('btnModeSingle').textContent = `单选题 (${sCnt})`;
   document.getElementById('btnModeMulti').textContent = `多选题 (${mCnt})`;
+  document.getElementById('btnModeMultiPartial').textContent = `🎯 多选非全选专题 (${mpCnt})`;
   document.getElementById('btnModeUndone').textContent = `🆕 未做题 (${uCnt})`;
   document.getElementById('btnModeWrong').textContent = `❌ 错题本 (${wCnt})`;
   document.getElementById('btnModeFav').textContent = `⭐ 收藏夹 (${fCnt})`;
@@ -837,6 +851,8 @@ function setMode(newMode, customIds) {
     list = pool.filter(q => q.type === 'single');
   } else if (newMode === 'multi') {
     list = pool.filter(q => q.type === 'multi');
+  } else if (newMode === 'multi_partial') {
+    list = pool.filter(q => q.type === 'multi' && q.ans.length < q.opts.length);
   } else if (newMode === 'undone') {
     list = pool.filter(q => !state.doneMap[q.id]);
   } else if (newMode === 'wrong') {
